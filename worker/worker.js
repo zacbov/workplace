@@ -1,7 +1,12 @@
-const MODEL_DEFAULT = "gemini-4-hydrogen";
-const MODEL_FALLBACK = "gemini-3.8-flash";
-const MAX_ITERATIONS = 6;
-const MAX_HISTORY = 20;
+const MODEL_DEFAULT = "gemini-3.5-flash";
+const MODEL_FALLBACK = "gemini-3.1-pro-preview";
+const MAX_ITERATIONS = 8;
+const RETRYABLE = new Set([429, 500, 502, 503, 504, 522, 524, 529]);
+const pending = new Map();
+
+function pending_write(path, content) {
+  pending.set(path, { content });
+}
 
 const TOOL_DECLARATIONS = [
   {
@@ -16,7 +21,7 @@ const TOOL_DECLARATIONS = [
   },
   {
     name: "write_file",
-    description: "Prépare la création ou la modification d'un fichier (texte). La modification n'est appliquée qu'au moment de commit_and_pr. Pour les gros fichiers, remplace seulement ce qui est nécessaire.",
+    description: "Prépare la création ou la modification d'un fichier (texte). La modification n'est appliquée qu'au moment de commit_and_pr.",
     parameters: {
       type: "object",
       properties: { path: { type: "string", description: "Chemin du fichier" }, content: { type: "string", description: "Contenu complet du fichier" } },
@@ -39,7 +44,7 @@ const TOOL_DECLARATIONS = [
   },
   {
     name: "dispatch_workflow",
-    description: "Déclenche manuellement un workflow GitHub Actions du dépôt (utile pour tester un projet juste après une modification).",
+    description: "Déclenche manuellement un workflow GitHub Actions du dépôt (utile pour tester un projet après fusion de la PR).",
     parameters: {
       type: "object",
       properties: {
@@ -51,9 +56,6 @@ const TOOL_DECLARATIONS = [
     },
   },
 ];
-
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
 function b64encode(text) {
   const bytes = new TextEncoder().encode(text);
@@ -90,9 +92,9 @@ async function gh(env, path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-async function gemini(env, model, body) {
+async function geminiStream(env, model, body) {
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
     {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -100,24 +102,48 @@ async function gemini(env, model, body) {
     }
   );
   if (!res.ok) {
-    const detail = (await res.text()).slice(0, 400);
+    const detail = (await res.text()).slice(0, 300);
     throw Object.assign(new Error(`Gemini ${res.status} : ${detail}`), { status: res.status });
   }
-  return res.json();
+  return res;
 }
 
-async function callGeminiWithFallback(env, body) {
+async function callModel(env, body, send) {
   const models = [env.MODEL || MODEL_DEFAULT, env.MODEL_FALLBACK || MODEL_FALLBACK];
   let lastError = null;
   for (const model of models) {
-    try {
-      return await gemini(env, model, body);
-    } catch (e) {
-      lastError = e;
-      if (![429, 500, 503].includes(e.status)) throw e;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        send({ type: "status", text: `réflexion avec ${model}…` });
+        return await geminiStream(env, model, body);
+      } catch (e) {
+        lastError = e;
+        send({ type: "status", text: `${model} indisponible (${e.status || "?"}), nouvelle tentative…` });
+        if (!RETRYABLE.has(e.status)) throw e;
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+      }
     }
   }
   throw lastError;
+}
+
+async function* sseData(res) {
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let index;
+    while ((index = buffer.indexOf("\n\n")) >= 0) {
+      const block = buffer.slice(0, index);
+      buffer = buffer.slice(index + 2);
+      for (const line of block.split("\n")) {
+        if (line.startsWith("data:")) yield line.slice(5).trim();
+      }
+    }
+  }
 }
 
 function repoPath(env, path) {
@@ -157,24 +183,31 @@ ${agents || "(AGENTS.md absent : comportement par défaut)"}
 ## Structure actuelle du dépôt
 ${tree}
 
+## Façon de penser (ton texte est diffusé en direct à l'utilisateur)
+1. COMMENCE TOUJOURS par reformuler ce que tu as compris de la demande en une ou deux phrases
+   (« Ce que je comprends : … »), puis annonce ton plan en 2-4 étapes courtes.
+2. Si un point est ambigu, incomplet ou a plusieurs interprétations possibles (format attendu,
+   périmètre, technologies, quantité), POSE TA QUESTION et arrête-toi là : n'utilise aucun outil
+   tant que l'utilisateur n'a pas précisé. Mieux vaut une question qu'un travail raté.
+3. Quand c'est clair, agis étape par étape : annonce brièvement chaque étape avant d'appeler
+   l'outil correspondant (« je regarde la structure… », « je lis le document… », « j'écris le fichier… »).
+4. Termine par un résumé de ce qui a été fait, ou de ce qui t'attend.
+
 ## Règles absolues
-1. Toute modification passe par write_file / delete_file puis commit_and_pr (une pull request). Ne promets jamais un changement direct sur main.
-2. Listez et lisez avant d'écrire : comprends toujours la structure et le contenu existants avant de modifier.
-3. Réponds toujours en français, de façon concise. Explique ce que tu as fait ou ce que tu proposes.
-4. Si la demande est ambiguë, pose ta question dans ta réponse au lieu de deviner.
-5. Les documents fournis par l'utilisateur sont dans le dossier inbox/. Analyse-les avant de construire.
-6. Garde les fichiers petits et lisibles. Un projet = un dossier sous projets/ avec au minimum un README.md et un point d'entrée.
-7. Tu ne peux pas exécuter de code : pour tester, dispatch_workflow après la PR (sur main après fusion seulement si l'utilisateur l'a demandé).`;
+- Toute modification passe par write_file / delete_file puis commit_and_pr (une pull request). Jamais de promesse de changement direct sur main.
+- Liste et lis avant d'écrire : comprends toujours la structure et le contenu existants avant de modifier.
+- Réponds toujours en français, de façon concise et lisible.
+- Les documents fournis par l'utilisateur sont dans le dossier inbox/. Analyse-les avant de construire.
+- Garde les fichiers petits et lisibles. Un projet = un dossier sous projets/ avec au minimum un README.md et un point d'entrée.
+- Tu ne peux pas exécuter de code : pour tester, propose à l'utilisateur de fusionner la PR puis déclenche run-project.yml si demandé.`;
 }
 
-async function runAgent(env, history) {
-  const events = [];
-  const pending = new Map();
+async function runAgent(env, history, send) {
   const agents = await tryReadFile(env, "AGENTS.md");
   const tree = await listFiles(env, "");
   const system = buildSystemPrompt(env, agents, tree);
 
-  const contents = history.slice(-MAX_HISTORY).map((m) => ({
+  const contents = history.slice(-20).map((m) => ({
     role: m.role === "model" ? "model" : "user",
     parts: [{ text: m.text }],
   }));
@@ -183,22 +216,40 @@ async function runAgent(env, history) {
     contents,
     systemInstruction: { parts: [{ text: system }] },
     tools: [{ functionDeclarations: TOOL_DECLARATIONS }],
-    generationConfig: { temperature: 0.4 },
+    generationConfig: { temperature: 0.4, maxOutputTokens: 32768 },
   };
 
   let prUrl = null;
   for (let iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
-    const data = await callGeminiWithFallback(env, body);
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    body.contents.push({ role: "model", parts });
-    const calls = parts.filter((p) => p.functionCall).map((p) => p.functionCall);
+    const res = await callModel(env, body, send);
+    const collected = [];
+    let text = "";
+    for await (const data of sseData(res)) {
+      let chunk;
+      try {
+        chunk = JSON.parse(data);
+      } catch (e) {
+        continue;
+      }
+      const parts = chunk?.candidates?.[0]?.content?.parts || [];
+      for (const part of parts) {
+        collected.push(part);
+        if (part.text) {
+          text += part.text;
+          send({ type: "text", text: part.text });
+        }
+      }
+    }
+    body.contents.push({ role: "model", parts: collected });
+    const calls = collected.filter((p) => p.functionCall).map((p) => p.functionCall);
     if (!calls.length) {
-      const text = parts.map((p) => p.text || "").join("").trim();
-      return { reply: text || "(réponse vide)", events, prUrl };
+      send({ type: "done", prUrl });
+      return;
     }
     const responses = [];
     for (const call of calls) {
       const args = call.args || {};
+      send({ type: "tool", name: call.name, detail: call.name === "write_file" || call.name === "delete_file" ? args.path : call.name === "commit_and_pr" ? args.title : args.path || "" });
       let result;
       try {
         switch (call.name) {
@@ -209,11 +260,11 @@ async function runAgent(env, history) {
             result = await readFile(env, args.path);
             break;
           case "write_file":
-            pending.set(args.path, { content: args.content });
+            pending_write(args.path, args.content);
             result = `préparé (en attente de commit) : ${args.path}`;
             break;
           case "delete_file":
-            pending.set(args.path, { content: null });
+            pending_write(args.path, null);
             result = `suppression préparée : ${args.path}`;
             break;
           case "commit_and_pr": {
@@ -228,19 +279,19 @@ async function runAgent(env, history) {
             });
             for (const [path, item] of pending) {
               const existing = await tryReadFile(env, path);
-              const payload = {
-                message: args.title,
-                branch,
-                ...(item.content === null
-                  ? { sha: existing && (await gh(env, repoPath(env, path))).sha }
-                  : { content: b64encode(item.content), ...(existing ? { sha: (await gh(env, repoPath(env, path))).sha } : {}) }),
-              };
               if (item.content === null && !existing) continue;
+              const current = existing ? (await gh(env, repoPath(env, path))).sha : null;
               await gh(env, repoPath(env, path), {
                 method: item.content === null ? "DELETE" : "PUT",
-                body: payload,
+                body: {
+                  message: args.title,
+                  branch,
+                  ...(item.content === null
+                    ? { sha: current }
+                    : { content: b64encode(item.content), ...(current ? { sha: current } : {}) }),
+                },
               });
-              events.push(item.content === null ? `supprimé : ${path}` : `écrit : ${path}`);
+              send({ type: "applied", text: item.content === null ? `supprimé : ${path}` : `écrit : ${path}` });
             }
             const pr = await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pulls`, {
               method: "POST",
@@ -264,16 +315,12 @@ async function runAgent(env, history) {
       } catch (e) {
         result = `ERREUR : ${e.message}`;
       }
-      events.push(`${call.name} → ${String(result).slice(0, 200)}`);
+      send({ type: "tool_result", name: call.name, text: String(result).slice(0, 300) });
       responses.push({ functionResponse: { name: call.name, response: { result: String(result).slice(0, 60000) } } });
     }
     body.contents.push({ role: "user", parts: responses });
   }
-  return {
-    reply: "J'ai atteint la limite d'étapes pour ce tour. Le travail préparé est en attente : reformulez ou dites « continue » pour que je fasse la pull request.",
-    events,
-    prUrl,
-  };
+  send({ type: "done", prUrl });
 }
 
 export default {
@@ -284,16 +331,33 @@ export default {
         const provided = request.headers.get("x-access-code");
         if (provided !== env.ACCESS_CODE) return json({ error: "code d'accès invalide" }, 401);
       }
+      let messages = [];
       try {
-        const { messages = [] } = await request.json();
-        if (!messages.length || !messages[messages.length - 1].text?.trim()) {
-          return json({ error: "message vide" }, 400);
-        }
-        const result = await runAgent(env, messages);
-        return json(result);
+        ({ messages = [] } = await request.json());
       } catch (e) {
-        return json({ error: e.message }, 500);
+        return json({ error: "requête invalide" }, 400);
       }
+      if (!messages.length || !messages[messages.length - 1].text?.trim()) {
+        return json({ error: "message vide" }, 400);
+      }
+      const stream = new TransformStream();
+      const writer = stream.writable.getWriter();
+      const encoder = new TextEncoder();
+      const send = (event) => writer.write(encoder.encode(`data: ${JSON.stringify(event)}\n\n`)).catch(() => {});
+      const heartbeat = setInterval(() => writer.write(encoder.encode(": ping\n\n")).catch(() => {}), 15000);
+      (async () => {
+        try {
+          await runAgent(env, messages, send);
+        } catch (e) {
+          await send({ type: "error", error: e.message });
+        } finally {
+          clearInterval(heartbeat);
+          await writer.close().catch(() => {});
+        }
+      })();
+      return new Response(stream.readable, {
+        headers: { "content-type": "text/event-stream", "cache-control": "no-cache" },
+      });
     }
     if (url.pathname === "/" || url.pathname === "/index.html") {
       const html = HTML_PAGE.replace("__REQUIRES_CODE__", env.ACCESS_CODE ? "true" : "false");
@@ -302,6 +366,9 @@ export default {
     return new Response("Not found", { status: 404 });
   },
 };
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
 const HTML_PAGE = `<!DOCTYPE html>
 <html lang="fr">
@@ -320,7 +387,7 @@ const HTML_PAGE = `<!DOCTYPE html>
   .msg{max-width:85%;padding:12px 16px;border-radius:12px;line-height:1.55;white-space:pre-wrap;font-size:14.5px}
   .msg.user{align-self:flex-end;background:var(--user);border:1px solid var(--line)}
   .msg.model{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
-  .msg .events{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:12px;font-family:ui-monospace,monospace}
+  .events{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:12px;font-family:ui-monospace,monospace}
   .msg a{color:var(--accent)}
   form{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--line);max-width:860px;width:100%;margin:0 auto}
   input{flex:1;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px}
@@ -328,11 +395,11 @@ const HTML_PAGE = `<!DOCTYPE html>
   button:disabled{opacity:.5;cursor:wait}
   .code{display:flex;gap:8px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;max-width:860px;margin:0 auto;width:100%}
   .code input{max-width:220px}
-  #status{color:var(--muted);font-size:12.5px;padding:0 22px 6px;max-width:860px;margin:0 auto;width:100%}
+  #status{color:var(--muted);font-size:12.5px;padding:0 22px 6px;max-width:860px;margin:0 auto;width:100%;min-height:18px}
 </style>
 </head>
 <body>
-<header><h1>Workplace</h1><span>atelier IA — décrivez ce qu'il faut construire, l'agent modifie le dépôt</span></header>
+<header><h1>Workplace</h1><span>l'agent reformule, pose ses questions, puis modifie le dépôt — tout est visible en direct</span></header>
 <div class="code" id="codeRow" style="display:none"><label>Code d'accès :</label><input id="accessCode" type="password"><button type="button" onclick="saveCode()">OK</button></div>
 <div id="chat"></div>
 <div id="status"></div>
@@ -344,25 +411,36 @@ let history = [];
 const REQUIRES_CODE = '__REQUIRES_CODE__' === 'true';
 if (REQUIRES_CODE) document.getElementById('codeRow').style.display = 'flex';
 function saveCode(){ localStorage.setItem('wp_code', document.getElementById('accessCode').value); document.getElementById('codeRow').style.display='none'; }
-function addMsg(role, text, events, prUrl){
+let current = null;
+function newBubble(role){
   const div = document.createElement('div');
   div.className = 'msg ' + role;
-  div.textContent = text;
-  if (events && events.length){
-    const ev = document.createElement('div');
-    ev.className = 'events';
-    ev.textContent = events.join('\\n');
-    div.appendChild(ev);
-  }
-  if (prUrl){
-    const a = document.createElement('a');
-    a.href = prUrl; a.target = '_blank';
-    a.textContent = '→ Voir la pull request';
-    const p = document.createElement('div');
-    p.appendChild(a);
-    div.appendChild(p);
-  }
   chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+function addMsg(role, text){
+  const div = newBubble(role);
+  div.textContent = text;
+  chat.scrollTop = chat.scrollHeight;
+}
+function appendText(div, text){
+  div.textContent += text;
+  chat.scrollTop = chat.scrollHeight;
+}
+function addEvents(div, lines){
+  let ev = div.querySelector('.events');
+  if (!ev){ ev = document.createElement('div'); ev.className = 'events'; div.appendChild(ev); }
+  ev.textContent = lines.join('\\n');
+  chat.scrollTop = chat.scrollHeight;
+}
+function addLink(div, url){
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank';
+  a.textContent = '→ Voir la pull request';
+  const p = document.createElement('div');
+  p.appendChild(a);
+  div.appendChild(p);
   chat.scrollTop = chat.scrollHeight;
 }
 document.getElementById('form').addEventListener('submit', async (e) => {
@@ -375,7 +453,9 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   history.push({role:'user', text});
   const send = document.getElementById('send');
   send.disabled = true;
-  status.textContent = "L'agent travaille (lecture du dépôt, modifications, pull request)… cela peut prendre une à trois minutes.";
+  status.textContent = "L'agent réfléchit — vous verrez sa réflexion s'afficher ici.";
+  current = newBubble('model');
+  const toolLines = [];
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
@@ -385,22 +465,45 @@ document.getElementById('form').addEventListener('submit', async (e) => {
     if (res.status === 401){
       document.getElementById('codeRow').style.display = 'flex';
       history.pop();
+      current.remove();
       addMsg('model', "Code d'accès requis ou invalide : entrez-le dans le champ en haut, puis renvoyez votre message.");
-      status.textContent = '';
-      send.disabled = false;
       return;
     }
-    const data = await res.json();
-    if (data.error){ addMsg('model', 'Erreur : ' + data.error); }
-    else {
-      addMsg('model', data.reply, data.events, data.prUrl);
-      history.push({role:'model', text: data.reply});
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let replyText = '';
+    let prUrl = null;
+    while (true){
+      const {done, value} = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, {stream:true});
+      let index;
+      while ((index = buffer.indexOf('\\n\\n')) >= 0){
+        const block = buffer.slice(0, index);
+        buffer = buffer.slice(index + 2);
+        for (const line of block.split('\\n')){
+          if (!line.startsWith('data:')) continue;
+          let evt;
+          try { evt = JSON.parse(line.slice(5)); } catch(err){ continue; }
+          if (evt.type === 'text'){ replyText += evt.text; appendText(current, evt.text); status.textContent = ''; }
+          else if (evt.type === 'status'){ status.textContent = evt.text; }
+          else if (evt.type === 'tool'){ toolLines.push('⚙ ' + evt.name + (evt.detail ? ' — ' + evt.detail : '')); addEvents(current, toolLines); status.textContent = "action en cours…"; }
+          else if (evt.type === 'tool_result'){ toolLines.push('  ' + evt.text); addEvents(current, toolLines); }
+          else if (evt.type === 'applied'){ toolLines.push('✓ ' + evt.text); addEvents(current, toolLines); }
+          else if (evt.type === 'done'){ prUrl = evt.prUrl; }
+          else if (evt.type === 'error'){ appendText(current, (replyText ? '\\n\\n' : '') + 'Erreur : ' + evt.error); }
+        }
+      }
     }
+    if (prUrl) addLink(current, prUrl);
+    if (replyText) history.push({role:'model', text: replyText});
   } catch (err){
-    addMsg('model', 'Erreur réseau : ' + err.message);
+    appendText(current, '\\nErreur réseau : ' + err.message);
   }
   status.textContent = '';
   send.disabled = false;
+  current = null;
   input.focus();
 });
 </script>
