@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Environnement 3D Psychédélique — Sphère Intérieure Op-Art</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #040308;
+      color: #f6f6fa;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      touch-action: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .hud {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      background: rgba(8, 6, 16, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
+      z-index: 10;
+      width: max-content;
+      max-width: 96vw;
+    }
+    .sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 1px;
+    }
+    button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #eeeef5;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1.2;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    button:hover {
+      border-color: rgba(255, 255, 255, 0.75);
+      color: #fff;
+    }
+    button.active {
+      background: #fff;
+      color: #06050c;
+      border-color: #fff;
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .hud { bottom: 9px; padding: 5px 8px; gap: 4px; border-radius: 16px; }
+      button { padding: 4px 7px; font-size: 10.5px; }
+      .sep { display: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="hud">
+    <button id="btn-theme-huichol" class="active">Huichol · Cerf</button>
+    <button id="btn-theme-neuro">Neuro · Cerveau</button>
+    <button id="btn-theme-allneon">Spectre Fluo 4D</button>
+    <button id="btn-theme-mono">Op-Art N&B</button>
+    <div class="sep"></div>
+    <button id="btn-density" class="active">Trame : Op-Art</button>
+    <button id="btn-view">Vue : Carte 3D</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // =========================================================================
+    // 1. SCÈNE, CAMÉRA & RENDERER
+    // =========================================================================
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.1);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      stencil: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    document.body.appendChild(renderer.domElement);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    const CARD_W = 3.30;
+    const CARD_H = 4.75;
+    const WIN_W = 1.88;
+    const WIN_H = 4.30;
+
+    // =========================================================================
+    // 2. BIBLIOTHÈQUE GLSL : COURBES OP-ART À ÉPAISSEUR & ESPACEMENT VARIABLES
+    // =========================================================================
+    const GLSL_COMMON = `
+      precision highp float;
+
+      // Palette psychédélique néon : Rose fluo, Violet fluo, Vert fluo, Orange fluo
+      vec3 neonSpectrum(float t) {
+        vec3 cPink   = vec3(1.00, 0.08, 0.56); // Rose fluo (#ff148f)
+        vec3 cViolet = vec3(0.62, 0.10, 1.00); // Violet fluo (#9e1aff)
+        vec3 cGreen  = vec3(0.10, 1.00, 0.36); // Vert fluo (#1aff5c)
+        vec3 cOrange = vec3(1.00, 0.42, 0.00); // Orange fluo (#ff6b00)
+
+        float x = fract(t) * 4.0;
+        if (x < 1.0) return mix(cPink, cViolet, smoothstep(0.0, 1.0, x));
+        if (x < 2.0) return mix(cViolet, cGreen, smoothstep(1.0, 2.0, x));
+        if (x < 3.0) return mix(cGreen, cOrange, smoothstep(2.0, 3.0, x));
+        return mix(cOrange, cPink, smoothstep(3.0, 4.0, x));
+      }
+
+      // Déformation topographique Op-Art (S-curves + compression/dilatation locale)
+      float opArtWarp(vec2 p, float t, float seed) {
+        float sCurve = sin(p.y * 4.2 + p.x * 1.35 + t * 0.65 + seed) * 0.165;
+        float pinch  = sin(p.y * 8.4 - p.x * 2.6 - t * 0.48 + seed * 1.4) * 0.052;
+        float ripple = cos(p.y * 13.0 + p.x * 3.4 + t * 0.35) * 0.016;
+        return sCurve + pinch + ripple;
+      }
+
+      // Épaisseur variable le long des courbes (de filet ultra-fin 0.12 à ruban épais 0.38)
+      float opArtThickness(vec2 p, float t, float minThick, float maxThick) {
+        float swell1 = 0.5 + 0.5 * sin(p.y * 4.2 + p.x * 2.1 - t * 0.65);
+        float swell2 = 0.5 + 0.5 * cos(p.y * 7.8 - p.x * 3.6 + t * 0.48);
+        float profile = pow(swell1 * 0.65 + swell2 * 0.35, 1.25);
+        return mix(minThick, maxThick, profile);
+      }
+
+      // Rendu anti-aliasé net à épaisseur variable (sécurisé GPU mobile/Adreno)
+      float variableOpArtLine(float phase, float thickness) {
+        float dist = abs(fract(phase) - 0.5);
+        float fw = fwidth(phase);
+        float edge = clamp(fw * 0.78, 0.001, 0.22);
+        float t0 = max(0.0, thickness - edge);
+        float t1 = min(0.5, thickness + edge);
+        float line = 1.0 - smoothstep(t0, t1, dist);
+        float nyquist = 1.0 - smoothstep(0.36, 0.88, fw);
+        return mix(thickness * 1.85, line, nyquist);
+      }
+    `;
+
+    // =========================================================================
+    // 3. UNIFORMS PARTAGÉS
+    // =========================================================================
+    const sharedUniforms = {
+      uTime: { value: 0 },
+      uTilt: { value: new THREE.Vector2(0, 0) },
+      uDensityMult: { value: 1.0 },
+      uFrameTop: { value: new THREE.Color('#ff148f') },
+      uFrameBot: { value: new THREE.Color('#ff6b00') },
+      uFrameBg:  { value: new THREE.Color('#ffffff') },
+      uNeonPink:   { value: new THREE.Color('#ff148f') },
+      uNeonViolet: { value: new THREE.Color('#9e1aff') },
+      uNeonGreen:  { value: new THREE.Color('#1aff5c') },
+      uNeonOrange: { value: new THREE.Color('#ff6b00') },
+      uThemeMode:  { value: 0.0 }
+    };
+
+    // =========================================================================
+    // 4. PLAN 0 : CADRE DE LA CARTE (Courbes Op-Art fidèles aux affiches)
+    // =========================================================================
+    const cardFrameMat = new THREE.ShaderMaterial({
+      uniforms: sharedUniforms,
+      vertexShader: `
+        precision highp float;
+        varying vec3 vPos;
+        void main() {
+          vPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec2 uTilt;
+        uniform float uDensityMult;
+        uniform vec3 uFrameTop;
+        uniform vec3 uFrameBot;
+        uniform vec3 uFrameBg;
+        uniform float uThemeMode;
+        varying vec3 vPos;
+        ${GLSL_COMMON}
+
+        void main() {
+          vec2 vUv = vPos.xy / vec2(${CARD_W.toFixed(2)}, ${CARD_H.toFixed(2)}) + 0.5;
+
+          vec2 m = smoothstep(vec2(0.015, 0.010), vec2(0.019, 0.014), vUv) *
+                   smoothstep(vec2(0.015, 0.010), vec2(0.019, 0.014), 1.0 - vUv);
+          float inside = m.x * m.y;
+
+          vec2 p = vec2(vUv.x, vUv.y * 1.44);
+
+          float warp = opArtWarp(p, uTime * 0.75, 0.0);
+          float tiltShift = dot(uTilt, (vUv - 0.5)) * 1.9;
+
+          float freq = 36.0 * uDensityMult;
+          float phase = (p.x + warp) * freq + tiltShift - uTime * 0.42;
+
+          float thick = opArtThickness(p, uTime * 0.75, 0.12, 0.38);
+          float lineMask = variableOpArtLine(phase, thick);
+
+          vec3 grad = mix(uFrameBot, uFrameTop, smoothstep(0.06, 0.94, vUv.y));
+          if (uThemeMode > 1.5 && uThemeMode < 2.5) {
+            grad = neonSpectrum(vUv.y * 0.85 + p.x * 0.35 - uTime * 0.08);
+          }
+
+          vec3 art = mix(uFrameBg, grad, lineMask);
+          vec3 col = mix(vec3(0.97), art, inside);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+
+    const cardBodyGroup = new THREE.Group();
+    rootGroup.add(cardBodyGroup);
+
+    const cardShape = new THREE.Shape();
+    cardShape.moveTo(-CARD_W / 2, -CARD_H / 2);
+    cardShape.lineTo(CARD_W / 2, -CARD_H / 2);
+    cardShape.lineTo(CARD_W / 2, CARD_H / 2);
+    cardShape.lineTo(-CARD_W / 2, CARD_H / 2);
+    cardShape.closePath();
+
+    const holePath = new THREE.Path();
+    holePath.moveTo(-WIN_W / 2, -WIN_H / 2);
+    holePath.lineTo(-WIN_W / 2, WIN_H / 2);
+    holePath.lineTo(WIN_W / 2, WIN_H / 2);
+    holePath.lineTo(WIN_W / 2, -WIN_H / 2);
+    holePath.closePath();
+    cardShape.holes.push(holePath);
+
+    const cardFront = new THREE.Mesh(new THREE.ShapeGeometry(cardShape), cardFrameMat);
+    cardFront.renderOrder = 0;
+    cardBodyGroup.add(cardFront);
+
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x0e0c16, roughness: 0.3, metalness: 0.35 });
+    const cardRim = new THREE.Mesh(new THREE.ExtrudeGeometry(cardShape, { depth: 0.045, bevelEnabled: false }), rimMat);
+    cardRim.position.z = -0.046;
+    cardBodyGroup.add(cardRim);
+
+    const portalMaskMat = new THREE.MeshBasicMaterial({
+      colorWrite: false,
+      depthWrite: false,
+      stencilWrite: true,
+      stencilRef: 1,
+      stencilFunc: THREE.AlwaysStencilFunc,
+      stencilZPass: THREE.ReplaceStencilOp
+    });
+    const portalMask = new THREE.Mesh(new THREE.PlaneGeometry(WIN_W, WIN_H), portalMaskMat);
+    portalMask.position.set(0, 0, 0.002);
+    portalMask.renderOrder = 1;
+    cardBodyGroup.add(portalMask);
+
+    const borderMat = new THREE.MeshBasicMaterial({ color: 0xff148f });
+    const bThick = 0.022;
+    const bTop = new THREE.Mesh(new THREE.PlaneGeometry(WIN_W + bThick * 2, bThick), borderMat);
+    bTop.position.set(0, WIN_H / 2 + bThick / 2, 0.004);
+    const bBot = bTop.clone();
+    bBot.position.y = -WIN_H / 2 - bThick / 2;
+    const bLeft = new THREE.Mesh(new THREE.PlaneGeometry(bThick, WIN_H), borderMat);
+    bLeft.position.set(-WIN_W / 2 - bThick / 2, 0, 0.004);
+    const bRight = bLeft.clone();
+    bRight.position.x = WIN_W / 2 + bThick / 2;
+    cardBodyGroup.add(bTop, bBot, bLeft, bRight);
+
+    const interiorMaterials = [];
+    function registerInteriorMaterial(mat) {
+      mat.stencilWrite = true;
+      mat.stencilRef = 1;
+      mat.stencilFunc = THREE.EqualStencilFunc;
+      interiorMaterials.push(mat);
+      return mat;
+    }
+
+    // =========================================================================
+    // 5. PLAN 3 : VRAIE SPHÈRE 3D VUE DE L'INTÉRIEUR
+    //    - Géométrie 100% sphérique (rayon identique sur X, Y, Z)
+    //    - Mêmes courbes Op-Art en S à épaisseur variable que la carte 3D
+    //    - Courbure concave enveloppante à 360° (voûte haute, horizon, sol courbe)
+    // =========================================================================
+    const roomGroup = new THREE.Group();
+    rootGroup.add(roomGroup);
+
+    const SPHERE_RADIUS = 4.45;
+    const sphereRoomGeo = new THREE.SphereGeometry(SPHERE_RADIUS, 128, 96);
+
+    const roomMat = registerInteriorMaterial(new THREE.ShaderMaterial({
+      uniforms: sharedUniforms,
+      side: THREE.BackSide,
+      vertexShader: `
+        precision highp float;
+        uniform float uTime;
+        varying vec3 vUnitDir;
+        varying vec3 vNormalView;
+
+        void main() {
+          vec3 dir = normalize(position);
+          vUnitDir = dir;
+
+          // Légère ondulation organique qui conserve la forme sphérique pure
+          vec3 pos = position;
+          float wave = sin(dir.y * 5.0 + uTime * 0.55) * cos(dir.x * 4.0) * 0.09;
+          pos += dir * wave;
+
+          // Normale intérieure tournée vers le spectateur au centre de la sphère
+          vNormalView = normalize(normalMatrix * (-dir));
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uDensityMult;
+        uniform vec3 uNeonPink;
+        uniform vec3 uNeonViolet;
+        uniform vec3 uNeonGreen;
+        uniform vec3 uNeonOrange;
+        uniform float uThemeMode;
+        varying vec3 vUnitDir;
+        varying vec3 vNormalView;
+        ${GLSL_COMMON}
+
+        void main() {
+          vec3 d = normalize(vUnitDir);
+
+          // Coordonnées sphériques naturelles autour de l'axe vertical :
+          // u = azimut 360° [-PI, PI], v = latitude du pôle sud (-PI/2) au pôle nord (+PI/2)
+          float horizLen = length(d.xz);
+          float u = (horizLen > 1e-4) ? atan(d.x, -d.z) : 0.0;
+          float v = asin(clamp(d.y, -0.9999, 0.9999));
+
+          // Amortissement doux uniquement aux pôles zénith/nadir pour un dôme sans pincement
+          float poleMask = smoothstep(0.05, 0.35, horizLen);
+
+          // Nombre entier de cycles sur 360° pour une continuité parfaite sans couture
+          float cycles = (uDensityMult > 1.2) ? 46.0 : 34.0;
+
+          // EXACT MÊME EFFET OP-ART QUE LA CARTE 3D :
+          // Courbes parallèles en S à double inflexion + compression/dilatation
+          float sCurve = sin(v * 4.4 + cos(u * 2.0) * 0.65 + uTime * 0.65) * 0.38;
+          float pinch  = sin(v * 8.8 - sin(u * 3.0) * 0.85 - uTime * 0.48) * 0.13;
+          float ripple = cos(v * 13.5 + cos(u * 4.0) * 0.90 + uTime * 0.35) * 0.04;
+          float warp = (sCurve + pinch + ripple) * poleMask;
+
+          float phase = (u / 6.2831853) * cycles + warp - uTime * 0.38;
+
+          // EXACT MÊME ÉPAISSEUR VARIABLE QUE LA CARTE 3D (filet fin 0.12 -> ruban épais 0.38)
+          float swell1 = 0.5 + 0.5 * sin(v * 4.4 + cos(u * 2.0) * 0.8 - uTime * 0.65);
+          float swell2 = 0.5 + 0.5 * cos(v * 8.2 - sin(u * 3.0) * 0.9 + uTime * 0.48);
+          float profile = pow(swell1 * 0.65 + swell2 * 0.35, 1.25);
+          float thick = mix(0.12, 0.38, profile);
+
+          float line = variableOpArtLine(phase, thick);
+
+          // Éclairage concave de sphère intérieure :
+          // Met en valeur la courbure 3D de la voûte céleste, de l'équateur et du sol courbe
+          float equatorGlow = 0.82 + 0.28 * cos(v * 0.95);
+          float fresnelDome = 0.88 + 0.22 * pow(1.0 - abs(d.y), 1.4);
+          float sphereLighting = equatorGlow * fresnelDome;
+
+          // Palette psychédélique néon harmonisée avec la carte
+          vec3 neonCol = neonSpectrum(d.y * 0.55 + sin(u * 2.0) * 0.18 - uTime * 0.06);
+
+          if (uThemeMode < 0.5) {
+            // Huichol : Rose fluo en haut -> Orange fluo en bas + accents Violet & Vert fluo
+            vec3 c1 = mix(uNeonOrange, uNeonPink, smoothstep(-0.75, 0.75, d.y));
+            c1 = mix(c1, uNeonViolet, (0.5 + 0.5 * sin(u * 2.0 + d.y * 2.0)) * 0.42);
+            neonCol = c1;
+          } else if (uThemeMode < 1.5) {
+            // Neuro : Vert fluo en haut -> Orange fluo en bas + accents Violet & Rose fluo
+            vec3 c1 = mix(uNeonOrange, uNeonGreen, smoothstep(-0.75, 0.75, d.y));
+            c1 = mix(c1, uNeonViolet, (0.5 + 0.5 * cos(u * 2.0 - d.y * 2.0)) * 0.45);
+            neonCol = c1;
+          }
+
+          vec3 baseDark = vec3(0.018, 0.012, 0.036);
+          vec3 colPsy = mix(baseDark, neonCol * sphereLighting, line);
+          vec3 colMono = mix(vec3(0.015), vec3(0.97) * sphereLighting, line);
+
+          gl_FragColor = vec4((uThemeMode > 2.5) ? colMono : colPsy, 1.0);
+        }
+      `
+    }));
+
+    const roomMesh = new THREE.Mesh(sphereRoomGeo, roomMat);
+    roomMesh.position.set(0, 0, -0.85);
+    roomMesh.renderOrder = 2;
+    roomGroup.add(roomMesh);
+
+    // =========================================================================
+    // 6. SHADER UNIFIÉ DES OBJETS 3D (Courbes Op-Art à épaisseur variable)
+    // =========================================================================
+    function createOpArtObjectMaterial(objType) {
+      return registerInteriorMaterial(new THREE.ShaderMaterial({
+        uniforms: {
+          ...sharedUniforms,
+          uObjType: { value: objType }
+        },
+        vertexShader: `
+          precision highp float;
+          varying vec3 vNormal;
+          varying vec3 vPos;
+          void main() {
+            vPos = position;
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uDensityMult;
+          uniform vec3 uNeonPink;
+          uniform vec3 uNeonViolet;
+          uniform vec3 uNeonGreen;
+          uniform vec3 uNeonOrange;
+          uniform float uThemeMode;
+          uniform float uObjType;
+          varying vec3 vNormal;
+          varying vec3 vPos;
+          ${GLSL_COMMON}
+
+          void main() {
+            vec3 n = normalize(vNormal);
+            vec3 viewDir = vec3(0.0, 0.0, 1.0);
+            float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.1);
+            float keyLight = max(dot(n, normalize(vec3(0.35, 0.65, 0.85))), 0.25);
+            float rimLight = max(dot(n, normalize(vec3(-0.6, 0.4, -0.4))), 0.0);
+
+            float freq = 26.0 * uDensityMult;
+            float phase = 0.0;
+            float thick = 0.24;
+            vec3 neonCol = uNeonOrange;
+
+            if (uObjType > 1.5 && uObjType < 2.5) {
+              // --- PLAN 1 : PEYOTL (Courbes radiales Op-Art Vert & Orange Fluo) ---
+              float r = length(vPos.xz);
+              float angle = atan(vPos.z, vPos.x);
+              float wave = sin(angle * 8.0) * 0.085 + sin(angle * 16.0 + uTime * 1.0) * 0.022;
+              phase = (r * 2.55 + wave) * (freq * 1.25) - uTime * 1.35;
+              thick = mix(0.14, 0.35, 0.5 + 0.5 * cos(angle * 8.0));
+
+              float crownMix = 1.0 - smoothstep(0.08, 0.56, r);
+              neonCol = mix(uNeonGreen, uNeonOrange, crownMix);
+              if (uThemeMode > 1.5 && uThemeMode < 2.5) {
+                neonCol = neonSpectrum(r * 1.6 - uTime * 0.15);
+              }
+            } else if (uObjType < 0.5) {
+              // --- PLAN 2 : CERF HUICHOL ---
+              float wave = sin(vPos.x * 6.5 + uTime * 0.8) * 0.08 + cos(vPos.z * 7.0 - uTime * 0.55) * 0.035;
+              phase = (vPos.y * 1.75 + abs(vPos.x) * 0.45 + wave) * freq - uTime * 0.85;
+              thick = mix(0.13, 0.36, 0.5 + 0.5 * sin(vPos.y * 7.0 - uTime * 0.9));
+
+              float hMix = smoothstep(-0.45, 1.25, vPos.y);
+              neonCol = mix(uNeonViolet, mix(uNeonOrange, uNeonPink, smoothstep(0.35, 0.95, hMix)), hMix);
+              if (uThemeMode > 1.5 && uThemeMode < 2.5) {
+                neonCol = neonSpectrum(vPos.y * 0.65 + abs(vPos.x) * 0.4 - uTime * 0.10);
+              }
+            } else if (uObjType < 1.5) {
+              // --- PLAN 2 : CERVEAU 3D ---
+              float wave = sin(vPos.x * 7.2 + uTime * 0.8) * 0.075 + sin(vPos.z * 6.8 - uTime * 0.6) * 0.05;
+              phase = (vPos.y * 1.60 + vPos.x * 0.62 + vPos.z * 0.52 + wave) * (freq * 1.05) + uTime * 0.80;
+              thick = mix(0.13, 0.36, 0.5 + 0.5 * sin(vPos.x * 8.0 + vPos.y * 6.0 + uTime * 0.8));
+
+              float bMix = smoothstep(-0.32, 0.42, vPos.y + vPos.z * 0.25);
+              neonCol = mix(uNeonViolet, uNeonPink, bMix);
+              neonCol = mix(uNeonGreen, neonCol, smoothstep(-0.55, -0.22, vPos.y));
+              if (uThemeMode > 1.5 && uThemeMode < 2.5) {
+                neonCol = neonSpectrum(vPos.y * 0.8 + vPos.x * 0.6 + uTime * 0.12);
+              }
+            } else if (uObjType > 3.5) {
+              // --- ACCENTS VERT FLUO ---
+              float wave = sin(vPos.y * 9.0 + uTime) * 0.055;
+              phase = (vPos.x * 1.7 + vPos.y * 1.3 + wave) * freq + uTime * 1.05;
+              thick = 0.26;
+              neonCol = uNeonGreen;
+            } else {
+              // --- ORNEMENTS (Mandala, Molécule) ---
+              float wave = sin(vPos.y * 8.5 - uTime * 0.85) * 0.06;
+              phase = (length(vPos) * 2.0 + vPos.x * 0.85 + vPos.y * 0.85 + wave) * (freq * 0.95) + uTime * 1.05;
+              thick = mix(0.15, 0.35, 0.5 + 0.5 * sin(vPos.x * 10.0 + uTime));
+              neonCol = neonSpectrum(length(vPos) * 1.4 + vPos.x * 0.8 + uTime * 0.12);
+            }
+
+            float stripe = variableOpArtLine(phase, thick);
+
+            if (uThemeMode > 2.5) {
+              neonCol = vec3(0.98);
+            }
+
+            vec3 troughColor = neonCol * 0.06 + vec3(0.012, 0.008, 0.022);
+            vec3 litRidge = neonCol * (0.74 + 0.66 * keyLight + 0.35 * rimLight);
+
+            vec3 finalCol = mix(troughColor, litRidge, stripe);
+            finalCol += neonCol * fresnel * 0.50;
+
+            gl_FragColor = vec4(finalCol, 1.0);
+          }
+        `
+      }));
+    }
+
+    const deerMat      = createOpArtObjectMaterial(0.0);
+    const brainMat     = createOpArtObjectMaterial(1.0);
+    const peyoteMat    = createOpArtObjectMaterial(2.0);
+    const ornamentMat  = createOpArtObjectMaterial(3.0);
+    const neonGreenMat = createOpArtObjectMaterial(4.0);
+
+    const darkFeatureMat = registerInteriorMaterial(new THREE.MeshStandardMaterial({
+      color: 0x05030a,
+      roughness: 0.25,
+      metalness: 0.35
+    }));
+
+    // =========================================================================
+    // 7. PLAN 2 : LE MILIEU DE PLAN (Z = -0.35)
+    // =========================================================================
+    const midGroup = new THREE.Group();
+    midGroup.position.set(0, 0, -0.35);
+    rootGroup.add(midGroup);
+
+    function createTaperedTube(points, radiusStart, radiusEnd, tubularSegments = 40, radialSegments = 14) {
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geo = new THREE.TubeGeometry(curve, tubularSegments, 1.0, radialSegments, false);
+      const pos = geo.attributes.position;
+      const ringSize = radialSegments + 1;
+
+      for (let i = 0; i <= tubularSegments; i++) {
+        const u = i / tubularSegments;
+        const center = curve.getPointAt(u);
+        const r = THREE.MathUtils.lerp(radiusStart, radiusEnd, Math.pow(u, 0.82));
+        for (let j = 0; j < ringSize; j++) {
+          const idx = i * ringSize + j;
+          const vx = pos.getX(idx) - center.x;
+          const vy = pos.getY(idx) - center.y;
+          const vz = pos.getZ(idx) - center.z;
+          pos.setXYZ(idx, center.x + vx * r, center.y + vy * r, center.z + vz * r);
+        }
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7A. CERF HUICHOL 3D + MANDALA
+    // -------------------------------------------------------------------------
+    const huicholMidGroup = new THREE.Group();
+    midGroup.add(huicholMidGroup);
+
+    function buildSculptedDeer3D() {
+      const deer = new THREE.Group();
+
+      const headGeo = new THREE.SphereGeometry(1.0, 64, 56);
+      const pos = headGeo.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        const ux = pos.getX(i);
+        const uy = pos.getY(i);
+        const uz = pos.getZ(i);
+
+        const t = (1.0 - uy) * 0.5;
+        let y = THREE.MathUtils.lerp(0.36, -0.44, Math.pow(t, 0.92));
+
+        const browBulge = Math.exp(-Math.pow((t - 0.32) / 0.16, 2.0)) * 0.095;
+        const snoutTaper = THREE.MathUtils.lerp(0.27, 0.08, Math.pow(t, 1.15));
+        let halfW = snoutTaper + browBulge;
+        if (uz > 0.2 && t > 0.45) halfW *= 0.86;
+        let x = ux * halfW;
+
+        let halfD = THREE.MathUtils.lerp(0.25, 0.085, Math.pow(t, 1.1));
+        let zForward = Math.pow(Math.max(0, t - 0.22) / 0.78, 1.12) * 0.32;
+
+        const eyeDist = Math.hypot((Math.abs(ux) - 0.68) * 1.4, (t - 0.38) * 3.5);
+        const socketIndent = Math.exp(-eyeDist * eyeDist * 3.2) * (uz > 0 ? 0.04 : 0.0);
+        const bridgeRidge = (uz > 0.5 && t > 0.35) ? Math.pow(uz, 3.0) * 0.022 : 0.0;
+
+        if (uz < 0 && t > 0.55) zForward += (t - 0.55) * 0.20;
+        let z = uz * halfD + zForward - socketIndent + bridgeRidge;
+
+        pos.setXYZ(i, x, y, z);
+      }
+      headGeo.computeVertexNormals();
+      const headMesh = new THREE.Mesh(headGeo, deerMat);
+      headMesh.renderOrder = 4;
+      deer.add(headMesh);
+
+      const noseGeo = new THREE.SphereGeometry(0.064, 24, 20);
+      noseGeo.scale(1.18, 0.82, 0.95);
+      const noseMesh = new THREE.Mesh(noseGeo, ornamentMat);
+      noseMesh.position.set(0, -0.41, 0.37);
+      noseMesh.renderOrder = 5;
+      deer.add(noseMesh);
+
+      const neckGeo = createTaperedTube([
+        new THREE.Vector3(0, -0.06, -0.08),
+        new THREE.Vector3(0, -0.44, -0.14),
+        new THREE.Vector3(0, -0.84, -0.18)
+      ], 0.15, 0.21, 32, 24);
+      const neckMesh = new THREE.Mesh(neckGeo, deerMat);
+      neckMesh.renderOrder = 4;
+      deer.add(neckMesh);
+
+      [-1, 1].forEach((side) => {
+        const earGeo = new THREE.SphereGeometry(0.14, 24, 24);
+        const ePos = earGeo.attributes.position;
+        for (let i = 0; i < ePos.count; i++) {
+          let ex = ePos.getX(i);
+          let ey = ePos.getY(i);
+          let ez = ePos.getZ(i);
+          const u = (ey + 0.14) / 0.28;
+          const leafWidth = Math.sin(Math.pow(u, 0.72) * Math.PI) * 1.15 + (1.0 - u) * 0.2;
+          ex *= leafWidth;
+          ey *= 1.5;
+          ez = ez * 0.22 - (1.0 - Math.pow(ex / 0.16, 2.0)) * 0.03 * Math.sin(u * Math.PI);
+          ePos.setXYZ(i, ex, ey, ez);
+        }
+        earGeo.computeVertexNormals();
+        const ear = new THREE.Mesh(earGeo, deerMat);
+        ear.position.set(side * 0.34, 0.23, -0.02);
+        ear.rotation.z = -side * 0.92;
+        ear.rotation.y = side * 0.32;
+        ear.rotation.x = 0.15;
+        ear.renderOrder = 4;
+        deer.add(ear);
+
+        const eyeHolder = new THREE.Group();
+        eyeHolder.position.set(side * 0.175, 0.048, 0.195);
+        eyeHolder.rotation.y = side * 0.48;
+        eyeHolder.rotation.z = -side * 0.14;
+
+        const eyeGeo = new THREE.SphereGeometry(0.040, 20, 16);
+        eyeGeo.scale(1.25, 0.78, 0.65);
+        const eyeMesh = new THREE.Mesh(eyeGeo, neonGreenMat);
+        eyeMesh.renderOrder = 5;
+        eyeHolder.add(eyeMesh);
+
+        const pupilGeo = new THREE.SphereGeometry(0.022, 16, 16);
+        pupilGeo.scale(1.1, 0.85, 0.6);
+        const pupilMesh = new THREE.Mesh(pupilGeo, darkFeatureMat);
+        pupilMesh.position.z = 0.016;
+        pupilMesh.renderOrder = 6;
+        eyeHolder.add(pupilMesh);
+        deer.add(eyeHolder);
+
+        const mainBeamGeo = createTaperedTube([
+          new THREE.Vector3(side * 0.11, 0.30, 0.02),
+          new THREE.Vector3(side * 0.28, 0.50, 0.07),
+          new THREE.Vector3(side * 0.46, 0.82, 0.10),
+          new THREE.Vector3(side * 0.38, 1.18, 0.04),
+          new THREE.Vector3(side * 0.18, 1.42, -0.02)
+        ], 0.032, 0.006, 40, 14);
+        const mainBeam = new THREE.Mesh(mainBeamGeo, deerMat);
+        mainBeam.renderOrder = 4;
+        deer.add(mainBeam);
+
+        const browTineGeo = createTaperedTube([
+          new THREE.Vector3(side * 0.21, 0.42, 0.05),
+          new THREE.Vector3(side * 0.17, 0.62, 0.20),
+          new THREE.Vector3(side * 0.10, 0.78, 0.25)
+        ], 0.022, 0.005, 22, 12);
+        const browTine = new THREE.Mesh(browTineGeo, deerMat);
+        browTine.renderOrder = 4;
+        deer.add(browTine);
+
+        const midTineGeo = createTaperedTube([
+          new THREE.Vector3(side * 0.40, 0.72, 0.09),
+          new THREE.Vector3(side * 0.30, 0.98, 0.18),
+          new THREE.Vector3(side * 0.20, 1.15, 0.20)
+        ], 0.020, 0.005, 22, 12);
+        const midTine = new THREE.Mesh(midTineGeo, deerMat);
+        midTine.renderOrder = 4;
+        deer.add(midTine);
+
+        const starShape = new THREE.Shape();
+        const spikes = 5;
+        for (let s = 0; s < spikes * 2; s++) {
+          const rad = s % 2 === 0 ? 0.098 : 0.040;
+          const ang = (s * Math.PI) / spikes + Math.PI / 2;
+          const sx = Math.cos(ang) * rad;
+          const sy = Math.sin(ang) * rad;
+          if (s === 0) starShape.moveTo(sx, sy);
+          else starShape.lineTo(sx, sy);
+        }
+        starShape.closePath();
+        const starGeo = new THREE.ExtrudeGeometry(starShape, {
+          depth: 0.022,
+          bevelEnabled: true,
+          bevelSize: 0.006,
+          bevelThickness: 0.006
+        });
+        const starMesh = new THREE.Mesh(starGeo, neonGreenMat);
+        starMesh.position.set(side * 0.50, 0.12, -0.05);
+        starMesh.renderOrder = 4;
+        deer.add(starMesh);
+      });
+
+      return deer;
+    }
+
+    const deer3D = buildSculptedDeer3D();
+    deer3D.position.set(0, 0.62, 0.05);
+    deer3D.scale.setScalar(0.88);
+    huicholMidGroup.add(deer3D);
+
+    const mandalaGroup = new THREE.Group();
+    mandalaGroup.position.set(0, -0.32, 0.15);
+    huicholMidGroup.add(mandalaGroup);
+
+    for (let ring = 0; ring < 3; ring++) {
+      const count = 12 + ring * 6;
+      const radius = 0.20 + ring * 0.16;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const petalGeo = new THREE.TorusGeometry(0.075 - ring * 0.010, 0.013, 12, 24, Math.PI * 1.38);
+        const matChoice = ring === 0 ? ornamentMat : (ring === 1 ? neonGreenMat : deerMat);
+        const petal = new THREE.Mesh(petalGeo, matChoice);
+        petal.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, ring * 0.025);
+        petal.rotation.z = angle - Math.PI * 0.18;
+        petal.renderOrder = 3;
+        mandalaGroup.add(petal);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7B. CERVEAU ANATOMIQUE 3D + MOLÉCULE
+    // -------------------------------------------------------------------------
+    const clinicalMidGroup = new THREE.Group();
+    clinicalMidGroup.visible = false;
+    midGroup.add(clinicalMidGroup);
+
+    function corticalFold(x, y, z) {
+      const w1 = Math.sin(x * 9.0 + Math.cos(y * 7.8) * 1.6 + z * 6.8);
+      const w2 = Math.cos(y * 9.8 - Math.sin(z * 8.5) * 1.5 + x * 6.5);
+      const ridge1 = 1.0 - Math.abs(w1);
+      const ridge2 = 1.0 - Math.abs(w2);
+      return ridge1 * 0.58 + ridge2 * 0.42;
+    }
+
+    function buildAnatomicalBrainAndMolecule() {
+      const group = new THREE.Group();
+
+      [-1, 1].forEach((side) => {
+        const hemiGeo = new THREE.SphereGeometry(0.45, 72, 64);
+        const pos = hemiGeo.attributes.position;
+
+        for (let i = 0; i < pos.count; i++) {
+          let x = pos.getX(i);
+          let y = pos.getY(i);
+          let z = pos.getZ(i);
+
+          const r0 = Math.hypot(x, y, z) || 1.0;
+          const nx = x / r0;
+          const ny = y / r0;
+          const nz = z / r0;
+
+          if (nx * side < 0) x *= 0.16;
+          else x *= 0.94;
+
+          y *= 1.08;
+          z *= 1.28;
+
+          const temporalMask = Math.exp(-Math.pow((ny + 0.35) / 0.28, 2.0)) *
+                               Math.exp(-Math.pow((nz - 0.05) / 0.45, 2.0)) *
+                               Math.max(0, nx * side);
+          x += side * temporalMask * 0.10;
+          y -= temporalMask * 0.05;
+
+          const sylvian = Math.exp(-Math.pow((ny + 0.16 - nz * 0.25) / 0.08, 2.0)) *
+                          Math.max(0, nx * side - 0.3);
+          x -= side * sylvian * 0.07;
+
+          if (ny < -0.35) {
+            y = THREE.MathUtils.lerp(y, -0.34, Math.min(1.0, (-ny - 0.35) * 1.4));
+          }
+
+          const fold = corticalFold(nx, ny, nz);
+          const displace = (fold - 0.45) * 0.048;
+          x += nx * displace;
+          y += ny * displace;
+          z += nz * displace;
+
+          pos.setXYZ(i, x + side * 0.045, y, z);
+        }
+        hemiGeo.computeVertexNormals();
+        const hemiMesh = new THREE.Mesh(hemiGeo, brainMat);
+        hemiMesh.renderOrder = 4;
+        group.add(hemiMesh);
+      });
+
+      [-1, 1].forEach((side) => {
+        const cereGeo = new THREE.SphereGeometry(0.18, 36, 28);
+        const cPos = cereGeo.attributes.position;
+        for (let i = 0; i < cPos.count; i++) {
+          let cx = cPos.getX(i);
+          let cy = cPos.getY(i);
+          let cz = cPos.getZ(i);
+          const folia = Math.sin(cy * 52.0) * 0.009;
+          cx = cx * 1.15 + side * 0.13;
+          cy = cy * 0.72 - 0.35;
+          cz = cz * 0.95 - 0.22 + folia;
+          cPos.setXYZ(i, cx, cy, cz);
+        }
+        cereGeo.computeVertexNormals();
+        const cereMesh = new THREE.Mesh(cereGeo, brainMat);
+        cereMesh.renderOrder = 4;
+        group.add(cereMesh);
+      });
+
+      const stemGeo = createTaperedTube([
+        new THREE.Vector3(0, -0.22, -0.04),
+        new THREE.Vector3(0, -0.44, -0.10),
+        new THREE.Vector3(0, -0.62, -0.14)
+      ], 0.082, 0.052, 20, 16);
+      const stemMesh = new THREE.Mesh(stemGeo, brainMat);
+      stemMesh.renderOrder = 4;
+      group.add(stemMesh);
+
+      const molGroup = new THREE.Group();
+      molGroup.position.set(0, -0.68, 0.22);
+      molGroup.scale.setScalar(0.84);
+
+      const atomGeo = new THREE.SphereGeometry(0.042, 18, 18);
+      const bondCyl = (p1, p2, radius = 0.015) => {
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const len = dir.length();
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 10), neonGreenMat);
+        cyl.position.copy(p1).add(p2).multiplyScalar(0.5);
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        cyl.renderOrder = 5;
+        return cyl;
+      };
+
+      const ringPts = [];
+      const rHex = 0.25;
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        const pt = new THREE.Vector3(Math.cos(a) * rHex, Math.sin(a) * rHex, 0);
+        ringPts.push(pt);
+        const atom = new THREE.Mesh(atomGeo, ornamentMat);
+        atom.position.copy(pt);
+        atom.renderOrder = 5;
+        molGroup.add(atom);
+      }
+      for (let k = 0; k < 6; k++) {
+        const p1 = ringPts[k];
+        const p2 = ringPts[(k + 1) % 6];
+        molGroup.add(bondCyl(p1, p2));
+        if (k % 2 === 0) {
+          molGroup.add(bondCyl(p1.clone().multiplyScalar(0.80), p2.clone().multiplyScalar(0.80), 0.009));
+        }
+      }
+
+      [2, 3, 4].forEach((idx) => {
+        const base = ringPts[idx];
+        const dir = base.clone().normalize();
+        const oPt = base.clone().addScaledVector(dir, 0.17);
+        const cPt = oPt.clone().add(new THREE.Vector3(dir.y * 0.12, -dir.x * 0.12, 0.08));
+        molGroup.add(bondCyl(base, oPt), bondCyl(oPt, cPt));
+        const aO = new THREE.Mesh(atomGeo, deerMat);
+        aO.position.copy(oPt);
+        aO.renderOrder = 5;
+        const aC = new THREE.Mesh(atomGeo, neonGreenMat);
+        aC.position.copy(cPt);
+        aC.renderOrder = 5;
+        molGroup.add(aO, aC);
+      });
+
+      const c1 = ringPts[0].clone().add(new THREE.Vector3(0.19, 0.08, 0.05));
+      const c2 = c1.clone().add(new THREE.Vector3(0.17, -0.10, -0.04));
+      const n1 = c2.clone().add(new THREE.Vector3(0.17, 0.08, 0.06));
+      molGroup.add(bondCyl(ringPts[0], c1), bondCyl(c1, c2), bondCyl(c2, n1));
+      [c1, c2, n1].forEach((pt, idx) => {
+        const m = new THREE.Mesh(atomGeo, idx === 2 ? deerMat : neonGreenMat);
+        m.position.copy(pt);
+        m.renderOrder = 5;
+        molGroup.add(m);
+      });
+
+      group.add(molGroup);
+      group.userData.molGroup = molGroup;
+      return group;
+    }
+
+    const brainAndMol = buildAnatomicalBrainAndMolecule();
+    brainAndMol.position.set(0, 0.65, 0.05);
+    clinicalMidGroup.add(brainAndMol);
+
+    // =========================================================================
+    // 8. PLAN 1 : PEYOTL 3D (Z = +0.20)
+    // =========================================================================
+    const fgGroup = new THREE.Group();
+    fgGroup.position.set(0, -1.48, 0.20);
+    rootGroup.add(fgGroup);
+
+    function smoothstep(min, max, value) {
+      const x = Math.max(0, Math.min(1, (value - min) / (max - min)));
+      return x * x * (3 - 2 * x);
+    }
+
+    function buildPeyote3D() {
+      const peyote = new THREE.Group();
+
+      const crownGeo = new THREE.SphereGeometry(0.60, 64, 48);
+      const pos = crownGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i);
+        let y = pos.getY(i);
+        let z = pos.getZ(i);
+
+        y *= 0.72;
+        const rXZ = Math.sqrt(x * x + z * z);
+        const angle = Math.atan2(z, x);
+        const ribs = Math.pow(Math.abs(Math.cos(angle * 4.0)), 0.65);
+        const swell = 1.0 + ribs * 0.22 * smoothstep(0.05, 0.56, rXZ);
+
+        x *= swell;
+        z *= swell;
+        y += ribs * 0.045 * smoothstep(0.08, 0.50, rXZ);
+        pos.setXYZ(i, x, y, z);
+      }
+      crownGeo.computeVertexNormals();
+      const crownMesh = new THREE.Mesh(crownGeo, peyoteMat);
+      crownMesh.rotation.x = 0.38;
+      crownMesh.renderOrder = 6;
+      peyote.add(crownMesh);
+
+      for (let p = 0; p < 10; p++) {
+        const a = (p / 10) * Math.PI * 2;
+        const fGeo = new THREE.ConeGeometry(0.050, 0.20, 12);
+        fGeo.scale(1.0, 1.0, 0.35);
+        const fMesh = new THREE.Mesh(fGeo, deerMat);
+        fMesh.position.set(Math.cos(a) * 0.10, 0.40, Math.sin(a) * 0.10 + 0.13);
+        fMesh.rotation.z = -Math.cos(a) * 0.65;
+        fMesh.rotation.x = Math.sin(a) * 0.65 + 0.38;
+        fMesh.renderOrder = 7;
+        peyote.add(fMesh);
+      }
+
+      return peyote;
+    }
+
+    const peyote3D = buildPeyote3D();
+    fgGroup.add(peyote3D);
+
+    // =========================================================================
+    // 9. CONTRÔLES INTERACTIFS
+    // =========================================================================
+    let isImmersive = false;
+    let isStandardDensity = true;
+
+    const themeBtns = [
+      'btn-theme-huichol',
+      'btn-theme-neuro',
+      'btn-theme-allneon',
+      'btn-theme-mono'
+    ];
+    function activateThemeBtn(id) {
+      themeBtns.forEach(b => document.getElementById(b).classList.toggle('active', b === id));
+    }
+
+    document.getElementById('btn-theme-huichol').onclick = () => {
+      activateThemeBtn('btn-theme-huichol');
+      sharedUniforms.uThemeMode.value = 0.0;
+      sharedUniforms.uFrameTop.value.set('#ff148f');
+      sharedUniforms.uFrameBot.value.set('#ff6b00');
+      sharedUniforms.uFrameBg.value.set('#ffffff');
+      borderMat.color.set('#ff148f');
+      huicholMidGroup.visible = true;
+      clinicalMidGroup.visible = false;
+      fgGroup.visible = true;
+    };
+
+    document.getElementById('btn-theme-neuro').onclick = () => {
+      activateThemeBtn('btn-theme-neuro');
+      sharedUniforms.uThemeMode.value = 1.0;
+      sharedUniforms.uFrameTop.value.set('#1aff5c');
+      sharedUniforms.uFrameBot.value.set('#ff7b00');
+      sharedUniforms.uFrameBg.value.set('#05040a');
+      borderMat.color.set('#1aff5c');
+      huicholMidGroup.visible = false;
+      clinicalMidGroup.visible = true;
+      fgGroup.visible = true;
+    };
+
+    document.getElementById('btn-theme-allneon').onclick = () => {
+      activateThemeBtn('btn-theme-allneon');
+      sharedUniforms.uThemeMode.value = 2.0;
+      sharedUniforms.uFrameBg.value.set('#05040a');
+      borderMat.color.set('#9e1aff');
+      huicholMidGroup.visible = true;
+      clinicalMidGroup.visible = false;
+      fgGroup.visible = true;
+    };
+
+    document.getElementById('btn-theme-mono').onclick = () => {
+      activateThemeBtn('btn-theme-mono');
+      sharedUniforms.uThemeMode.value = 3.0;
+      sharedUniforms.uFrameTop.value.set('#ffffff');
+      sharedUniforms.uFrameBot.value.set('#dcdce5');
+      sharedUniforms.uFrameBg.value.set('#05040a');
+      borderMat.color.set('#ffffff');
+      huicholMidGroup.visible = true;
+      clinicalMidGroup.visible = false;
+      fgGroup.visible = false;
+    };
+
+    const btnDensity = document.getElementById('btn-density');
+    btnDensity.onclick = () => {
+      isStandardDensity = !isStandardDensity;
+      sharedUniforms.uDensityMult.value = isStandardDensity ? 1.0 : 1.38;
+      btnDensity.textContent = isStandardDensity ? 'Trame : Op-Art' : 'Trame : Dense';
+    };
+
+    const btnView = document.getElementById('btn-view');
+    btnView.onclick = () => {
+      isImmersive = !isImmersive;
+      btnView.textContent = isImmersive ? 'Vue : Sphère Intérieure' : 'Vue : Carte 3D';
+      btnView.classList.toggle('active', isImmersive);
+
+      cardBodyGroup.visible = !isImmersive;
+      interiorMaterials.forEach((mat) => {
+        mat.stencilWrite = !isImmersive;
+        mat.stencilFunc = isImmersive ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc;
+      });
+    };
+
+    // =========================================================================
+    // 10. INTERACTION TACTILE / SOURIS & BOUCLE D'ANIMATION
+    // =========================================================================
+    const targetMouse = new THREE.Vector2(0, 0);
+    const currentMouse = new THREE.Vector2(0, 0);
+
+    function updatePointer(clientX, clientY) {
+      targetMouse.x = (clientX / window.innerWidth) * 2 - 1;
+      targetMouse.y = -(clientY / window.innerHeight) * 2 + 1;
+    }
+
+    window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY));
+    window.addEventListener('pointerdown', (e) => updatePointer(e.clientX, e.clientY));
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      currentMouse.lerp(targetMouse, 0.08);
+
+      sharedUniforms.uTime.value = t;
+      sharedUniforms.uTilt.value.copy(currentMouse);
+
+      // Caméra placée au cœur de la sphère en vue intérieure + grand angle immersif (FOV 80°)
+      const targetCamZ = isImmersive ? 1.35 : 7.1;
+      const targetFov = isImmersive ? 80 : 42;
+      camera.position.z += (targetCamZ - camera.position.z) * 0.075;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * 0.075;
+        camera.updateProjectionMatrix();
+      }
+
+      if (!isImmersive) {
+        rootGroup.rotation.y = currentMouse.x * 0.44;
+        rootGroup.rotation.x = -currentMouse.y * 0.34;
+        camera.position.x += (0 - camera.position.x) * 0.08;
+        camera.position.y += (0 - camera.position.y) * 0.08;
+        camera.lookAt(0, 0, -0.5);
+      } else {
+        // Panorama intérieur de la sphère : regard libre vers la voûte, l'horizon et le sol courbe
+        rootGroup.rotation.y += (0 - rootGroup.rotation.y) * 0.08;
+        rootGroup.rotation.x += (0 - rootGroup.rotation.x) * 0.08;
+        camera.position.x += (currentMouse.x * 0.45 - camera.position.x) * 0.075;
+        camera.position.y += (currentMouse.y * 0.35 - camera.position.y) * 0.075;
+        const lookYaw = currentMouse.x * 1.15;
+        const lookPitch = currentMouse.y * 0.85;
+        camera.lookAt(
+          Math.sin(lookYaw) * 3.2,
+          lookPitch * 2.8,
+          1.35 - Math.cos(lookYaw) * 3.2
+        );
+      }
+
+      roomGroup.position.x = isImmersive ? 0 : -currentMouse.x * 0.14;
+      roomGroup.position.y = isImmersive ? 0 : -currentMouse.y * 0.14;
+
+      midGroup.position.x = -currentMouse.x * 0.06;
+      midGroup.position.y = -currentMouse.y * 0.06;
+
+      fgGroup.position.x = currentMouse.x * 0.06;
+      fgGroup.position.y = -1.48 + currentMouse.y * 0.06;
+
+      deer3D.rotation.y = Math.sin(t * 0.55) * 0.16 + currentMouse.x * 0.24;
+      deer3D.rotation.x = Math.cos(t * 0.45) * 0.05;
+      deer3D.position.y = 0.62 + Math.sin(t * 1.05) * 0.03;
+
+      mandalaGroup.rotation.z = t * 0.15;
+      mandalaGroup.children.forEach((child, idx) => {
+        child.rotation.z += (idx % 2 === 0 ? 0.0025 : -0.0025);
+      });
+
+      if (clinicalMidGroup.visible) {
+        brainAndMol.rotation.y = Math.sin(t * 0.48) * 0.24 + currentMouse.x * 0.28;
+        brainAndMol.rotation.x = Math.cos(t * 0.38) * 0.08;
+        brainAndMol.userData.molGroup.rotation.y = t * 0.55;
+        brainAndMol.userData.molGroup.rotation.x = Math.sin(t * 0.4) * 0.22;
+      }
+
+      peyote3D.rotation.y = Math.sin(t * 0.45) * 0.14;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
