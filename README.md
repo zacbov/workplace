@@ -73,6 +73,9 @@ si vos projets doivent appeler Gemini pendant leurs runs.
 | `projets/` | les projets construits par l'agent |
 | `sorties/` | les fichiers produits par les projets |
 | `.github/workflows/run-project.yml` | l'exécuteur générique de projets |
+| `.github/workflows/render-project.yml` | capture d'écran headless (Three.js, pages web) |
+| `scripts/render.js` | le moteur de capture (Playwright) |
+| `projets/<slug>/projet.json` | pilotage par projet : `auto_merge`, etc. |
 
 ## Limites connues
 

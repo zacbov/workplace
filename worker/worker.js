@@ -43,6 +43,24 @@ const TOOL_DECLARATIONS = [
     },
   },
   {
+    name: "view_image",
+    description: "Affiche une image du dépôt (max ~1 Mo, ex : sorties/mon-projet/capture.png) pour que tu la regardes réellement. À utiliser après un rendu pour évaluer visuellement le résultat avant de conclure.",
+    parameters: { type: "object", properties: { path: { type: "string", description: "Chemin de l'image dans le dépôt" } }, required: ["path"] },
+  },
+  {
+    name: "merge_pr",
+    description: "Fusionne ta propre pull request, UNIQUEMENT si le projet concerné a auto_merge:true dans projets/<slug>/projet.json et si la PR ne touche que ce projet et ses sorties. Déclenche ensuite le workflow du projet sauf si run_after est false.",
+    parameters: {
+      type: "object",
+      properties: {
+        number: { type: "number", description: "Numéro de la pull request" },
+        slug: { type: "string", description: "Nom du projet (dossier sous projets/)" },
+        run_after: { type: "boolean", description: "Déclencher run-project.yml après fusion (true par défaut)" },
+      },
+      required: ["number", "slug"],
+    },
+  },
+  {
     name: "dispatch_workflow",
     description: "Déclenche manuellement un workflow GitHub Actions du dépôt (utile pour tester un projet après fusion de la PR).",
     parameters: {
@@ -251,6 +269,7 @@ async function runAgent(env, history, send) {
       return;
     }
     const responses = [];
+    let imageAttachment = null;
     for (const call of calls) {
       const args = call.args || {};
       send({ type: "tool", name: call.name, detail: call.name === "write_file" || call.name === "delete_file" ? args.path : call.name === "commit_and_pr" ? args.title : args.path || "" });
@@ -310,6 +329,38 @@ async function runAgent(env, history, send) {
             result = `pull request créée : ${prUrl}`;
             break;
           }
+          case "view_image": {
+            const data = await gh(env, repoPath(env, args.path));
+            const ext = args.path.toLowerCase().split(".").pop();
+            const mimes = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" };
+            if (!mimes[ext]) throw new Error("format non géré : " + ext);
+            imageAttachment = { mimeType: mimes[ext], data: data.content.replace(/\n/g, "") };
+            result = "image chargée, elle vous est montrée dans le message suivant : " + args.path;
+            break;
+          }
+          case "merge_pr": {
+            const slug = String(args.slug || "").replace(/[^a-zA-Z0-9._-]/g, "");
+            if (!slug) throw new Error("slug de projet manquant");
+            const config = JSON.parse(await readFile(env, "projets/" + slug + "/projet.json"));
+            if (!config.auto_merge) throw new Error("auto_merge est false (ou absent) pour ce projet : fusion manuelle requise, attendez la validation de l'utilisateur");
+            const files = await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pulls/${args.number}/files?per_page=100`);
+            const allowed = ["projets/" + slug + "/", "sorties/" + slug + "/"];
+            const outside = files.map((f) => f.filename).filter((f) => !allowed.some((p) => f.startsWith(p)));
+            if (outside.length) throw new Error("la PR touche des fichiers hors du projet " + slug + " : " + outside.join(", "));
+            await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pulls/${args.number}/merge`, {
+              method: "PUT",
+              body: { merge_method: "merge" },
+            });
+            result = `PR #${args.number} fusionnée (auto_merge du projet ${slug})`;
+            if (args.run_after !== false) {
+              await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/actions/workflows/run-project.yml/dispatches`, {
+                method: "POST",
+                body: { ref: "main", inputs: { project: "projets/" + slug } },
+              });
+              result += " ; workflow run-project.yml déclenché";
+            }
+            break;
+          }
           case "dispatch_workflow":
             await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/actions/workflows/${args.workflow_file}/dispatches`, {
               method: "POST",
@@ -325,6 +376,11 @@ async function runAgent(env, history, send) {
       }
       send({ type: "tool_result", name: call.name, text: String(result).slice(0, 300) });
       responses.push({ functionResponse: { name: call.name, response: { result: String(result).slice(0, 60000) } } });
+      if (imageAttachment) {
+        responses.push({ inlineData: imageAttachment });
+        send({ type: "applied", text: "image vue : " + (args.path || "") });
+        imageAttachment = null;
+      }
     }
     body.contents.push({ role: "user", parts: responses });
   }

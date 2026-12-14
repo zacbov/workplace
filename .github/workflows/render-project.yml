@@ -1,0 +1,44 @@
+name: Rendre un projet (capture)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Dossier du projet web (ex : projets/ma-scene)'
+        required: true
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer Playwright
+        run: |
+          npm install playwright --no-save --no-fund --no-audit
+          npx playwright install chromium --with-deps
+
+      - name: Capturer le rendu
+        run: node scripts/render.js "${{ github.event.inputs.project }}"
+
+      - name: Commiter la capture
+        run: |
+          git config user.name "workplace-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sorties
+          if git diff --cached --quiet; then
+            echo "Aucune capture produite."
+          else
+            git commit -m "sorties: capture de ${{ github.event.inputs.project }} — $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git pull --rebase -X theirs origin main || { git rebase --abort; git rebase -X theirs origin/main; }
+            git push
+          fi

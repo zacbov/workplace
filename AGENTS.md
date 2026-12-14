@@ -21,6 +21,28 @@ l'agent analyse, construit et fait évoluer le dépôt.
 5. Tester : proposer à l'utilisateur de fusionner la PR puis déclencher
    `run-project.yml` (entrée `project` = chemin du dossier du projet).
 
+## Pilotage par projet (projets/<slug>/projet.json)
+
+Chaque projet peut avoir un fichier de pilotage `projet.json` :
+```json
+{ "auto_merge": true, "web": true }
+```
+- `auto_merge: true` → après avoir ouvert la PR, l'agent peut la fusionner lui-même avec l'outil
+  `merge_pr` (le garde-fou vérifie que seuls ce projet et ses sorties sont touchés), puis lance
+  automatiquement `run-project.yml`.
+- `auto_merge: false` ou fichier absent → l'agent ouvre la PR et attend la validation de l'utilisateur.
+- Créer `projet.json` avec auto_merge uniquement si l'utilisateur demande un projet autonome.
+
+## Rendu visuel et vision (projets web / Three.js)
+
+Pour un projet avec un `index.html` (scène Three.js, page web) :
+1. Après fusion, déclencher `render-project.yml` (entrée `project` = dossier du projet) : un
+   navigateur headless capture le rendu dans `sorties/<slug>/capture.png`.
+2. Regarder la capture avec `view_image("sorties/<slug>/capture.png")` et évaluer honnêtement :
+   scène visible ? cadrage ? couleurs ? éléments manquants ?
+3. Corriger le code puis recommencer le cycle jusqu'à un rendu satisfaisant, en résumant ce qui
+   a été vu à chaque itération.
+
 ## Conventions
 
 - Dépôt de documents : l'utilisateur peut joindre des fichiers depuis le tchat (bouton 📎 ou
