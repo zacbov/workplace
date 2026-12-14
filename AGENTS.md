@@ -24,6 +24,8 @@ l'agent analyse, construit et fait évoluer le dépôt.
 ## Conventions
 
 - Réponses en français, concises, sans jargon inutile.
+- Efficacité : explore le dépôt une seule fois par tour (les list_files successifs donnent la même
+  chose si rien n'a changé) ; enchaîne ensuite directement les write_file sans relister.
 - Python 3.12 sur les runners GitHub Actions ; dépendances déclarées, jamais installées à la main.
 - Pas de secrets dans le code : la clé `GEMINI_API_KEY` est disponible dans les workflows
   comme variable d'environnement `GEMINI_API_KEY`.
