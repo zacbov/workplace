@@ -295,7 +295,11 @@ async function runAgent(env, history, send) {
                     : { content: b64encode(item.content), ...(current ? { sha: current } : {}) }),
                 },
               });
-              send({ type: "applied", text: item.content === null ? `supprimé : ${path}` : `écrit : ${path}` });
+              send({
+                type: "applied",
+                text: item.content === null ? `supprimé : ${path}` : `écrit : ${path}`,
+                url: `https://github.com/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/blob/${branch}/${path.split("/").map(encodeURIComponent).join("/")}`,
+              });
             }
             const pr = await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pulls`, {
               method: "POST",
@@ -363,6 +367,28 @@ export default {
         headers: { "content-type": "text/event-stream", "cache-control": "no-cache" },
       });
     }
+    if (url.pathname === "/api/upload" && request.method === "POST") {
+      if (env.ACCESS_CODE) {
+        const provided = request.headers.get("x-access-code");
+        if (provided !== env.ACCESS_CODE) return json({ error: "code d'accès invalide" }, 401);
+      }
+      try {
+        const { name, content } = await request.json();
+        if (!name || !content) return json({ error: "nom ou contenu manquant" }, 400);
+        const safe = name.split(/[\\/]/).pop().replace(/[^\w.\- ()]/g, "_").slice(0, 120);
+        if (!safe) return json({ error: "nom de fichier invalide" }, 400);
+        const repo = await gh(env, `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}`);
+        const path = "inbox/" + safe;
+        const body = { message: "inbox : ajout de " + safe, branch: repo.default_branch, content };
+        if (await tryReadFile(env, path)) {
+          body.sha = (await gh(env, repoPath(env, path))).sha;
+        }
+        await gh(env, repoPath(env, path), { method: "PUT", body });
+        return json({ ok: true, path });
+      } catch (e) {
+        return json({ error: e.message }, 500);
+      }
+    }
     if (url.pathname === "/" || url.pathname === "/index.html") {
       const html = HTML_PAGE.replace("__REQUIRES_CODE__", env.ACCESS_CODE ? "true" : "false");
       return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
@@ -400,6 +426,11 @@ const HTML_PAGE = `<!DOCTYPE html>
   .code{display:flex;gap:8px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;max-width:860px;margin:0 auto;width:100%}
   .code input{max-width:220px}
   #status{color:var(--muted);font-size:12.5px;padding:0 22px 6px;max-width:860px;margin:0 auto;width:100%;min-height:18px}
+  .links{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+  .links a{color:var(--accent);font-size:13px;text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  #chat.drag{outline:2px dashed var(--accent);outline-offset:-10px}
+  #attach{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -407,7 +438,7 @@ const HTML_PAGE = `<!DOCTYPE html>
 <div class="code" id="codeRow" style="display:none"><label>Code d'accès :</label><input id="accessCode" type="password"><button type="button" onclick="saveCode()">OK</button></div>
 <div id="chat"></div>
 <div id="status"></div>
-<form id="form"><input id="input" placeholder="Décrivez le travail à faire dans le dépôt…" autocomplete="off"><button id="send">Envoyer</button></form>
+<form id="form"><input id="input" placeholder="Décrivez le travail à faire dans le dépôt…" autocomplete="off"><button type="button" id="attach" title="Déposer un document dans inbox/">📎</button><input id="file" type="file" multiple style="display:none"><button id="send">Envoyer</button></form>
 <script>
 const chat = document.getElementById('chat');
 const status = document.getElementById('status');
@@ -494,7 +525,25 @@ document.getElementById('form').addEventListener('submit', async (e) => {
           else if (evt.type === 'status'){ status.textContent = evt.text; }
           else if (evt.type === 'tool'){ toolLines.push('⚙ ' + evt.name + (evt.detail ? ' — ' + evt.detail : '')); addEvents(current, toolLines); status.textContent = "action en cours…"; }
           else if (evt.type === 'tool_result'){ toolLines.push('  ' + evt.text); addEvents(current, toolLines); }
-          else if (evt.type === 'applied'){ toolLines.push('✓ ' + evt.text); addEvents(current, toolLines); }
+          else if (evt.type === 'applied'){
+            toolLines.push('✓ ' + evt.text);
+            addEvents(current, toolLines);
+            if (evt.url){
+              const links = document.createElement('div');
+              links.className = 'links';
+              const see = document.createElement('a');
+              see.href = evt.url; see.target = '_blank';
+              see.textContent = '👁 voir sur GitHub — ' + evt.text.replace('écrit : ', '');
+              const dl = document.createElement('a');
+              dl.href = evt.url.replace('/blob/', '/raw/');
+              dl.setAttribute('download', '');
+              dl.textContent = '⬇ télécharger le fichier';
+              links.appendChild(see);
+              links.appendChild(dl);
+              current.appendChild(links);
+              chat.scrollTop = chat.scrollHeight;
+            }
+          }
           else if (evt.type === 'done'){ prUrl = evt.prUrl; }
           else if (evt.type === 'error'){ appendText(current, (replyText ? '\\n\\n' : '') + 'Erreur : ' + evt.error); }
         }
@@ -510,6 +559,31 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   current = null;
   input.focus();
 });
+async function uploadFiles(files){
+  for (const f of files){
+    if (f.size > 15 * 1024 * 1024){ addMsg('model', 'Fichier trop volumineux (max 15 Mo) : ' + f.name); continue; }
+    status.textContent = 'Dépôt de ' + f.name + ' dans inbox/…';
+    try {
+      const dataUrl = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(f); });
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {'content-type':'application/json', ...(localStorage.getItem('wp_code') ? {'x-access-code': localStorage.getItem('wp_code')} : {})},
+        body: JSON.stringify({ name: f.name, content: dataUrl.slice(dataUrl.indexOf(',') + 1) })
+      });
+      const data = await res.json();
+      if (data.error) addMsg('model', 'Erreur de dépôt : ' + data.error);
+      else addMsg("user", "📎 " + data.path + " déposé dans le dépôt — dites maintenant à l'agent ce qu'il doit en faire.");
+    } catch (err){
+      addMsg('model', 'Erreur réseau pendant le dépôt : ' + err.message);
+    }
+  }
+  status.textContent = '';
+}
+document.getElementById('attach').addEventListener('click', () => document.getElementById('file').click());
+document.getElementById('file').addEventListener('change', (e) => { uploadFiles([...e.target.files]); e.target.value = ''; });
+chat.addEventListener('dragover', (e) => { e.preventDefault(); chat.classList.add('drag'); });
+chat.addEventListener('dragleave', () => chat.classList.remove('drag'));
+chat.addEventListener('drop', (e) => { e.preventDefault(); chat.classList.remove('drag'); uploadFiles([...e.dataTransfer.files]); });
 </script>
 </body>
 </html>`;

@@ -23,6 +23,9 @@ l'agent analyse, construit et fait évoluer le dépôt.
 
 ## Conventions
 
+- Dépôt de documents : l'utilisateur peut joindre des fichiers depuis le tchat (bouton 📎 ou
+  glisser-déposer) ; ils arrivent dans inbox/. Quand il dit avoir déposé un document, liste inbox/
+  puis lis-le avant de répondre.
 - Réponses en français, concises, sans jargon inutile.
 - Efficacité : explore le dépôt une seule fois par tour (les list_files successifs donnent la même
   chose si rien n'a changé) ; enchaîne ensuite directement les write_file sans relister.

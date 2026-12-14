@@ -53,9 +53,15 @@ si vos projets doivent appeler Gemini pendant leurs runs.
 1. Ouvrez l'URL du Worker : c'est le tchat.
 2. Tapez votre code d'accès une fois (il reste dans le navigateur).
 3. Décrivez le travail : « analyse inbox/rapport.csv et construis un projet qui… ».
-4. L'agent lit le dépôt, prépare les fichiers et ouvre une **pull request** — vous l'approuvez d'un clic.
-5. Après fusion : Actions → **« Exécuter un projet »** → Run workflow → chemin du projet
+4. **Déposez vos documents directement dans le tchat** : bouton 📎 ou glisser-déposer
+   (max 15 Mo par fichier) — ils arrivent dans `inbox/` du dépôt.
+5. L'agent lit le dépôt, prépare les fichiers et ouvre une **pull request** — vous l'approuvez d'un clic.
+   Chaque fichier créé est cliquable dans le tchat : *👁 voir sur GitHub* et *⬇ télécharger*.
+6. Après fusion : Actions → **« Exécuter un projet »** → Run workflow → chemin du projet
    (ou demandez-le dans le tchat, l'agent sait le déclencher).
+
+> Les liens *⬇ télécharger* pointent vers `raw.githubusercontent.com` : ils fonctionnent
+> tant que le dépôt reste public.
 
 ## Fichiers
 
