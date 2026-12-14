@@ -1,0 +1,1 @@
+# Dépendances du projet test (aucune dépendance externe nécessaire pour l'instant)
