@@ -296,7 +296,8 @@ export default {
       }
     }
     if (url.pathname === "/" || url.pathname === "/index.html") {
-      return new Response(HTML_PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
+      const html = HTML_PAGE.replace("__REQUIRES_CODE__", env.ACCESS_CODE ? "true" : "false");
+      return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
     return new Response("Not found", { status: 404 });
   },
@@ -340,7 +341,8 @@ const HTML_PAGE = `<!DOCTYPE html>
 const chat = document.getElementById('chat');
 const status = document.getElementById('status');
 let history = [];
-if (window.ACCESS_CODE) document.getElementById('codeRow').style.display = 'flex';
+const REQUIRES_CODE = '__REQUIRES_CODE__' === 'true';
+if (REQUIRES_CODE) document.getElementById('codeRow').style.display = 'flex';
 function saveCode(){ localStorage.setItem('wp_code', document.getElementById('accessCode').value); document.getElementById('codeRow').style.display='none'; }
 function addMsg(role, text, events, prUrl){
   const div = document.createElement('div');
@@ -380,6 +382,14 @@ document.getElementById('form').addEventListener('submit', async (e) => {
       headers: {'content-type':'application/json', ...(localStorage.getItem('wp_code') ? {'x-access-code': localStorage.getItem('wp_code')} : {})},
       body: JSON.stringify({messages: history})
     });
+    if (res.status === 401){
+      document.getElementById('codeRow').style.display = 'flex';
+      history.pop();
+      addMsg('model', "Code d'accès requis ou invalide : entrez-le dans le champ en haut, puis renvoyez votre message.");
+      status.textContent = '';
+      send.disabled = false;
+      return;
+    }
     const data = await res.json();
     if (data.error){ addMsg('model', 'Erreur : ' + data.error); }
     else {
