@@ -134,7 +134,7 @@ async function* sseData(res) {
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
     let index;
     while ((index = buffer.indexOf("\n\n")) >= 0) {
       const block = buffer.slice(0, index);
@@ -242,6 +242,10 @@ async function runAgent(env, history, send) {
     }
     body.contents.push({ role: "model", parts: collected });
     const calls = collected.filter((p) => p.functionCall).map((p) => p.functionCall);
+    if (!collected.length) {
+      send({ type: "error", error: "le modèle a renvoyé une réponse vide (réessayez, ou vérifiez le nom du modèle dans les variables)" });
+      return;
+    }
     if (!calls.length) {
       send({ type: "done", prUrl });
       return;
@@ -477,7 +481,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
     while (true){
       const {done, value} = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, {stream:true});
+      buffer += decoder.decode(value, {stream:true}).replace(/\r\n/g, '\n');
       let index;
       while ((index = buffer.indexOf('\\n\\n')) >= 0){
         const block = buffer.slice(0, index);
