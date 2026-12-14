@@ -1,0 +1,50 @@
+name: Exécuter un projet
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Dossier du projet (ex : projets/mon-projet)'
+        required: true
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Lancer le projet
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          PROJECT="${{ github.event.inputs.project }}"
+          if [ -z "$PROJECT" ] || [ ! -d "$PROJECT" ]; then
+            echo "Projet inconnu : '$PROJECT'. Passez un dossier existant, ex : projets/mon-projet."
+            exit 1
+          fi
+          if [ -f "$PROJECT/requirements.txt" ]; then
+            pip install -r "$PROJECT/requirements.txt"
+          fi
+          python "$PROJECT/run.py"
+
+      - name: Commiter les sorties
+        run: |
+          git config user.name "workplace-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sorties
+          if git diff --cached --quiet; then
+            echo "Aucune sortie produite."
+          else
+            git commit -m "sorties: ${{ github.event.inputs.project }} — $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git pull --rebase -X theirs origin main || { git rebase --abort; git rebase -X theirs origin/main; }
+            git push
+          fi

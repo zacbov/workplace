@@ -1,0 +1,10 @@
+name = "workplace"
+main = "worker/worker.js"
+compatibility_date = "2024-12-01"
+
+[vars]
+# GITHUB_OWNER = "zacbov"
+# GITHUB_REPO = "workplace"
+# MODEL = "gemini-4-hydrogen"
+# MODEL_FALLBACK = "gemini-3.8-flash"
+# ACCESS_CODE = "une-phrase-secrette-de-votre-choix"
