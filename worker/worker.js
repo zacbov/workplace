@@ -481,7 +481,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
     while (true){
       const {done, value} = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, {stream:true}).replace(/\r\n/g, '\n');
+      buffer += decoder.decode(value, {stream:true}).replace(/\\r\\n/g, '\\n');
       let index;
       while ((index = buffer.indexOf('\\n\\n')) >= 0){
         const block = buffer.slice(0, index);
