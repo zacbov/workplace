@@ -111,12 +111,12 @@ async function gh(env, path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-async function geminiStream(env, model, body) {
+async function geminiStream(env, model, body, apiKey) {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
     {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(body),
     }
   );
@@ -129,17 +129,24 @@ async function geminiStream(env, model, body) {
 
 async function callModel(env, body, send) {
   const models = [...new Set([env.MODEL || MODEL_DEFAULT, env.MODEL_FALLBACK || MODEL_FALLBACK, MODEL_LAST_RESORT])];
+  const keys = env.GEMINI_API_KEY.split(",").map((k) => k.trim()).filter(Boolean);
   let lastError = null;
   for (const model of models) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        send({ type: "status", text: `réflexion avec ${model}…` });
-        return await geminiStream(env, model, body);
-      } catch (e) {
-        lastError = e;
-        send({ type: "status", text: `${model} indisponible (${e.status || "?"}), nouvelle tentative…` });
-        if (!RETRYABLE.has(e.status)) throw e;
-        await new Promise((r) => setTimeout(r, 1500 * attempt));
+    for (const key of keys) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          send({ type: "status", text: `réflexion avec ${model}…` });
+          return await geminiStream(env, model, body, key);
+        } catch (e) {
+          lastError = e;
+          if (e.status === 429 && keys.length > 1) {
+            send({ type: "status", text: "quota épuisé sur une clé, essai avec la clé suivante…" });
+            break;
+          }
+          send({ type: "status", text: `${model} indisponible (${e.status || "?"}), nouvelle tentative…` });
+          if (!RETRYABLE.has(e.status)) throw e;
+          await new Promise((r) => setTimeout(r, 1500 * attempt));
+        }
       }
     }
   }
