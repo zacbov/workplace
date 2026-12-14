@@ -1,5 +1,6 @@
 const MODEL_DEFAULT = "gemini-3.5-flash";
 const MODEL_FALLBACK = "gemini-3.1-pro-preview";
+const MODEL_LAST_RESORT = "gemini-3.5-flash-lite";
 const MAX_ITERATIONS = 8;
 const RETRYABLE = new Set([429, 500, 502, 503, 504, 522, 524, 529]);
 const pending = new Map();
@@ -127,7 +128,7 @@ async function geminiStream(env, model, body) {
 }
 
 async function callModel(env, body, send) {
-  const models = [env.MODEL || MODEL_DEFAULT, env.MODEL_FALLBACK || MODEL_FALLBACK];
+  const models = [...new Set([env.MODEL || MODEL_DEFAULT, env.MODEL_FALLBACK || MODEL_FALLBACK, MODEL_LAST_RESORT])];
   let lastError = null;
   for (const model of models) {
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -214,6 +215,8 @@ ${tree}
 ## Règles absolues
 - Toute modification passe par write_file / delete_file puis commit_and_pr (une pull request). Jamais de promesse de changement direct sur main.
 - Liste et lis avant d'écrire : comprends toujours la structure et le contenu existants avant de modifier.
+- Économie d'actions : au maximum UNE commande list_files par dossier et par tour. Après la première
+  exploration, enchaîne directement read_file et write_file sans relister — les répétitions sont un défaut.
 - Réponds toujours en français, de façon concise et lisible.
 - Les documents fournis par l'utilisateur sont dans le dossier inbox/. Analyse-les avant de construire.
 - Garde les fichiers petits et lisibles. Un projet = un dossier sous projets/ avec au minimum un README.md et un point d'entrée.
@@ -413,7 +416,13 @@ export default {
         try {
           await runAgent(env, messages, send);
         } catch (e) {
-          await send({ type: "error", error: e.message });
+          let message = e.message;
+          if (/429|quota/i.test(message)) {
+            message = "Tous les quotas Gemini du jour sont épuisés (le tchat et le bot des plantes partagent la même clé). "
+              + "Ils se rechargent à minuit, heure du Pacifique. Les modifications préparées juste avant l'arrêt sont perdues : "
+              + "renvoyez votre demande une fois les quotas rechargés.";
+          }
+          await send({ type: "error", error: message });
         } finally {
           clearInterval(heartbeat);
           await writer.close().catch(() => {});
