@@ -33,6 +33,35 @@ Chaque projet peut avoir un fichier de pilotage `projet.json` :
 - `auto_merge: false` ou fichier absent → l'agent ouvre la PR et attend la validation de l'utilisateur.
 - Créer `projet.json` avec auto_merge uniquement si l'utilisateur demande un projet autonome.
 
+## Planification autonome (projets/<slug>/plan.json)
+
+Un cron générique (`.github/workflows/plan.yml`, toutes les 30 min) exécute les tâches
+planifiées décrites dans `projets/<slug>/plan.json`. Ne modifiez JAMAIS ce workflow ni
+`scripts/plan.py` : pour planifier ou arrêter une tâche, créez/modifiez uniquement le
+`plan.json` du projet :
+```json
+{
+  "enabled": true,
+  "every_hours": 24,
+  "type": "prompt",
+  "prompt": "Consigne exécutée par les modèles de travail (gemini-4-hydrogen / gemini-3.8-flash). Le résultat est déposé dans sorties/<slug>/.",
+  "ping": true
+}
+```
+- `type: "prompt"` → le planificateur envoie `prompt` aux modèles de travail et enregistre la
+  réponse dans `sorties/<slug>/` (un fichier horodaté par exécution).
+- `type: "project"` → le planificateur exécute `projets/<slug>/run.py` (après installation de
+  `requirements.txt` si présent). Utilisez ce type quand le projet a un `run.py`.
+- `every_hours` : fréquence en heures, minimum 0,5 (le cron passe toutes les 30 min).
+- `enabled: false` → tâche en pause, sans supprimer le plan.
+- `ping: true` (défaut) → feu vert exigé avant tout appel, sinon la tâche est reportée.
+- Une tâche qui échoue est retentée automatiquement au prochain passage.
+
+Quand l'utilisateur demande une tâche récurrente, proposez-lui le plan (fréquence + type),
+puis créez le `plan.json`. À la première création, rappelez-lui de déclencher une fois
+`plan.yml` manuellement (Actions → Planificateur autonome → Run workflow) pour valider et
+garantir l'enregistrement du cron.
+
 ## Rendu visuel et vision (projets web / Three.js)
 
 Pour un projet avec un `index.html` (scène Three.js, page web) :

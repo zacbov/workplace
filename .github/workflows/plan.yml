@@ -1,0 +1,38 @@
+name: Planificateur autonome
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Exécuter les tâches planifiées
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/plan.py
+
+      - name: Commiter les sorties
+        run: |
+          git config user.name "workplace-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sorties
+          if git diff --cached --quiet; then
+            echo "Aucune sortie produite."
+          else
+            git commit -m "plan: exécution des tâches planifiées — $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git pull --rebase -X theirs origin main || { git rebase --abort; git rebase -X theirs origin/main; }
+            git push
+          fi
