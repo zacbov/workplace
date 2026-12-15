@@ -2,7 +2,7 @@ name: Planificateur autonome
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/27 * * * *'
   workflow_dispatch:
 
 permissions:
