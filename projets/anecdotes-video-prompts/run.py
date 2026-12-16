@@ -1,10 +1,10 @@
 """Enrichit chaque ligne des storyboards EGO d'un prompt vidéo (visuel + bruitages).
 
-Incrémental : la feuille Prompts_Video est créée puis reprise d'un run à l'autre ;
-les lignes PAUSE (silences) sont ignorées et les lignes déjà pourvues ne sont
+Le classeur d'origine est conservé intact : la feuille Prompts_Video est ajoutée
+à côté (double sauvegarde). Incrémental : les lignes PAUSE (silences) et les
+lignes d'annexe sont ignorées (marquées -), les lignes déjà pourvues ne sont
 jamais refaites. En cas de quota épuisé, la progression est sauvegardée et le
-prochain run reprend là où celui-ci s'est arrêté. Aucun texte de remplacement :
-une ligne sans prompt reste simplement à faire.
+prochain run reprend. Aucun texte de remplacement.
 """
 import io
 import os
@@ -44,6 +44,14 @@ def fetch_storyboards():
     return files
 
 
+def find_header(rows):
+    for i, row in enumerate(rows):
+        for cell in row:
+            if cell is not None and str(cell).strip().lower() == "type":
+                return i
+    return None
+
+
 def column_index(header, keyword):
     for i, cell in enumerate(header):
         if cell and keyword in str(cell).strip().lower():
@@ -51,60 +59,63 @@ def column_index(header, keyword):
     return None
 
 
-def row_scene(header, row, section_col, type_col, contenu_col):
-    parts = []
-    for col in (section_col, type_col, contenu_col):
-        if col is not None and col < len(row) and row[col] is not None and str(row[col]).strip():
-            parts.append(f"{header[col]} : {row[col]}")
-    if parts:
-        return "\n".join(parts)
-    return " - ".join(str(c) for c in row if c is not None and str(c).strip())
-
-
 def process_file(filename, content, client):
     out_path = os.path.join(OUTPUT_DIR, filename)
-    source = openpyxl.load_workbook(io.BytesIO(content))
-    main_sheet = source[source.sheetnames[0]]
-    rows = list(main_sheet.iter_rows(values_only=True))
-    if not rows:
-        print(f"[{filename}] fichier source vide, ignoré.")
+    if os.path.exists(out_path):
+        wb = openpyxl.load_workbook(out_path)
+        print(f"[{filename}] reprise depuis la sortie existante.")
+    else:
+        wb = openpyxl.load_workbook(io.BytesIO(content))
+    if not wb.sheetnames:
+        print(f"[{filename}] classeur vide, ignoré.")
         return None
 
-    header = list(rows[0])
+    source = wb[wb.sheetnames[0]]
+    rows = list(source.iter_rows(values_only=True))
+    header_idx = find_header(rows)
+    if header_idx is None:
+        print(f"[{filename}] en-tête introuvable, ignoré.")
+        return None
+    header = [c if c is not None else "" for c in rows[header_idx]]
     type_col = column_index(header, "type")
     contenu_col = column_index(header, "contenu")
     section_col = column_index(header, "section")
+    numero_col = column_index(header, "n°")
+    if numero_col is None:
+        numero_col = 0
 
-    if os.path.exists(out_path):
-        wb = openpyxl.load_workbook(out_path)
+    existing = list(wb["Prompts_Video"].iter_rows(values_only=True)) if "Prompts_Video" in wb.sheetnames else None
+    if existing is not None and len(existing) == len(rows) - header_idx:
         sheet = wb["Prompts_Video"]
-        pending = sum(1 for r in sheet.iter_rows(min_row=2) if len(r) > len(header) and r[len(header)].value is None)
-        print(f"[{filename}] reprise : {pending} ligne(s) restante(s).")
+        print(f"[{filename}] reprise de la feuille existante.")
     else:
-        wb = openpyxl.Workbook()
-        sheet = wb.active
-        sheet.title = "Prompts_Video"
-        sheet.append(header + ["Prompt Vidéo (Visuel & Bruitages)"])
-        for row in rows[1:]:
-            sheet.append(list(row) + [None])
+        if "Prompts_Video" in wb.sheetnames:
+            del wb["Prompts_Video"]
+        sheet = wb.create_sheet("Prompts_Video")
+        sheet.append(list(rows[header_idx]) + ["Prompt Vidéo (Visuel & Bruitages)"])
+        for row in rows[header_idx + 1:]:
+            sheet.append([c if c is not None else "" for c in row] + [None])
 
     done = 0
     try:
         for r_idx, row in enumerate(sheet.iter_rows(min_row=2), start=2):
             cells = list(row)
-            if len(cells) <= len(header):
-                continue
-            prompt_cell = cells[len(header)]
+            prompt_cell = cells[-1]
             if prompt_cell.value is not None:
                 continue
-            source_row = rows[r_idx - 1]
+            source_row = rows[header_idx + r_idx - 1] if header_idx + r_idx - 1 < len(rows) else None
+            numero = source_row[numero_col] if source_row and numero_col < len(source_row) else None
             base_type = ""
-            if type_col is not None and type_col < len(source_row):
+            if source_row and type_col is not None and type_col < len(source_row):
                 base_type = str(source_row[type_col] or "").split("(")[0].strip().upper()
-            if base_type == "PAUSE":
+            if not isinstance(numero, int) or base_type == "PAUSE":
                 prompt_cell.value = "-"
                 continue
-            scene = row_scene(header, source_row, section_col, type_col, contenu_col)
+            parts = []
+            for col in (section_col, type_col, contenu_col):
+                if col is not None and col < len(source_row) and source_row[col] is not None and str(source_row[col]).strip():
+                    parts.append(f"{header[col]} : {source_row[col]}")
+            scene = "\n".join(parts)
             if not scene.strip():
                 prompt_cell.value = "-"
                 continue
