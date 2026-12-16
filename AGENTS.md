@@ -51,7 +51,9 @@ except QuotaEpuise:
   test « est-ce que ça marche ? » consomme une requête : INTERDIT. Un 429 n'en consomme pas :
   le client retire la paire (modèle, clé) et continue tout seul.
 - Clés multiples : le secret `GEMINI_API_KEY` peut contenir plusieurs clés séparées par des
-  virgules, le client les fait tourner.
+  virgules, le client les fait tourner. Débordement : si le secret `GROQ_API_KEY` existe
+  (clés séparées par des virgules, modèles ajustables via la variable `GROQ_MODELS`), les
+  paires Groq prennent le relais quand Gemini est épuisé — sans rien changer au projet.
 - INTERDIT de remplacer un résultat manquant par un texte factice ou un placeholder : en cas
   de `QuotaEpuise`, sauvegarde la progression (fichiers, lignes déjà traitées) puis arrête-toi.
   Le planificateur ou un run manuel reprendra plus tard.
