@@ -116,7 +116,7 @@ def run_project_task(slug, plan):
     timeout = float(plan.get("timeout_seconds", 1800))
     log(f"[{slug}] exécution de run.py (timeout {int(timeout)}s)")
     try:
-        result = subprocess.run([sys.executable, run_py], cwd=os.path.join(PROJETS, slug), timeout=timeout)
+        result = subprocess.run([sys.executable, run_py], cwd=ROOT, timeout=timeout)
     except subprocess.TimeoutExpired:
         log(f"[{slug}] run.py a dépassé {int(timeout)}s : tâche reportée.")
         return False
