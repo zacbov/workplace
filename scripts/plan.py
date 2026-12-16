@@ -7,15 +7,16 @@ import json
 import os
 import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
+
+try:
+    from scripts.gemini import GeminiClient, QuotaEpuise
+except ImportError:
+    from gemini import GeminiClient, QuotaEpuise
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJETS = os.path.join(ROOT, "projets")
 SORTIES = os.path.join(ROOT, "sorties")
-API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
 def log(msg):
@@ -83,59 +84,18 @@ def call_gemini(model, prompt, api_key, timeout=480, max_output_tokens=65536):
         return None, {"status": 0, "detail": str(e)[:300]}
 
 
-def model_ok(model, keys):
-    for key in keys:
-        _, err = call_gemini(model, 'Réponds uniquement avec {"ok": true}.', key, timeout=60, max_output_tokens=16)
-        if err is None:
-            return True
-    return False
-
-
-def run_prompt_task(slug, plan, models, keys):
+def run_prompt_task(slug, plan, client):
     prompt = str(plan.get("prompt", "")).strip()
     if not prompt:
         log(f"[{slug}] ERREUR : type 'prompt' sans champ prompt.")
         return False
-    green = list(models)
-    if plan.get("ping", True):
-        green = []
-        for model in models:
-            ok = model_ok(model, keys)
-            log(f"[{slug}] ping {model} : {'FEU VERT' if ok else 'feu rouge'}")
-            if ok:
-                green.append(model)
-        if not green:
-            log(f"[{slug}] Aucun modèle disponible : tâche reportée au prochain passage.")
-            return False
-    text, err = None, None
-    max_attempts = 4
-    for attempt in range(1, max_attempts + 1):
-        model = green[(attempt - 1) % max(len(green), 1)]
-        key = keys[(attempt - 1) % max(len(keys), 1)]
-        log(f"[{slug}] génération via {model} (tentative {attempt}/{max_attempts})")
-        payload, err = call_gemini(model, prompt, key)
-        if err:
-            log(f"[{slug}]  échec API ({err['status']}) : {err['detail']}")
-            if err["status"] == 429:
-                log(f"[{slug}]  {model} : quota épuisé, retiré de la rotation.")
-                if model in green:
-                    green.remove(model)
-                if not green:
-                    log(f"[{slug}] Tous les modèles ont épuisé leur quota : tâche reportée.")
-                    return False
-                continue
-            if err["status"] in (500, 503, 0):
-                time.sleep(min(10 * attempt, 40))
-                continue
-            return False
-        try:
-            text = payload["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError, TypeError):
-            text = None
-            log(f"[{slug}]  réponse vide ou bloquée.")
-            continue
-        break
+    try:
+        text = client.call(prompt)
+    except QuotaEpuise:
+        log(f"[{slug}] quotas du jour épuisés : tâche reportée au prochain passage.")
+        return False
     if not text:
+        log(f"[{slug}] réponse vide ou API indisponible : tâche reportée.")
         return False
     out = os.path.join(SORTIES, slug, datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M") + ".md")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -167,8 +127,8 @@ def run_project_task(slug, plan):
 
 
 def main():
-    keys = [k.strip() for k in os.environ.get("GEMINI_API_KEY", "").split(",") if k.strip()]
-    models = [m.strip() for m in os.environ.get("MODELS", "gemini-4-hydrogen,gemini-3.8-flash").split(",") if m.strip()]
+    models = [m.strip() for m in os.environ.get("MODELS", "").split(",") if m.strip()]
+    client = GeminiClient(models=models or None)
     if not os.path.isdir(PROJETS):
         log("Aucun dossier projets/.")
         return
@@ -188,11 +148,7 @@ def main():
         if plan["type"] == "project":
             ok = run_project_task(slug, plan)
         else:
-            if not keys:
-                log(f"[{slug}] ERREUR : GEMINI_API_KEY manquant, tâche reportée.")
-                ok = False
-            else:
-                ok = run_prompt_task(slug, plan, models, keys)
+            ok = run_prompt_task(slug, plan, client)
         if ok:
             mark_run(slug)
             ran += 1

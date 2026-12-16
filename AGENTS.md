@@ -33,6 +33,32 @@ Chaque projet peut avoir un fichier de pilotage `projet.json` :
 - `auto_merge: false` ou fichier absent → l'agent ouvre la PR et attend la validation de l'utilisateur.
 - Créer `projet.json` avec auto_merge uniquement si l'utilisateur demande un projet autonome.
 
+## Appels Gemini dans les projets (obligatoire)
+
+Toute tâche qui appelle l'API Gemini doit passer par le client partagé `scripts/gemini.py` :
+```python
+from scripts.gemini import GeminiClient, QuotaEpuise
+
+client = GeminiClient()
+try:
+    texte = client.call(consigne)
+except QuotaEpuise:
+    pass  # sauvegarder la progression puis s'arrêter proprement
+```
+- Modèles imposés : `gemini-4-hydrogen` puis `gemini-3.8-flash` (rotation automatique par le
+  client). N'appelle jamais un autre modèle ni l'API directement avec `requests`/`urllib`.
+- Limite gratuite réelle : **20 requêtes de génération / jour / modèle / clé**. Un ping ou un
+  test « est-ce que ça marche ? » consomme une requête : INTERDIT. Un 429 n'en consomme pas :
+  le client retire la paire (modèle, clé) et continue tout seul.
+- Clés multiples : le secret `GEMINI_API_KEY` peut contenir plusieurs clés séparées par des
+  virgules, le client les fait tourner.
+- INTERDIT de remplacer un résultat manquant par un texte factice ou un placeholder : en cas
+  de `QuotaEpuise`, sauvegarde la progression (fichiers, lignes déjà traitées) puis arrête-toi.
+  Le planificateur ou un run manuel reprendra plus tard.
+- Un projet qui traite beaucoup d'éléments DOIT être incrémental : vérifier ce qui existe déjà
+  dans `sorties/<slug>/` et ne traiter que le reste, pour pouvoir reprendre après un quota
+  épuisé ou une interruption.
+
 ## Planification autonome (projets/<slug>/plan.json)
 
 Un cron générique (`.github/workflows/plan.yml`, toutes les 30 min) exécute les tâches

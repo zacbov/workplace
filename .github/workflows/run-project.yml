@@ -25,6 +25,7 @@ jobs:
       - name: Lancer le projet
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           PROJECT="${{ github.event.inputs.project }}"
           if [ -z "$PROJECT" ] || [ ! -d "$PROJECT" ]; then
