@@ -45,8 +45,8 @@ try:
 except QuotaEpuise:
     pass  # sauvegarder la progression puis s'arrêter proprement
 ```
-- Modèles imposés : `gemini-4-hydrogen` puis `gemini-3.8-flash` (rotation automatique par le
-  client). N'appelle jamais un autre modèle ni l'API directement avec `requests`/`urllib`.
+- Modèles imposés : `gemini-4-hydrogen`, puis `gemini-3.8-flash`, puis `gemini-4-helium`
+  (rotation automatique par le client). N'appelle jamais un autre modèle ni l'API directement avec `requests`/`urllib`.
 - Limite gratuite réelle : **20 requêtes de génération / jour / modèle / clé**. Un ping ou un
   test « est-ce que ça marche ? » consomme une requête : INTERDIT. Un 429 n'en consomme pas :
   le client retire la paire (modèle, clé) et continue tout seul.

@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash"]
+DEFAULT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-4-helium"]
 RETRYABLE = {500, 502, 503, 504, 522, 524, 529}
 
 
@@ -57,6 +57,10 @@ class GeminiClient:
                 detail = e.read().decode("utf-8", "replace")[:400]
                 if e.code == 429:
                     print(f"[gemini] {model} : quota du jour épuisé sur cette clé, paire retirée.", flush=True)
+                    self.pairs.remove((model, key))
+                    continue
+                if e.code == 404:
+                    print(f"[gemini] {model} : modèle introuvable, paire retirée ({detail}).", flush=True)
                     self.pairs.remove((model, key))
                     continue
                 if e.code in RETRYABLE:
