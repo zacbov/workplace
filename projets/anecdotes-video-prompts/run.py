@@ -4,8 +4,12 @@ Le classeur d'origine est conservé intact : la feuille Prompts_Video est ajout�
 à côté (double sauvegarde). Incrémental : les lignes PAUSE (silences) et les
 lignes d'annexe sont ignorées (marquées -), les lignes déjà pourvues ne sont
 jamais refaites. En cas de quota épuisé, la progression est sauvegardée et le
-prochain run reprend. Aucun texte de remplacement.
+prochain run reprend. Aucun texte de remplacement. À chaque run, les prompts
+terminés sont aussi exportés en CSV (un fichier par plante dans
+sorties/anecdotes-video-prompts/csv/) pour import dans un générateur vidéo
+(ex. Google Flow).
 """
+import csv
 import io
 import os
 import sys
@@ -133,6 +137,47 @@ def process_file(filename, content, client):
     return out_path
 
 
+def exporter_csv():
+    csv_dir = os.path.join(OUTPUT_DIR, "csv")
+    os.makedirs(csv_dir, exist_ok=True)
+    total = 0
+    for filename in sorted(os.listdir(OUTPUT_DIR)):
+        if not filename.endswith(".xlsx") or filename.startswith("~$"):
+            continue
+        wb = openpyxl.load_workbook(os.path.join(OUTPUT_DIR, filename))
+        if "Prompts_Video" not in wb.sheetnames:
+            continue
+        rows = list(wb["Prompts_Video"].iter_rows(values_only=True))
+        if not rows:
+            continue
+        header = [c if c is not None else "" for c in rows[0]]
+        type_col = column_index(header, "type")
+        numero_col = column_index(header, "n°")
+        plante = os.path.splitext(filename)[0]
+        lignes = []
+        for idx, row in enumerate(rows[1:], start=1):
+            prompt = row[-1]
+            if prompt is None or str(prompt).strip() in ("", "-"):
+                continue
+            base_type = ""
+            if type_col is not None and type_col < len(row):
+                base_type = str(row[type_col] or "").split("(")[0].strip().upper()
+            if base_type in ("AUDIO", "PAUSE"):
+                continue
+            numero = row[numero_col] if numero_col is not None and numero_col < len(row) else None
+            nom = f"{plante}-{numero:04d}" if isinstance(numero, int) else f"{plante}-{idx:04d}"
+            lignes.append((nom, str(prompt)))
+        if not lignes:
+            continue
+        with open(os.path.join(csv_dir, f"prompts-{plante}.csv"), "w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.writer(f)
+            writer.writerow(["nom", "prompt"])
+            writer.writerows(lignes)
+        total += len(lignes)
+        print(f"[{filename}] export CSV : {len(lignes)} prompt(s).")
+    print(f"Export CSV terminé : {total} prompt(s) dans {csv_dir}.")
+
+
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     client = GeminiClient()
@@ -147,6 +192,7 @@ def main():
                 processed += 1
     except QuotaEpuise:
         print("Toutes les paires modèle/clé ont épuisé leur quota du jour. Arrêt propre.")
+    exporter_csv()
     print(f"Terminé : {processed} fichier(s) traité(s) cette passe.")
     if not client.pairs:
         print("Prochaine disponibilité : rechargement des quotas vers 08h00 UTC (9h00, heure de Paris).")

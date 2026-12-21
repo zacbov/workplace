@@ -12,3 +12,4 @@ Ce projet récupère les fichiers Excel des anecdotes de plantes depuis le dép�
 
 ## Sorties
 - Fichiers Excel enrichis enregistrés dans `sorties/anecdotes-video-prompts/`.
+- Export CSV dans `sorties/anecdotes-video-prompts/csv/` : un fichier `prompts-<plante>.csv` par plante (colonnes `nom,prompt`, uniquement les prompts terminés, sans les lignes AUDIO/PAUSE). Format prévu pour l'import en lot dans un générateur vidéo comme Google Flow.
