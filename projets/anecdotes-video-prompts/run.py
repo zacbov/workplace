@@ -105,15 +105,16 @@ def process_file(filename, content, client):
         for r_idx, row in enumerate(sheet.iter_rows(min_row=2), start=2):
             cells = list(row)
             prompt_cell = cells[-1]
-            if prompt_cell.value is not None:
-                continue
             source_row = rows[header_idx + r_idx - 1] if header_idx + r_idx - 1 < len(rows) else None
             numero = source_row[numero_col] if source_row and numero_col < len(source_row) else None
             base_type = ""
             if source_row and type_col is not None and type_col < len(source_row):
                 base_type = str(source_row[type_col] or "").split("(")[0].strip().upper()
-            if not isinstance(numero, int) or base_type == "PAUSE":
-                prompt_cell.value = "-"
+            if not isinstance(numero, int) or base_type in ("PAUSE", "AUDIO"):
+                if prompt_cell.value != "-":
+                    prompt_cell.value = "-"
+                continue
+            if prompt_cell.value is not None:
                 continue
             parts = []
             for col in (section_col, type_col, contenu_col):
