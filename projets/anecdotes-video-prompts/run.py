@@ -1,11 +1,16 @@
 """Enrichit chaque ligne des storyboards EGO d'un prompt vidéo (visuel + bruitages).
 
+Ne pioche que les anecdotes VÉRIFIÉES : une plante n'est traitée que si un
+rapport de vérification des faits existe dans sorties/verif-faits-anecdotes/
+(<plante>.md, produit par le projet verif-faits-anecdotes). Les autres
+storyboards sont ignorés, même s'ils existent dans Anecdotes.
+
 Le classeur d'origine est conservé intact : la feuille Prompts_Video est ajoutée
 à côté (double sauvegarde). Incrémental : les lignes PAUSE (silences) et les
 lignes d'annexe sont ignorées (marquées -), les lignes déjà pourvues ne sont
 jamais refaites. En cas de quota épuisé, la progression est sauvegardée et le
 prochain run reprend. Aucun texte de remplacement. À chaque run, les prompts
-terminés sont aussi exportés en CSV (un fichier par plante dans
+des plantes vérifiées sont aussi exportés en CSV (un fichier par plante dans
 sorties/anecdotes-video-prompts/csv/) pour import dans un générateur vidéo
 (ex. Google Flow).
 """
@@ -23,6 +28,12 @@ from scripts.gemini import GeminiClient, QuotaEpuise
 
 REPO_ZIP_URL = "https://github.com/zacbov/Anecdotes/archive/refs/heads/main.zip"
 OUTPUT_DIR = os.path.join("sorties", "anecdotes-video-prompts")
+VERIF_DIR = os.path.join("sorties", "verif-faits-anecdotes")
+
+
+def verifiee(plante):
+    """Vrai si un rapport de vérification des faits existe pour cette plante."""
+    return os.path.exists(os.path.join(VERIF_DIR, f"{plante}.md"))
 
 INSTRUCTIONS = (
     "Tu es un expert en création de prompts vidéo pour IA générative (Sora, Runway, Kling, Luma). "
@@ -155,6 +166,8 @@ def exporter_csv():
         type_col = column_index(header, "type")
         numero_col = column_index(header, "n°")
         plante = os.path.splitext(filename)[0]
+        if not verifiee(plante):
+            continue
         lignes = []
         for idx, row in enumerate(rows[1:], start=1):
             prompt = row[-1]
@@ -187,14 +200,21 @@ def main():
         print("Aucun storyboard trouvé dans zacbov/Anecdotes.")
         return
     processed = 0
+    ignorees = []
     try:
         for filename, content in sorted(files.items()):
+            plante = os.path.splitext(filename)[0]
+            if not verifiee(plante):
+                ignorees.append(plante)
+                continue
             if process_file(filename, content, client):
                 processed += 1
     except QuotaEpuise:
         print("Toutes les paires modèle/clé ont épuisé leur quota du jour. Arrêt propre.")
     exporter_csv()
     print(f"Terminé : {processed} fichier(s) traité(s) cette passe.")
+    if ignorees:
+        print(f"{len(ignorees)} storyboard(s) ignoré(s) sans rapport de vérification (sorties/verif-faits-anecdotes/).")
     if not client.pairs:
         print("Prochaine disponibilité : rechargement des quotas vers 08h00 UTC (9h00, heure de Paris).")
 
