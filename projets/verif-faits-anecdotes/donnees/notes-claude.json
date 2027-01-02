@@ -1,1 +1,2342 @@
-{"girolle": {"plante": "Girolle", "gravite": "corriger", "points": ["Le sosie omphale manque."]}, "eucalyptus": {"plante": "Eucalyptus", "gravite": "verifier", "points": ["Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."]}, "herbe-chantres": {"plante": "Herbe aux chantres", "gravite": "verifier", "points": ["Note réelle mais pas de storyboard."]}}
+{
+ "absinthe": {
+  "plante": "Absinthe",
+  "gravite": "verifier",
+  "points": [
+   "Claude n'a pas vérifié le script de l'absinthe (lecture non faite) : à relire avant publication."
+  ]
+ },
+ "achillee": {
+  "plante": "Achillée millefeuille",
+  "gravite": "corriger",
+  "points": [
+   "Homère, chant XI (lignes 17, 18, 21, 38) : Patrocle applique une racine amère que le texte ne nomme pas ; rien n'indique une herbe aux mille feuilles ; le savoir vient de Chiron, transmis à Achille — revoir l'épisode.",
+   "Shanidar (lignes 25 à 29 et 41) : une étude de 2023 juge peu probable la « sépulture aux fleurs » (pollen apporté en partie par des abeilles fouisseuses) ; le script ne peut pas en déduire un usage médical.",
+   "Les prompts vidéo de Claude montrent encore Chiron avec Achille et les fouilles : à adapter si le récit est modifié."
+  ]
+ },
+ "aconit": {
+  "plante": "Aconit",
+  "gravite": "verifier",
+  "points": [
+   "Empereurs romains et origine mythologique non vérifiés.",
+   "La dose de 2 mg paraît à vérifier."
+  ]
+ },
+ "acore": {
+  "plante": "Acore",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "actee-grappes": {
+  "plante": "Actée à grappes noires",
+  "gravite": "corriger",
+  "points": [
+   "Le script dit que la science a « confirmé » l'effet sur les symptômes de la ménopause : la revue Cochrane de 2012 (16 études, 2 027 femmes) conclut à des preuves insuffisantes — reformuler."
+  ]
+ },
+ "adonis": {
+  "plante": "Adonis",
+  "gravite": "verifier",
+  "points": [
+   "La référence Bubnov (1884) est citée sans contrôle."
+  ]
+ },
+ "agaric": {
+  "plante": "Agaric champêtre",
+  "gravite": "corriger",
+  "points": [
+   "Filiation fausse (lignes 5, 25, 26, 31, 41) : Agaricus bisporus n'est pas un descendant de l'agaric champêtre mais une espèce étroitement apparentée, avec ses propres populations sauvages.",
+   "« Mille tonnes par jour » en 1900 (lignes 35-36) : peu plausible, vérifier.",
+   "La référence à Jacquin (ligne 25) porte sur des plantes américaines et semble hors sujet."
+  ]
+ },
+ "agaric-bois": {
+  "plante": "Agaric des bois",
+  "gravite": "verifier",
+  "points": [
+   "Contrôler la citation attribuée à Fries (ligne 20) : douteuse.",
+   "L'origine de l'anis (estragole) n'est pas vérifiée."
+  ]
+ },
+ "agaric-forets": {
+  "plante": "Agaric des forêts",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "agaric-jaunissant": {
+  "plante": "Agaric jaunissant",
+  "gravite": "verifier",
+  "points": [
+   "Contrôler la source du classement attribué à l'Institut de veille sanitaire (ligne 34)."
+  ]
+ },
+ "agave": {
+  "plante": "Agave",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » et « pas de poison » (ligne 25) sont trompeurs : la sève fraîche est irritante et peut provoquer des réactions cutanées."
+  ]
+ },
+ "agripaume": {
+  "plante": "Agripaume",
+  "gravite": "corriger",
+  "points": [
+   "Effet « utérotonique » (ligne 27) sans avertissement : préciser que la plante est déconseillée pendant la grossesse et ne remplace pas un avis médical en cas de palpitations."
+  ]
+ },
+ "aigremoine": {
+  "plante": "Aigremoine",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "ail-cultive": {
+  "plante": "Ail cultivé",
+  "gravite": "verifier",
+  "points": [
+   "L'affirmation que Pasteur a démontré en 1858 que l'ail détruit les bactéries (lignes 25 à 29, 44) est souvent répétée mais sans publication identifiée : retrouver la source avant de garder."
+  ]
+ },
+ "ail-ours": {
+  "plante": "Ail des ours",
+  "gravite": "danger",
+  "points": [
+   "L'odeur d'ail présentée comme le seul critère fiable (lignes 31, 38, 43) est dangereux : l'odeur reste sur les doigts après la première feuille et peut faire accepter du muguet ou du colchique. Exiger la vérification de chaque feuille (pétiole, nervures, mode de pousse) et ne rien consommer en cas de doute."
+  ]
+ },
+ "ajonc": {
+  "plante": "Ajonc",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "alchemille": {
+  "plante": "Alchémille",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "alocasia": {
+  "plante": "Alocasia",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "amanite": {
+  "plante": "Amanite des Césars",
+  "gravite": "corriger",
+  "points": [
+   "Le bon mot sur la « nourriture des dieux » (ligne 36) est attribué par Suétone à Néron, pas à Sénèque.",
+   "Tacite et Suétone parlent de champignons empoisonnés, sans décrire une phalloïde confondue au stade de l'œuf (lignes 25 à 31)."
+  ]
+ },
+ "amanite2": {
+  "plante": "Amanite citrine blanche",
+  "gravite": "danger",
+  "points": [
+   "L'odeur de pomme de terre crue présentée comme moyen de l'écarter des amanites mortelles (lignes 25, 36, 44) : une odeur ne suffit jamais, elle est subjective. Supprimer ce conseil et déconseiller toute cueillette d'amanite blanche.",
+   "Vérifier que ce script n'est pas un doublon de l'amanite citrine déjà traitée."
+  ]
+ },
+ "amanite-citrine": {
+  "plante": "Amanite citrine",
+  "gravite": "corriger",
+  "points": [
+   "Pas de « volve en gaine » (lignes 5, 26, 27, 38) : elle a un gros bulbe rond à rebord. Confondre les deux peut fausser la reconnaissance de la phalloïde."
+  ]
+ },
+ "amanite-epaisse": {
+  "plante": "Amanite épaisse",
+  "gravite": "danger",
+  "points": [
+   "Erreur grave (ligne 26) : le script dit que son pied n'est pas bulbeux, contrairement à la panthère ; c'est faux, l'amanite épaisse a une base bulbeuse. La panthère se distingue surtout par un rebord net autour de la base du pied et des restes de voile blancs."
+  ]
+ },
+ "amanite-fauve": {
+  "plante": "Amanite fauve",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "amanite-ovoide": {
+  "plante": "Amanite ovoïde",
+  "gravite": "corriger",
+  "points": [
+   "Le script la dit comestible et la compare surtout à la vireuse : son sosie le plus proche est toxique (l'amanite proche) et une fiche sanitaire de Madrid recommande d'éviter de la consommer — nuancer fortement."
+  ]
+ },
+ "amanite-panthere": {
+  "plante": "Amanite panthère",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "amanite-phalloide": {
+  "plante": "Amanite phalloïde",
+  "gravite": "danger",
+  "points": [
+   "Les lignes 27 à 31 laissent croire qu'il n'y a rien à faire hors greffe : une prise en charge hospitalière précoce sauve de nombreux patients — dire d'appeler immédiatement le 15 ou un centre antipoison. La fausse accalmie survient généralement plus tôt qu'aux 3e-4e jours.",
+   "« Des dizaines de décès chaque année » en Californie (ligne 38) paraît très exagéré."
+  ]
+ },
+ "amanite-proche": {
+  "plante": "Amanite proche",
+  "gravite": "corriger",
+  "points": [
+   "Elle n'a pas été nommée en 1994 : le nom est Amanita proxima (Dumée, 1916) ; c'est l'intoxication rénale qui a été décrite pour la première fois en 1994.",
+   "Le script oublie son indice visible : une volve orange."
+  ]
+ },
+ "amanite-rougissante": {
+  "plante": "Amanite rougissante",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "amanite-tue": {
+  "plante": "Amanite tue-mouches",
+  "gravite": "corriger",
+  "points": [
+   "John Allegro a étudié à Manchester puis recherché à Oxford, pas à Cambridge (lignes 34, 41)."
+  ]
+ },
+ "amanite-vireuse": {
+  "plante": "Amanite vireuse",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "ambroisie": {
+  "plante": "Ambroisie",
+  "gravite": "verifier",
+  "points": [
+   "« 15 % de la population française » (lignes 35-36) paraît surestimé : ces taux concernent des zones très touchées.",
+   "Le récit des soldats napoléoniens revenant d'Amérique (ligne 20) est très douteux."
+  ]
+ },
+ "amicie": {
+  "plante": "Amicie",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "ammi": {
+  "plante": "Ammi",
+  "gravite": "corriger",
+  "points": [
+   "Le méthoxsalène et le bergaptène sont deux molécules différentes, pas deux noms d'une même substance (lignes 25, 29).",
+   "Sécurité : ajouter clairement qu'il ne faut jamais reproduire ce traitement — graines suivies de soleil peuvent provoquer de graves brûlures."
+  ]
+ },
+ "ancolie": {
+  "plante": "Ancolie",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "andrographis": {
+  "plante": "Andrographis",
+  "gravite": "danger",
+  "points": [
+   "Le récit d'une plante qui aurait « stoppé » la grippe espagnole et sauvé des villages (lignes 20 à 31, 38) n'est pas établi ; « réduit de près de la moitié » et « antibiotique vert » survendent ses effets : allégations de santé à retirer ou à sourcer solidement.",
+   "L'andrographolide aurait été isolée dès 1911, avant les travaux suédois de 1951 (ligne 28)."
+  ]
+ },
+ "anemone": {
+  "plante": "Anémone des bois",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "angelique": {
+  "plante": "Angélique",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "angelique2": {
+  "plante": "Angélique officinale",
+  "gravite": "corriger",
+  "points": [
+   "Le nom « angélique » est antérieur à 1665 : le rêve de moine de cette année-là ne peut pas en être l'origine (ligne 16).",
+   "Ajouter un avertissement : confusion possible avec des ombellifères mortelles."
+  ]
+ },
+ "anis": {
+  "plante": "Anis",
+  "gravite": "corriger",
+  "points": [
+   "Erreur de fond (lignes 34 à 37) : l'anéthol de synthèse est la même molécule que l'anéthol naturel et peut aussi troubler l'eau ; le « secret qui défie la chimie moderne » du titre ne tient pas."
+  ]
+ },
+ "antennaire": {
+  "plante": "Antennaire",
+  "gravite": "verifier",
+  "points": [
+   "Retrouver la source de la citation d'Hildegarde (ligne 27) : douteuse."
+  ]
+ },
+ "anthemis": {
+  "plante": "Anthémis",
+  "gravite": "verifier",
+  "points": [
+   "Retrouver la source du « feu de l'anthémis » (ligne 30) : douteux."
+  ]
+ },
+ "arabette": {
+  "plante": "Arabette",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "arachide": {
+  "plante": "Arachide",
+  "gravite": "corriger",
+  "points": [
+   "Les Aztèques n'ont pas domestiqué l'arachide, qui vient d'Amérique du Sud.",
+   "Les « 300 produits » de Carver sont un mythe."
+  ]
+ },
+ "arbousier": {
+  "plante": "Arbousier",
+  "gravite": "verifier",
+  "points": [
+   "L'effet « enivrant » des arbouses n'est pas établi."
+  ]
+ },
+ "arbre": {
+  "plante": "Arbre à thé",
+  "gravite": "corriger",
+  "points": [
+   "Le « 13 fois le phénol », l'étude de 2004 sur le SARM et le titre « qui guérissait tout » surestiment les effets."
+  ]
+ },
+ "armillaire": {
+  "plante": "Armillaire",
+  "gravite": "verifier",
+  "points": [
+   "Contrôler l'étude de 2000 sur l'Oregon (890 ha, 8 650 ans).",
+   "Ajouter la confusion possible avec la galère marginée, mortelle."
+  ]
+ },
+ "armoise": {
+  "plante": "Armoise",
+  "gravite": "corriger",
+  "points": [
+   "« Beifuss » est un mot allemand, pas scandinave.",
+   "Déconseiller pendant la grossesse puisque le script la présente comme plante gynécologique."
+  ]
+ },
+ "arnica": {
+  "plante": "Arnica",
+  "gravite": "corriger",
+  "points": [
+   "Aucun passage de la Physica d'Hildegarde sur l'arnica n'est connu.",
+   "La phrase attribuée à Goethe dans Eckermann paraît apocryphe.",
+   "« En danger dans 29 pays » est à sourcer.",
+   "Préciser que l'arnica ne se prend pas par voie interne."
+  ]
+ },
+ "artichaut": {
+  "plante": "Artichaut",
+  "gravite": "corriger",
+  "points": [
+   "La cynarine est surtout dans les feuilles, pas dans la partie mangée."
+  ]
+ },
+ "arum-italie": {
+  "plante": "Arum d'Italie",
+  "gravite": "corriger",
+  "points": [
+   "Sécurité : le script dit qu'on tire l'empois des baies, alors qu'on utilisait les racines ; les baies sont attirantes et toxiques pour les enfants.",
+   "Les « hosties d'arum » des couvents italiens ne sont pas sourcées."
+  ]
+ },
+ "arum-tachete": {
+  "plante": "Arum tacheté",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "asaret": {
+  "plante": "Asaret",
+  "gravite": "danger",
+  "points": [
+   "« Précurseur de la TMA » et hallucinations sont des affirmations très discutables, et la substance est mal nommée.",
+   "Ajouter surtout qu'il ne faut en aucun cas reproduire l'usage médiéval."
+  ]
+ },
+ "ashwagandha": {
+  "plante": "Ashwagandha",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » trompeur : des atteintes du foie sont rapportées, déconseillée pendant la grossesse.",
+   "Les « athlètes olympiques de l'Inde ancienne » et le rituel d'État des maharajahs ne sont pas sourcés.",
+   "Les chiffres de l'essai « Medicine 2019 » (600 mg, 8 semaines) paraissent mélangés avec ceux d'autres essais."
+  ]
+ },
+ "asperge": {
+  "plante": "Asperge",
+  "gravite": "corriger",
+  "points": [
+   "Auguste n'a pas fait construire de navires « classem asparagi » : Suétone cite seulement un proverbe d'Auguste sur la rapidité.",
+   "Chez Pline, les asperges de Ravenne se comptent à la livre, pas à la taille d'un bras."
+  ]
+ },
+ "asperule": {
+  "plante": "Aspérule",
+  "gravite": "verifier",
+  "points": [
+   "La coumarine n'est pas elle-même anticoagulante ; l'interaction avec la warfarine reste théorique.",
+   "La citation de Goethe à Charlotte von Stein est à vérifier."
+  ]
+ },
+ "aubepine": {
+  "plante": "Aubépine",
+  "gravite": "verifier",
+  "points": [
+   "Le cardiologue James Hope en 1842 ne correspond à rien de connu.",
+   "La Cochrane de 2008 conclut plutôt à un bénéfice dans l'insuffisance cardiaque, pas sur la tension."
+  ]
+ },
+ "aucuba": {
+  "plante": "Aucuba",
+  "gravite": "corriger",
+  "points": [
+   "L'introduction de 1861 est de Robert Fortune, pas « Phillis ».",
+   "Thunberg n'est pas celui qui a apporté les boutures en 1783."
+  ]
+ },
+ "aunee": {
+  "plante": "Aunée",
+  "gravite": "corriger",
+  "points": [
+   "La légende des larmes d'Hélène est chez Pline au livre XXI, pas XIX."
+  ]
+ },
+ "ayahuasca": {
+  "plante": "Ayahuasca",
+  "gravite": "corriger",
+  "points": [
+   "« 64 % de rémission après une seule prise » : l'essai de São Paulo parle de 64 % de réponse et d'environ 36 % de rémission face à placebo.",
+   "« Dernier espoir » est trop fort.",
+   "Ajouter le risque d'interaction avec les antidépresseurs et les troubles psychiatriques."
+  ]
+ },
+ "bacopa": {
+  "plante": "Bacopa",
+  "gravite": "corriger",
+  "points": [
+   "Nalanda date de plusieurs siècles après le IVe siècle avant J.-C."
+  ]
+ },
+ "baguenaudier": {
+  "plante": "Baguenaudier",
+  "gravite": "verifier",
+  "points": [
+   "Rien ne confirmant que Colutea arborescens contienne de la cytisine.",
+   "Signaler que les graines sont toxiques."
+  ]
+ },
+ "bardane": {
+  "plante": "Bardane",
+  "gravite": "corriger",
+  "points": [
+   "Des intoxications graves ont été causées par des racines de bardane confondues avec de la belladone : ajouter une mise en garde si la cueillette est évoquée.",
+   "« 10 milliards de mètres par an » et le « dessert du Nouvel An » sont à sourcer : le kinpira n'est pas un dessert."
+  ]
+ },
+ "baumier": {
+  "plante": "Baumier",
+  "gravite": "verifier",
+  "points": [
+   "Les trois composés cités sont des constituants du baume ; la découverte de 1975 est à sourcer."
+  ]
+ },
+ "berce": {
+  "plante": "Berce commune",
+  "gravite": "verifier",
+  "points": [
+   "Pour le titre « légume oublié des tables médiévales » : « Food for Free » de Mabey date de 1972, date et usages anciens à vérifier.",
+   "Vérifier « des brûlures du troisième degré à des centaines de promeneurs »."
+  ]
+ },
+ "berce2": {
+  "plante": "Berce du Caucase",
+  "gravite": "verifier",
+  "points": [
+   "Mêmes points à vérifier que la berce commune (titre médiéval, brûlures du troisième degré)."
+  ]
+ },
+ "bigaradier": {
+  "plante": "Bigaradier",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "bignone": {
+  "plante": "Bignone",
+  "gravite": "conforme",
+  "points": [
+   "Aucune erreur relevée par Claude."
+  ]
+ },
+ "ble": {
+  "plante": "Blé",
+  "gravite": "corriger",
+  "points": [
+   "L'ergot parasite surtout le seigle, pas le blé tendre.",
+   "« Ergotkrine » est une faute : c'est l'ergocristine."
+  ]
+ },
+ "bleuet": {
+  "plante": "Bleuet",
+  "gravite": "corriger",
+  "points": [
+   "La reine de 1806 est Louise de Prusse, pas une « princesse Charlotte ».",
+   "Le « prussian blue » est un pigment de 1706 sans lien avec le bleuet.",
+   "Le bleuet de France date de 1934, et le coquelicot est l'emblème des Flandres."
+  ]
+ },
+ "bois": {
+  "plante": "Bois-joli",
+  "gravite": "danger",
+  "points": [
+   "Le script dit que ses baies sont « visuellement identiques » à celles du sorbier : faux — les baies du bois-joli sont collées le long du rameau, celles du sorbier en grappes au bout des rameaux.",
+   "Les « six à dix baies mortelles » et le « rapport 2018 du centre antipoison de Lyon » sont à sourcer.",
+   "Ajouter la conduite à tenir : ne rien mâcher, appeler le 15 ou le centre antipoison."
+  ]
+ },
+ "bolet": {
+  "plante": "Bolet à chair jaune",
+  "gravite": "verifier",
+  "points": [
+   "Il accumule le césium moins que le bolet bai : « mille fois le sol » est à sourcer.",
+   "L'étude d'Haselwandter (1988) ne semble pas être dans Oecologia."
+  ]
+ },
+ "bolet-bai": {
+  "plante": "Bolet bai",
+  "gravite": "verifier",
+  "points": [
+   "Accumulation de césium : comparer avec le bolet à chair jaune, « mille fois le sol » à sourcer."
+  ]
+ },
+ "bolet-elegant": {
+  "plante": "Bolet élégant",
+  "gravite": "corriger",
+  "points": [
+   "Le nom grevillei vient de Klotzsch (1832) en hommage à Greville, qui avait décrit l'espèce sous un autre nom.",
+   "La « cartographie des mélèzes grâce aux champignons » n'est pas sourcée."
+  ]
+ },
+ "bolet-granule": {
+  "plante": "Bolet granulé",
+  "gravite": "verifier",
+  "points": [
+   "Les réseaux mycorhiziens (« Wood Wide Web ») sont très débattus : relier un pin à « des centaines » de bolets granulés n'est pas établi."
+  ]
+ },
+ "bolet-jaune": {
+  "plante": "Bolet jaune",
+  "gravite": "verifier",
+  "points": [
+   "Le récit de Clusius en 1601 en faisant le « premier champignon cultivé » est douteux.",
+   "La toxicité de sa peau (diarrhées) est à sourcer."
+  ]
+ },
+ "bolet-orange": {
+  "plante": "Bolet orangé",
+  "gravite": "corriger",
+  "points": [
+   "Les léccines doivent être bien cuites : le script les dit simplement « comestibles ».",
+   "L'étude de den Bakker (2004) distingue bien les trois espèces, mais vérifier la revue citée."
+  ]
+ },
+ "bolet-pied": {
+  "plante": "Bolet à pied rouge",
+  "gravite": "corriger",
+  "points": [
+   "Comestible mais doit être très bien cuit : cru ou mal cuit il est toxique.",
+   "Préciser la confusion possible avec le bolet de Satan et d'autres bolets à pores rouges : le bleuissement ne suffit pas à trancher.",
+   "« La réaction enzymatique la plus rapide du monde fongique » et le Land Art au champignon sont à sourcer."
+  ]
+ },
+ "bolet-satan": {
+  "plante": "Bolet de Satan",
+  "gravite": "corriger",
+  "points": [
+   "Ce n'est pas Quélet en 1866 qui l'a nommé satanas mais probablement Lenz en 1831 : à vérifier avant de garder l'anecdote de Montbéliard.",
+   "Les troubles ne commencent pas toujours « dès 15 minutes » : le délai varie et les symptômes peuvent durer ; ajouter d'appeler le 15 ou le centre antipoison en cas de doute."
+  ]
+ },
+ "bouleau": {
+  "plante": "Bouleau",
+  "gravite": "corriger",
+  "points": [
+   "L'amadouvier d'Ötzi était dans sa petite pochette, pas enfilé sur la lanière.",
+   "Le goudron « d'au moins 80 000 ans » vient de Königsaue et est attribué aux Néandertaliens."
+  ]
+ },
+ "bourdaine": {
+  "plante": "Bourdaine",
+  "gravite": "danger",
+  "points": [
+   "Laxatif puissant : rien dans le script ne signale sa dangerosité.",
+   "À Crécy (1346) et Azincourt (1415) la bourdaine n'est pas documentée pour la poudre ; cet usage paraît plus tardif (XVIe siècle).",
+   "L'usage chirurgical du laxatif avant opération est à sourcer."
+  ]
+ },
+ "bourrache": {
+  "plante": "Bourrache",
+  "gravite": "danger",
+  "points": [
+   "Elle contient des alcaloïdes toxiques pour le foie, surtout pendant la grossesse : rien dans le script ne le dit."
+  ]
+ },
+ "bouton": {
+  "plante": "Bouton d'or",
+  "gravite": "corriger",
+  "points": [
+   "L'homéopathie citée pour des douleurs herpétiques n'a pas fait la preuve de son efficacité : le préciser.",
+   "La plante fraîche ne se mange pas."
+  ]
+ },
+ "brome": {
+  "plante": "Brome stérile",
+  "gravite": "corriger",
+  "points": [
+   "« L'adventice la plus redoutée d'Europe » est exagéré (le vulpin des champs pose plus de problèmes).",
+   "Le nom sterilis ne signifie pas que la plante est faible ou incapable de se reproduire."
+  ]
+ },
+ "brugmansia": {
+  "plante": "Brugmansia",
+  "gravite": "corriger",
+  "points": [
+   "« Toutes les parties sont mortelles sans exception » est trop catégorique.",
+   "L'efficacité de la poudre soufflée au visage est débattue.",
+   "Les symptômes (délire, hallucinations) ne se limitent pas à une « docilité »."
+  ]
+ },
+ "bruyere": {
+  "plante": "Bruyère cendrée",
+  "gravite": "corriger",
+  "points": [
+   "Le miel fou de Xénophon vient des rhododendrons (Rhododendron luteum et voisins) de la région du Pont : rien n'établit que la bruyère cendrée contienne des grayanotoxines — le script lui attribue à tort ce risque.",
+   "Xénophon rapporte des malaises temporaires, pas une armée « terrassée »."
+  ]
+ },
+ "bryone": {
+  "plante": "Bryone",
+  "gravite": "danger",
+  "points": [
+   "L'affaire « John of Tours, 1230 » et les registres paroissiaux anglais sur la « fausse mandragore » semblent non sourcés, voire inventés.",
+   "La toxicité, elle, est réelle : baies et racine ne se consomment jamais — le dire clairement."
+  ]
+ },
+ "bugle": {
+  "plante": "Bugle",
+  "gravite": "verifier",
+  "points": [
+   "Ambroise Paré est français (né près de Laval), pas « flamand ».",
+   "Vérifier qu'il cite bien la bugle dans l'ouvrage mentionné."
+  ]
+ },
+ "buis": {
+  "plante": "Buis",
+  "gravite": "corriger",
+  "points": [
+   "« Une simple infusion peut être mortelle » est exagéré : les intoxications humaines sont rares.",
+   "La consécration à Pluton n'est pas dans les Géorgiques telle que présentée.",
+   "Le « rapport INRA 2014 » est à sourcer."
+  ]
+ },
+ "buisson": {
+  "plante": "Buisson ardent",
+  "gravite": "verifier",
+  "points": [
+   "Pyracantha est antérieur au Moyen Âge : le nom se trouve déjà chez Dioscoride.",
+   "Les « buissons plantés près des chapelles » ne sont pas sourcés.",
+   "The Life of the Robin de Lack date de 1943, pas 1946."
+  ]
+ },
+ "busserole": {
+  "plante": "Busserole",
+  "gravite": "corriger",
+  "points": [
+   "« Llywelyn Sion » est un poète gallois du XVIe siècle, pas un médecin de 1253 : le traité habituellement cité est celui des Physiciens de Myddfai (vers le XIIIe siècle).",
+   "Ajouter des limites d'usage : durée courte, pas pendant la grossesse, pas chez l'enfant."
+  ]
+ },
+ "cacaoyer": {
+  "plante": "Cacaoyer",
+  "gravite": "corriger",
+  "points": [
+   "Xocolatl est un mot nahuatl (aztèque), pas maya.",
+   "Les chiens métabolisent la théobromine environ deux fois plus lentement que l'homme, pas dix.",
+   "Les « bienfaits cardiaques » du cacao sont modestes."
+  ]
+ },
+ "cafe": {
+  "plante": "Café",
+  "gravite": "corriger",
+  "points": [
+   "La légende de Kaldi n'apparaît par écrit qu'au XVIIe siècle.",
+   "Les premiers usages documentés viennent des soufis du Yémen au XVe siècle, et l'interdiction de la Mecque date de 1511.",
+   "La citation attribuée aux autorités islamiques est à sourcer."
+  ]
+ },
+ "caille": {
+  "plante": "Caille-lait",
+  "gravite": "verifier",
+  "points": [
+   "Doute que Columelle cite cette plante pour cailler le lait (il évoque plutôt la fleur de chardon sauvage).",
+   "La coumarine est surtout associée à l'aspérule, pas à Galium verum."
+  ]
+ },
+ "caladium": {
+  "plante": "Caladium",
+  "gravite": "verifier",
+  "points": [
+   "La « fiche ANSES de 2018 » est à sourcer.",
+   "Les brûlures buccales sont généralement bénignes à modérées chez l'adulte."
+  ]
+ },
+ "callune": {
+  "plante": "Callune",
+  "gravite": "corriger",
+  "points": [
+   "La « bière picte de 2000 avant J.-C. » est un récit légendaire (popularisé par Stevenson) sans preuve archéologique solide ; les Pictes datent du premier millénaire de notre ère."
+  ]
+ },
+ "camomille": {
+  "plante": "Camomille matricaire",
+  "gravite": "corriger",
+  "points": [
+   "Le « record de sept indications » n'est pas sourcé.",
+   "Ajouter le risque d'allergie chez les personnes sensibles aux Astéracées (ambroisie par exemple)."
+  ]
+ },
+ "camomille-romaine": {
+  "plante": "Camomille romaine",
+  "gravite": "verifier",
+  "points": [
+   "Le nom « romaine » ne vient pas de l'Antiquité : il date de la Renaissance.",
+   "Contrôler la mention du papyrus Ebers et celle de Buckingham Palace."
+  ]
+ },
+ "camomille2": {
+  "plante": "Grande camomille",
+  "gravite": "corriger",
+  "points": [
+   "Le script dit que les herbiers médiévaux n'évoquent pas la migraine : faux — Gerard et Culpeper la recommandent contre les maux de tête.",
+   "Aucune monographie positive de la Commission E connue ; essais cliniques contradictoires, Cochrane prudente.",
+   "Ajouter une mise en garde pendant la grossesse."
+  ]
+ },
+ "canne": {
+  "plante": "Canne à sucre",
+  "gravite": "corriger",
+  "points": [
+   "Environ 12,5 millions d'Africains ont été embarqués au total pour toutes les destinations, la majorité vers les plantations sucrières mais pas exclusivement.",
+   "Le déclin de l'esclavage ne s'explique pas par la seule betterave de Napoléon."
+  ]
+ },
+ "canneberge": {
+  "plante": "Canneberge",
+  "gravite": "verifier",
+  "points": [
+   "Le NEJM de 1998 (Howell) porte bien sur les proanthocyanidines ; préciser que ce n'est pas un traitement d'une infection en cours.",
+   "Vérifier le statut accordé par l'EMA."
+  ]
+ },
+ "cannelier": {
+  "plante": "Cannelle",
+  "gravite": "corriger",
+  "points": [
+   "La proportion de coumarine est fausse : la cannelle de Chine en contient des centaines de fois plus que celle de Ceylan, pas « 60 à 120 fois ».",
+   "En 2006, l'Allemagne a surtout émis un avertissement de son institut fédéral (BfR), avant les limites européennes de 2008.",
+   "La coumarine n'est pas par elle-même un anticoagulant."
+  ]
+ },
+ "capillaire": {
+  "plante": "Capillaire",
+  "gravite": "verifier",
+  "points": [
+   "« L'étude de Bouvet, 1897 » est à vérifier.",
+   "Au XVIIIe siècle, le sirop de capillaire « du Canada » venait souvent d'une autre fougère."
+  ]
+ },
+ "capselle": {
+  "plante": "Capselle",
+  "gravite": "corriger",
+  "points": [
+   "« Quarante cas de ménorragies au fort de Douaumont » est absurde dans une garnison d'hommes.",
+   "La référence à Bourgery (Lyon, 1919) est à vérifier."
+  ]
+ },
+ "capucine": {
+  "plante": "Capucine",
+  "gravite": "verifier",
+  "points": [
+   "L'isothiocyanate de benzyle se rattache plutôt aux travaux allemands de Winter (vers 1950).",
+   "L'épisode de l'Institut Pasteur en 1942-1943 et les hôpitaux occupés semblent non sourcés."
+  ]
+ },
+ "cardamome": {
+  "plante": "Cardamome verte",
+  "gravite": "corriger",
+  "points": [
+   "Le serpent gardien vient d'un récit d'Hérodote sur la cannelle, pas sur la cardamome.",
+   "L'identification de la plante dans les tablettes assyriennes est discutée."
+  ]
+ },
+ "cardamome-noire": {
+  "plante": "Cardamome noire",
+  "gravite": "verifier",
+  "points": [
+   "Les 73 plantes et le rapport FAO de 1993 sont à vérifier.",
+   "« Mucolytique confirmé » est trop fort."
+  ]
+ },
+ "cardere": {
+  "plante": "Cardère",
+  "gravite": "corriger",
+  "points": [
+   "Aucun essai n'établit que la racine de cardère soigne la maladie de Lyme, qui se traite aux antibiotiques.",
+   "Le livre de Mabey (Flora Britannica, 1996) ne paraît pas traiter ce sujet.",
+   "La cardère sauvage n'est probablement pas la plante cultivée pour les drapiers : c'est la cardère à foulon."
+  ]
+ },
+ "carotte": {
+  "plante": "Carotte",
+  "gravite": "corriger",
+  "points": [
+   "« Orange pour honorer Guillaume d'Orange » est une légende populaire sans preuve solide."
+  ]
+ },
+ "carotte-sauvage": {
+  "plante": "Carotte sauvage",
+  "gravite": "danger",
+  "points": [
+   "Les graines présentées comme une « pilule de l'Antiquité » : aucune preuve d'efficacité contraceptive chez l'humain (études sur le rat et usages folkloriques seulement). Sans mise en garde, cela peut pousser à un recours dangereux.",
+   "L'étude de Majumder (1997) paraît absente de Phytomedicine : à vérifier."
+  ]
+ },
+ "carvi": {
+  "plante": "Carvi",
+  "gravite": "verifier",
+  "points": [
+   "Le Capitulare de Villis date des alentours de 800, pas de 812.",
+   "L'étymologie « karawya » est débattue.",
+   "L'idée que Bols aurait inventé le kümmel en 1575 est disputée."
+  ]
+ },
+ "cassis": {
+  "plante": "Cassis",
+  "gravite": "verifier",
+  "points": [
+   "La recette de 1702 est à sourcer : aucun manuscrit connu.",
+   "Pour Félix Kir, le script oublie qu'il était prêtre (chanoine) en plus d'être maire."
+  ]
+ },
+ "petite-centauree": {
+  "plante": "Petite centaurée",
+  "gravite": "danger",
+  "points": [
+   "Chez Pline, c'est la grande centaurée qui soigne Chiron, pas la petite.",
+   "Déconseiller en cas d'ulcère gastrique ou pendant la grossesse."
+  ]
+ },
+ "centella-asiatique": {
+  "plante": "Centelle asiatique",
+  "gravite": "corriger",
+  "points": [
+   "Des cas d'atteinte du foie sont rapportés par voie orale.",
+   "« Le médicament le plus prescrit pour la cicatrisation en Europe » et les « 2 000 ans » d'usage sont à sourcer."
+  ]
+ },
+ "centranthe": {
+  "plante": "Centranthe",
+  "gravite": "verifier",
+  "points": [
+   "Les usages culinaires « depuis le XVIIe siècle » ne sont pas sourcés."
+  ]
+ },
+ "cepe": {
+  "plante": "Cèpe de Bordeaux",
+  "gravite": "verifier",
+  "points": [
+   "L'anecdote de Napoléon et des cèpes dans son paquetage n'est pas sourcée.",
+   "Tourgueniev n'est pas l'auteur le plus lié à la cueillette de champignons."
+  ]
+ },
+ "cepe-bronze": {
+  "plante": "Cèpe bronzé",
+  "gravite": "corriger",
+  "points": [
+   "« Le plus aromatique » est un jugement subjectif."
+  ]
+ },
+ "cepe-ete": {
+  "plante": "Cèpe d'été",
+  "gravite": "verifier",
+  "points": [
+   "L'étude de Binder et Besl (2000) ne semble pas être dans la revue citée.",
+   "Le nom reticulatus est plus ancien et a priorité sur aestivalis."
+  ]
+ },
+ "cerfeuil": {
+  "plante": "Cerfeuil sauvage",
+  "gravite": "danger",
+  "points": [
+   "Le rapport « BfR 2009 » (deux morts par ciguë aquatique) et « des dizaines de morts par décennie » sont à sourcer.",
+   "Dire clairement de ne jamais cueillir d'ombellifère sans identification certaine."
+  ]
+ },
+ "cerisier": {
+  "plante": "Cerisier d'amour",
+  "gravite": "corriger",
+  "points": [
+   "Cette plante est originaire d'Amérique du Sud, naturalisée aux Canaries et à Madère, pas « ramenée des Canaries »."
+  ]
+ },
+ "chanterelle": {
+  "plante": "Chanterelle en tube",
+  "gravite": "verifier",
+  "points": [
+   "Les « centaines de tonnes » et les références (Courtecuisse 1994, Hedman 2005) sont à vérifier."
+  ]
+ },
+ "chanvre": {
+  "plante": "Chanvre",
+  "gravite": "danger",
+  "points": [
+   "Le script mélange des affirmations non établies : les cordes de la grande pyramide en chanvre, les voiles de Colomb, la Constitution américaine sur papier de chanvre, la thèse d'un complot DuPont-Hearst contestée par de nombreux historiens, et une « interdiction mondiale » en 1937 alors que c'était une loi américaine.",
+   "Le Shennong Bencao Jing date plutôt des premiers siècles de notre ère.",
+   "En 2020, l'ONU a reclasse le cannabis dans la convention de 1961, sans le retirer de toute liste."
+  ]
+ },
+ "chardon": {
+  "plante": "Chardon-Marie",
+  "gravite": "corriger",
+  "points": [
+   "« Le seul antidote » et « tous les patients traités survivent » sont trop forts : les soins reposent sur une prise en charge hospitalière précoce, la silibinine en perfusion n'est qu'un élément.",
+   "L'épisode de Fontainebleau et de Floersheim à Bâle est à sourcer ; la silymarine a d'abord été caractérisée par Wagner en 1968, pas par Madaus.",
+   "Ajouter d'appeler le 15 ou un centre antipoison dès un doute sur un champignon."
+  ]
+ },
+ "chataignier": {
+  "plante": "Châtaignier",
+  "gravite": "corriger",
+  "points": [
+   "Le chancre (Cryphonectria parasitica) est d'origine asiatique, détecté en Europe en 1938 près de Gênes, pas « américain ».",
+   "Les plantations imposées par Gênes en Corse datent plutôt de 1584 (XVIe siècle), pas du XVe."
+  ]
+ },
+ "chelidoine": {
+  "plante": "Chélidoine",
+  "gravite": "danger",
+  "points": [
+   "La sève sur les verrues est traditionnelle, mais l'usage interne est dangereux : des atteintes du foie sont rapportées.",
+   "L'étude de Slacanin (1991) est à vérifier.",
+   "Pour l'Ukrain, les controverses sont plus anciennes que « les années 1990 »."
+  ]
+ },
+ "chenopode": {
+  "plante": "Chénopode bon-Henri",
+  "gravite": "corriger",
+  "points": [
+   "Le nom vient de l'allemand Guter Heinrich, un esprit familier opposé au « mauvais Henri » (la mercuriale annuelle), pas d'un ange gardien.",
+   "La citation de Matthioli paraît inventée.",
+   "La plante contient des oxalates et doit être cuite."
+  ]
+ },
+ "chevrefeuille": {
+  "plante": "Chèvrefeuille du Japon",
+  "gravite": "verifier",
+  "points": [
+   "Aucune donnée épidémiologique publiée sur « les régions où l'on boit du Jin Yin Hua » ; la référence « Liu 2020 » est à vérifier.",
+   "Le titre « face aux épidémies » laisse penser le contraire de la « fortuite » du texte."
+  ]
+ },
+ "chevrefeuille-bois": {
+  "plante": "Chèvrefeuille des bois",
+  "gravite": "verifier",
+  "points": [
+   "The Englishman's Flora de Grigson date de 1958, pas 1975.",
+   "Les sondages d'odeurs préférées des Britanniques et les sirops gallois sont à sourcer."
+  ]
+ },
+ "chevrefeuille-haies": {
+  "plante": "Chèvrefeuille des haies",
+  "gravite": "corriger",
+  "points": [
+   "La « lonicérine » n'est pas un alcaloïde cardiotoxique établi.",
+   "Les baies donnent surtout des troubles digestifs : « troubles cardiaques sévères » est exagéré."
+  ]
+ },
+ "chicoree": {
+  "plante": "Chicorée",
+  "gravite": "verifier",
+  "points": [
+   "Les substituts de café à base de chicorée sont antérieurs à Napoléon (Pays-Bas, Prusse, XVIIIe siècle).",
+   "Les « 500 usines en 1860 » sont à sourcer."
+  ]
+ },
+ "chiendent": {
+  "plante": "Chiendent",
+  "gravite": "verifier",
+  "points": [
+   "Le rôle de la plante « qui soigne les chats » est mal étayé."
+  ]
+ },
+ "chondrodendron": {
+  "plante": "Chondrodendron",
+  "gravite": "corriger",
+  "points": [
+   "L'épisode de 1942 (Griffith et Enid Johnson, Montréal) est exact mais omet l'expédition de Richard Gill en 1938 qui a fourni le curare purifié.",
+   "Le curare servait de complément à une anesthésie légère, pas seul."
+  ]
+ },
+ "cigue": {
+  "plante": "Ciguë vireuse",
+  "gravite": "verifier",
+  "points": [
+   "Doute qu'elle soit courante en Grèce.",
+   "L'étude de Bloch (2001) conclut que le récit de Platon est probablement édulcoré."
+  ]
+ },
+ "cigue2": {
+  "plante": "Petite ciguë",
+  "gravite": "danger",
+  "points": [
+   "L'odeur de souris présentée comme le test pour distinguer la plante du persil est le même piège que pour les champignons : l'odeur de souris est celle de la grande ciguë et l'odeur ne suffit jamais. Supprimer le conseil de froisser et de sentir.",
+   "Rien n'établit qu'Aethusa contienne de la coniine en quantité notable.",
+   "« La confusion la plus mortelle d'Europe » est contestable."
+  ]
+ },
+ "citronnelle": {
+  "plante": "Citronnelle",
+  "gravite": "corriger",
+  "points": [
+   "Les huiles essentielles protègent environ vingt minutes (Fradin et Day, NEJM 2002), pas une à deux heures."
+  ]
+ },
+ "citronnier": {
+  "plante": "Citronnier épineux",
+  "gravite": "corriger",
+  "points": [
+   "Le proverbe sur l'oranger devenu zhi au nord de la rivière Huai est du Yanzi chunqiu, pas du Zhuangzi ; la plante concernée est inversée."
+  ]
+ },
+ "citrouille": {
+  "plante": "Citrouille",
+  "gravite": "verifier",
+  "points": [
+   "Références citées à vérifier."
+  ]
+ },
+ "clematite": {
+  "plante": "Clématite",
+  "gravite": "verifier",
+  "points": [
+   "« Hugo et la clématite » et autres références à vérifier."
+  ]
+ },
+ "clathre": {
+  "plante": "Clathre",
+  "gravite": "verifier",
+  "points": [
+   "Références citées à vérifier."
+  ]
+ },
+ "cladonie": {
+  "plante": "Cladonie",
+  "gravite": "verifier",
+  "points": [
+   "Références citées à vérifier."
+  ]
+ },
+ "coleus": {
+  "plante": "Coleus",
+  "gravite": "verifier",
+  "points": [
+   "Références citées à vérifier."
+  ]
+ },
+ "collybie": {
+  "plante": "Collybie",
+  "gravite": "verifier",
+  "points": [
+   "Références citées à vérifier."
+  ]
+ },
+ "clitocybe": {
+  "plante": "Clitocybe blanchi",
+  "gravite": "danger",
+  "points": [
+   "Le script finit par « sentir chaque spécimen » : test d'odeur dangereux, car le clitocybe blanchi a lui aussi une odeur farineuse. Supprimer ce conseil."
+  ]
+ },
+ "coca": {
+  "plante": "Coca",
+  "gravite": "corriger",
+  "points": [
+   "Koller a testé la cocaïne sur l'œil en 1884, pas sur une extraction dentaire.",
+   "La lidocaïne et la bupivacaïne ne sont pas des « analogues » de la cocaïne au sens strict."
+  ]
+ },
+ "colocasia": {
+  "plante": "Colocasia",
+  "gravite": "corriger",
+  "points": [
+   "Le dachine des Antilles est du taro, mais le malanga cubain est souvent un Xanthosoma (plante voisine) ; le nkontomire ghanéen vient surtout de ce dernier.",
+   "« Quarante-cinq minutes de cuisson » est trop précis."
+  ]
+ },
+ "coloquinte": {
+  "plante": "Coloquinte",
+  "gravite": "corriger",
+  "points": [
+   "L'anecdote de la campagne d'Égypte n'est pas sourcée.",
+   "Le principe majeur serait la cucurbitacine E (et ses glycosides), pas la B.",
+   "Le conseil final de se fier à l'amertume est juste pour les courgettes."
+  ]
+ },
+ "compagnon": {
+  "plante": "Compagnon blanc",
+  "gravite": "verifier",
+  "points": [
+   "« Université de Zurich » et « Rering 2019 » ne correspondent pas à la source réelle du parfum nocturne (Dötterl et Jürgens, Bayreuth) : à vérifier."
+  ]
+ },
+ "concombre": {
+  "plante": "Concombre d'âne",
+  "gravite": "corriger",
+  "points": [
+   "La doctrine des signatures est postérieure à l'Antiquité (Renaissance) : anachronisme.",
+   "Le suc peut gravement irriter les yeux et la peau.",
+   "« Une goutte vide un corps jusqu'au sang » est exagéré."
+  ]
+ },
+ "consoude": {
+  "plante": "Consoude",
+  "gravite": "danger",
+  "points": [
+   "Les intoxications décrites sont plutôt des maladies veino-occlusives du foie.",
+   "La référence « Stickel 2003, Phytomedicine » est probablement fausse (chercher Stickel et Seitz, 2000).",
+   "L'usage externe est limité en durée et jamais sur peau lésée, alors que le début du script parle de plaies ouvertes."
+  ]
+ },
+ "coprin": {
+  "plante": "Coprin chevelu",
+  "gravite": "corriger",
+  "points": [
+   "Le script lui attribue le syndrome coprinien : ce syndrome (avec l'alcool) est dû à la coprine du coprin noir d'encre, pas au coprin chevelu, généralement sans effet avec l'alcool.",
+   "Les « spores qui datent les parchemins » et la « mycologie légale » ne semblent pas sourcées."
+  ]
+ },
+ "coprin-noir": {
+  "plante": "Coprin noir d'encre",
+  "gravite": "corriger",
+  "points": [
+   "Le syndrome peut persister plusieurs jours après le repas : dire de ne pas boire d'alcool pendant au moins 72 heures.",
+   "La coprine a été isolée dans les années 1970 ; les essais des années 1950 sont à vérifier.",
+   "Les « testaments à l'encre de champignon » ne sont pas sourcés."
+  ]
+ },
+ "coquelicot": {
+  "plante": "Coquelicot",
+  "gravite": "verifier",
+  "points": [
+   "« Le sirop est l'antitussif le plus utilisé en France » et « sédatif » sont à sourcer.",
+   "Le poème de McCrae date du début mai 1915, après l'enterrement d'un ami."
+  ]
+ },
+ "coqueret": {
+  "plante": "Coqueret",
+  "gravite": "corriger",
+  "points": [
+   "Traditionnellement déconseillé pendant la grossesse.",
+   "Les travaux « anticancéreux » ne vont pas au-delà des cellules en laboratoire."
+  ]
+ },
+ "coriandre": {
+  "plante": "Coriandre",
+  "gravite": "verifier",
+  "points": [
+   "« L'épice la plus consommée au monde » est douteuse.",
+   "Les deux études (Mauer et El-Sohemy, 23andMe) sont de 2012, mais la génétique n'explique qu'une part de l'aversion."
+  ]
+ },
+ "cornouiller": {
+  "plante": "Cornouiller sanguin",
+  "gravite": "corriger",
+  "points": [
+   "La « cornicine » semble une invention ; l'usage de l'huile de baies pour les lampes est documenté, pas ce nom."
+  ]
+ },
+ "coronille": {
+  "plante": "Coronille de Valence",
+  "gravite": "corriger",
+  "points": [
+   "Les coronilles contiennent plutôt des hétérosides cardiotoniques que cyanogènes.",
+   "Flowers of the Mediterranean de Polunin et Huxley date de 1965 (réédité 1987) : à vérifier."
+  ]
+ },
+ "corroyere": {
+  "plante": "Corroyère",
+  "gravite": "verifier",
+  "points": [
+   "Aucune trace du « Liber de Casibus de Montpellier » ni du « mal de la corroyère » au XIVe siècle.",
+   "Dans les haies du Midi, cette plante s'appelle aussi redoul ; le poison est réel mais « aide à comprendre l'épilepsie » est exagéré."
+  ]
+ },
+ "cortinaire": {
+  "plante": "Cortinaire couleur de rocou",
+  "gravite": "corriger",
+  "points": [
+   "L'article de Grzymała (1957) est paru dans la Zeitschrift für Pilzkunde, pas dans des « Annales pharmaceutiques polonaises ».",
+   "Préciser de consulter un médecin même plusieurs jours après le repas et de signaler le champignon."
+  ]
+ },
+ "cortinaire-semi": {
+  "plante": "Cortinaire semi-sanguin",
+  "gravite": "danger",
+  "points": [
+   "« Toxicité neutre » n'a aucune base : le genre Cortinarius contient des espèces très dangereuses (orellanine). Déconseiller la cueillette.",
+   "Les dosages « sans mordant » et les textiles suédois et norvégiens du XIVe siècle sont à sourcer."
+  ]
+ },
+ "cortinaire-violet": {
+  "plante": "Cortinaire violet",
+  "gravite": "danger",
+  "points": [
+   "« Comestible » est à retirer (genre Cortinarius risqué).",
+   "La citation de Fries (« le plus beau des cortinaires… ») semble inventée."
+  ]
+ },
+ "cosmos": {
+  "plante": "Cosmos sulfureux",
+  "gravite": "corriger",
+  "points": [
+   "Le sempoalxóchitl des Aztèques est le tagète (Tagetes erecta), pas le cosmos : tout le récit des rituels solaires est attribué à la mauvaise plante.",
+   "Les colorants des fleurs de cosmos sont surtout des flavonoïdes, pas des caroténoïdes.",
+   "Les « guérisseurs tanzaniens » sont à sourcer."
+  ]
+ },
+ "cotoneaster": {
+  "plante": "Cotonéaster de Franchet",
+  "gravite": "corriger",
+  "points": [
+   "Adrien Franchet était botaniste, pas missionnaire jésuite.",
+   "L'espèce a été nommée par Bois en 1902, pas en 1883.",
+   "Les « robes de bure » ne sont pas sourcées ; les Plantae Davidianae (1884) portent sur les collectes du père David, pas de Delavay."
+  ]
+ },
+ "cotoneaster-horizontal": {
+  "plante": "Cotonéaster horizontal",
+  "gravite": "corriger",
+  "points": [
+   "L'espèce a été décrite par Decaisne en 1879, d'après le père David, avant les voyages d'Augustine Henry.",
+   "Le choix de la CWGC pour stabiliser les talus est douteux ; le livre de Lancaster est Travels in China (1989)."
+  ]
+ },
+ "cotonnier": {
+  "plante": "Cotonnier",
+  "gravite": "corriger",
+  "points": [
+   "Dans les essais chinois sur le gossypol, l'infertilité irréversible chez une partie des volontaires était l'un des motifs d'arrêt, avec l'hypokaliémie : dire « réversible » est trompeur."
+  ]
+ },
+ "croton": {
+  "plante": "Croton",
+  "gravite": "corriger",
+  "points": [
+   "Codiaeum n'a rien à voir avec l'huile de croton (Croton tiglium) et n'a pas été introduit en Europe au XVIIe siècle mais au XIXe.",
+   "Les « feux aux mains » des jardiniers de Louis XIV ne semblent pas documentés.",
+   "L'espoir « anticancéreux » est très en avance sur les preuves."
+  ]
+ },
+ "curcuma": {
+  "plante": "Curcuma",
+  "gravite": "corriger",
+  "points": [
+   "Les compléments à forte dose avec pipérine peuvent modifier l'effet d'autres médicaments, et des atteintes du foie sont rapportées.",
+   "L'« armée Maurya » buvant du lait au curcuma ne semble pas sourcée."
+  ]
+ },
+ "cyclamen": {
+  "plante": "Cyclamen pourpre",
+  "gravite": "verifier",
+  "points": [
+   "Le procès de sorcières avec preuve par cyclamen et le philtre de Della Porta (1558) sont à sourcer."
+  ]
+ },
+ "cyclamen-naples": {
+  "plante": "Cyclamen de Naples",
+  "gravite": "corriger",
+  "points": [
+   "La poudre sur les serrures chez Théophraste est inconnue.",
+   "« La cyclamine » et « l'arthanine » sont probablement le même composé sous deux noms."
+  ]
+ },
+ "cytise": {
+  "plante": "Cytise",
+  "gravite": "danger",
+  "points": [
+   "Le script ne dit jamais de ne pas consommer la plante ni ses graines : dangereux, à corriger.",
+   "La cytisine en comprimés est un médicament dosé, pas un équivalent de l'arbuste.",
+   "L'étude du NEJM de 2011 était un essai contre placebo, pas une méta-analyse ; « aussi efficace que la varénicline pour un dixième du prix » est trop catégorique (l'essai de 2014 la compare aux substituts nicotiniques).",
+   "L'isolement de la cytisine est généralement attribué à Husemann et Marmé (1865), pas à un « Brandes polonais » en 1817."
+  ]
+ },
+ "dactyle": {
+  "plante": "Dactyle",
+  "gravite": "corriger",
+  "points": [
+   "« La graminée fourragère la plus cultivée au monde » est exagéré."
+  ]
+ },
+ "dahlia": {
+  "plante": "Dahlia",
+  "gravite": "corriger",
+  "points": [
+   "L'inuline des yaourts et compléments vient surtout de la chicorée, pas du dahlia."
+  ]
+ },
+ "daphne": {
+  "plante": "Daphné lauréole",
+  "gravite": "verifier",
+  "points": [
+   "Vérifier l'édition de Bruneton citée (2001 ou 2005)."
+  ]
+ },
+ "dent": {
+  "plante": "Dent-de-chien",
+  "gravite": "corriger",
+  "points": [
+   "Aucun alcaloïde de type colchicine n'est connu dans les Erythronium : la colchicine est dans les Colchicum."
+  ]
+ },
+ "dieffenbachia": {
+  "plante": "Dieffenbachia",
+  "gravite": "corriger",
+  "points": [
+   "Le genre n'est pas nommé d'après le chirurgien Johann Friedrich Dieffenbach mais d'après Joseph Dieffenbach, jardinier de Schönbrunn (Schott, 1829).",
+   "L'usage comme supplice dans les plantations, souvent répété, reste mal documenté.",
+   "Les « centaines d'appels par an » sont à sourcer."
+  ]
+ },
+ "digitale-jaune": {
+  "plante": "Digitale jaune",
+  "gravite": "corriger",
+  "points": [
+   "« Fingerhut » est attesté plus tard qu'un manuscrit de Saint-Gall du IXe siècle : le nom Digitalis date de Fuchs (1542).",
+   "Le lien avec les « deslanosides » est douteux : ils viennent de D. lanata."
+  ]
+ },
+ "digitale-laineuse": {
+  "plante": "Digitale laineuse",
+  "gravite": "corriger",
+  "points": [
+   "Withering a travaillé sur la digitale pourpre, pas la laineuse.",
+   "La vieille femme du Shropshire est nommée Mme Hutton dans plusieurs récits.",
+   "La digoxine a été isolée de D. lanata par Sydney Smith en 1930.",
+   "« Des milliards de patients » est exagéré ; mentionner la marge très étroite entre dose utile et toxique."
+  ]
+ },
+ "douce": {
+  "plante": "Douce-amère",
+  "gravite": "verifier",
+  "points": [
+   "Les « aveux devant l'Inquisition » et la référence à Della Porta sont à sourcer.",
+   "L'homéopathie n'a pas fait la preuve de son efficacité."
+  ]
+ },
+ "echinacee": {
+  "plante": "Échinacée",
+  "gravite": "corriger",
+  "points": [
+   "La revue Cochrane la plus récente conclut à un effet faible ou incertain sur le rhume : « réduit efficacement la durée » est à nuancer.",
+   "Peut déclencher des allergies chez les personnes sensibles aux Astéracées."
+  ]
+ },
+ "eglantier": {
+  "plante": "Églantier",
+  "gravite": "corriger",
+  "points": [
+   "Le cynorhodon contient plutôt dix fois plus de vitamine C qu'une orange, pas vingt."
+  ]
+ },
+ "eleutherocoque": {
+  "plante": "Éleuthérocoque",
+  "gravite": "corriger",
+  "points": [
+   "Le terme « adaptogène » a été forgé par Lazarev en 1947, pas par Brekhman (l'étude Brekhman et Dardymov 1969 est réelle).",
+   "L'usage « secret défense » et le rôle aux Jeux de 1972 ne sont pas sourcés ; les preuves d'efficacité restent limitées."
+  ]
+ },
+ "encens": {
+  "plante": "Encens",
+  "gravite": "corriger",
+  "points": [
+   "Les acides boswelliques ne sont pas volatils : l'effet anxiolytique attribué à la fumée repose sur l'acétate d'incensole (Moussaieff, 2008), un autre composé.",
+   "Les « trois fois son poids en or » ne semblent pas sourcés."
+  ]
+ },
+ "entolome": {
+  "plante": "Entolome livide",
+  "gravite": "corriger",
+  "points": [
+   "Première cause d'intoxications digestives, mais « graves » est excessif : syndrome surtout gastro-intestinal.",
+   "Vérifier le banquet alsacien de 1994 et le livre de Bon (1988).",
+   "Rappeler de ne pas mélanger les récoltes de plusieurs cueilleurs et d'appeler le 15 en cas de doute."
+  ]
+ },
+ "epine": {
+  "plante": "Épine-vinette",
+  "gravite": "corriger",
+  "points": [
+   "La berbérine interagit avec de nombreux médicaments et est déconseillée pendant la grossesse ; « efficacité comparable à la metformine » (Yin, 2008) reste un petit essai à nuancer.",
+   "La première loi française d'arrachage connue date de 1660 à Rouen, pas du XIIIe siècle ; la berbérine a été isolée vers 1826, pas 1823.",
+   "Le périmètre d'un kilomètre est à contrôler dans les textes."
+  ]
+ },
+ "erable": {
+  "plante": "Érable sycomore",
+  "gravite": "danger",
+  "points": [
+   "Le script dit « toxicité neutre » et « inoffensif » : faux pour les chevaux — les samares (graines) contiennent de l'hypoglycine A et provoquent la myopathie atypique, souvent mortelle. À ajouter.",
+   "Pline évoque le sycomore au livre XIII, pas XII."
+  ]
+ },
+ "eucalyptus": {
+  "plante": "Eucalyptus",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "eupatoire": {
+  "plante": "Eupatoire",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "euphorbe-bois": {
+  "plante": "Euphorbe des bois",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "euphorbe-cypres": {
+  "plante": "Euphorbe cyprès",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "euphorbe-epurge": {
+  "plante": "Euphorbe épurge",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "euphorbe-reveil": {
+  "plante": "Euphorbe réveil-matin",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "euphorbe-vallons": {
+  "plante": "Euphorbe des vallons",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fausse-girolle": {
+  "plante": "Fausse girolle",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "faux-mousseron": {
+  "plante": "Faux mousseron",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fenouil": {
+  "plante": "Fenouil",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "figuier": {
+  "plante": "Figuier",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fougere": {
+  "plante": "Fougère aigle",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fougere-chene": {
+  "plante": "Fougère des chênes",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fougere-femelle": {
+  "plante": "Fougère femelle",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fougere-male": {
+  "plante": "Fougère mâle",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fragon": {
+  "plante": "Fragon",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fraisier": {
+  "plante": "Fraisier des bois",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fraisier-indes": {
+  "plante": "Fraisier des Indes",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "framboisier": {
+  "plante": "Framboisier",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "frene": {
+  "plante": "Frêne",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "fusain": {
+  "plante": "Fusain",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "gaillet": {
+  "plante": "Gaillet",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "galere": {
+  "plante": "Galère marginée",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "garance": {
+  "plante": "Garance",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "garcinia": {
+  "plante": "Garcinia",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "gattilier": {
+  "plante": "Gattilier",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "gaude": {
+  "plante": "Gaude",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "gaultherie": {
+  "plante": "Gaultherie",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "genet": {
+  "plante": "Genêt des teinturiers",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "genet-balais": {
+  "plante": "Genêt à balais",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "genet-espagne": {
+  "plante": "Genêt d'Espagne",
+  "gravite": "corriger",
+  "points": [
+   "Sécurité : les graines contiennent de la cytisine, toxique — ajouter un avertissement."
+  ]
+ },
+ "genevrier-sabine": {
+  "plante": "Genévrier sabine",
+  "gravite": "corriger",
+  "points": [
+   "« Des milliers de décès » et les dossiers de l'Hôtel-Dieu sont à sourcer.",
+   "Angus McLaren est un historien réel de la contraception (Reproductive Rituals, 1984)."
+  ]
+ },
+ "gentiane": {
+  "plante": "Gentiane",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "geranium": {
+  "plante": "Géranium herbe-à-Robert",
+  "gravite": "verifier",
+  "points": [
+   "Notes Claude indisponibles dans le transcript (message tronqué) : à reprendre depuis le message original de Claude (lot ~39)."
+  ]
+ },
+ "geranium-rosat": {
+  "plante": "Géranium rosat",
+  "gravite": "corriger",
+  "points": [
+   "Les pélargoniums sont arrivés en Europe vers 1690 (évêque de Londres Henry Compton), pas par une expédition de la Compagnie des Indes.",
+   "L'usage des feuilles par les Khoïsan pour cette espèce précise est douteux.",
+   "La distillation à Grasse date plutôt du milieu du XIXe siècle."
+  ]
+ },
+ "germandree": {
+  "plante": "Germandrée petit-chêne",
+  "gravite": "corriger",
+  "points": [
+   "Les cas rapportés par Larrey (Annals of Internal Medicine, 1992) viennent plutôt de France (Montpellier), pas de Genève.",
+   "La suspension française date de 1992, pas 1997 : à vérifier."
+  ]
+ },
+ "gingembre": {
+  "plante": "Gingembre",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » mérite une nuance : interactions avec les anticoagulants, prudence à forte dose.",
+   "L'essai de Mowrey et Clayson (The Lancet, 1982) est réel mais non reproduit nettement ; la Cochrane est plus prudente sur les nausées de grossesse.",
+   "Les gingembres de Zheng He sont une tradition non sourcée."
+  ]
+ },
+ "ginkgo": {
+  "plante": "Ginkgo",
+  "gravite": "corriger",
+  "points": [
+   "L'essai américain GEM (DeKosky, JAMA 2008) n'a pas montré de prévention de la démence avec l'EGb 761 : « protège nos fonctions cognitives » est trop fort.",
+   "Déremboursement en France en 2012.",
+   "Ajouter le risque hémorragique avec les anticoagulants et la toxicité des graines.",
+   "Les six arbres survivants d'Hiroshima sont réels, mais l'attribution aux flavonoïdes est une hypothèse."
+  ]
+ },
+ "ginseng": {
+  "plante": "Ginseng",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité strictement neutre » est faux : insomnie, interactions (warfarine), effets hormonaux.",
+   "Méta-analyses mitigées ; « adaptogène enfin validé » est exagéré.",
+   "Le Shennong Bencao Jing recense 365 substances, pas 805 plantes goûtées.",
+   "Les prix « en or » au XVIIe siècle sont à sourcer."
+  ]
+ },
+ "giroflee": {
+  "plante": "Giroflée des murailles",
+  "gravite": "corriger",
+  "points": [
+   "L'avertissement sur les cardénolides est juste : préciser que la plante ne doit jamais être consommée."
+  ]
+ },
+ "girolle": {
+  "plante": "Girolle",
+  "gravite": "corriger",
+  "points": [
+   "Il manque l'omphale de l'olivier parmi les sosies toxiques (vraies lames, en touffes sur le bois, plus dangereuse).",
+   "Les deux mille tonnes de Rungis en 2022 sont à sourcer.",
+   "Pas de source pour les « fouilles suédoises du XIVe siècle » ni l'exportation suédoise au XVIIIe ; Fries a bien décrit Cantharellus cibarius en 1821."
+  ]
+ },
+ "glycine": {
+  "plante": "Glycine de Chine",
+  "gravite": "corriger",
+  "points": [
+   "Le risque pour les enfants est juste : ajouter la conduite à tenir (ne pas faire vomir, appeler le 15 ou le centre antipoison).",
+   "« La liane ornementale la plus plantée d'Europe » est à sourcer."
+  ]
+ },
+ "glycine-tubereuse": {
+  "plante": "Glycine tubéreuse",
+  "gravite": "corriger",
+  "points": [
+   "Les récits de Plymouth citent surtout le maïs des Wampanoag ; « a empêché un désastre absolu » est exagéré.",
+   "Ajouter qu'elle se mange cuite."
+  ]
+ },
+ "gomphide": {
+  "plante": "Gomphide glutineux",
+  "gravite": "corriger",
+  "points": [
+   "Les Gomphidiaceae sont dans l'ordre des Boletales : « un ordre à part, totalement distinct des bolets » est faux.",
+   "L'étude d'Olsson (2000) porte sur Gomphidius roseus, Pinus sylvestris et Suillus bovinus, parue dans Mycological Research, pas New Phytologist.",
+   "Le nom « chiodino nero » est à vérifier ; « parasite » est une interprétation."
+  ]
+ },
+ "gratiole": {
+  "plante": "Gratiole",
+  "gravite": "corriger",
+  "points": [
+   "La toxicité est juste : ajouter de ne jamais l'utiliser.",
+   "Le « comparable à la digitale » (gratioline) ne peut pas être confirmé.",
+   "L'ouvrage de Mattioli de 1544 (Venise) est en italien ; les Commentarii latins datent de 1554."
+  ]
+ },
+ "griffe": {
+  "plante": "Griffe du chat",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » à retirer : déconseillée pendant la grossesse, interactions possibles avec anticoagulants et immunosuppresseurs.",
+   "L'essai de Mur (J Rheumatol, 2002) comparait l'extrait à un placebo en complément d'autres traitements ; « moins d'effets secondaires que les AINS » n'en découle pas.",
+   "Klaus Keplinger, chercheur autrichien actif sur Uncaria tomentosa dans les années 1970 : correct."
+  ]
+ },
+ "grindelia": {
+  "plante": "Grindélia",
+  "gravite": "verifier",
+  "points": [
+   "Aucune publication connue de 2003 sur l'inhibition des biofilms d'E. coli : à sourcer.",
+   "Les médecins éclectiques l'employaient bien contre les dermatites au sumac.",
+   "La liste « Lakota, Cheyenne, Comanche » est à vérifier chez Moerman."
+  ]
+ },
+ "guarana": {
+  "plante": "Guarana",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter la mise en garde caféine : insomnie, palpitations, grossesse, enfants, mélanges avec boissons énergisantes.",
+   "Red Bull ne contient pas de guarana (caféine de synthèse et taurine).",
+   "L'étude d'Henman (1982) est ethnobotanique, pas de pharmacocinétique."
+  ]
+ },
+ "gui": {
+  "plante": "Gui",
+  "gravite": "corriger",
+  "points": [
+   "Baies toxiques : ne jamais les consommer, tenir à l'écart des enfants et des animaux.",
+   "Ces préparations ne remplacent pas un traitement de cancérologie.",
+   "Le baiser sous le gui est une coutume anglaise du XVIIIe siècle ; l'origine celtique ou nordique est une hypothèse. Pline (XVI, 95) reste la source du rituel druidique."
+  ]
+ },
+ "guimauve": {
+  "plante": "Guimauve",
+  "gravite": "verifier",
+  "points": [
+   "Les « documents hiératiques du IXe siècle av. J.-C. » et la référence à Dioscoride (III, 146) sont à sourcer.",
+   "Le marshmallow industriel américain remonte à l'extrusion mise au point vers 1948."
+  ]
+ },
+ "gyromitre": {
+  "plante": "Gyromitre",
+  "gravite": "danger",
+  "points": [
+   "Le script décrit une cuisson et « des générations qui se sont rués dessus » : ajouter de ne jamais la consommer — les vapeurs de cuisson sont toxiques et des décès surviennent même après traitement.",
+   "La gyromitrine n'a été isolée qu'en 1968 (List et Luft) ; l'« acide helvellique » de Böhm et Külz (1885) était une toxine supposée.",
+   "L'étude du Lancet de 1976 est à vérifier."
+  ]
+ },
+ "hamamelis": {
+  "plante": "Hamamélis",
+  "gravite": "corriger",
+  "points": [
+   "Les préparations « sur les plaies oculaires » : à ne pas faire sans avis médical.",
+   "« Witch hazel » vient probablement de l'ancien anglais wice (souple) ; la « noisette des sorcières » est une réinterprétation populaire.",
+   "« Le produit cosmétique naturel le plus vendu » est à sourcer."
+  ]
+ },
+ "harmel": {
+  "plante": "Harmel",
+  "gravite": "corriger",
+  "points": [
+   "L'effet « légèrement sédatif et anxiolytique » de la fumée n'est pas établi chez l'humain.",
+   "L'étude d'Astulla (2008) porte sur les alcaloïdes des graines (antipaludiques, vasorelaxants), pas sur la fumigation.",
+   "Le rôle abortif ne doit pas être détaillé.",
+   "Peganum est souvent classé hors des Zygophyllacées."
+  ]
+ },
+ "harpagophytum": {
+  "plante": "Harpagophytum",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » à retirer : déconseillé en cas d'ulcère gastro-duodénal, avec des anticoagulants et pendant la grossesse.",
+   "Ajouter la surexploitation de la plante sauvage.",
+   "L'essai de Chrubasik (1996) est réel mais « preuve irréfutable » est excessif (Cochrane : preuves modérées) ; le mécanisme COX-2/5-LOX reste débattu."
+  ]
+ },
+ "hebelome": {
+  "plante": "Hébélome radicant",
+  "gravite": "corriger",
+  "points": [
+   "Le genre Hebeloma est dans les Agaricales (Hymenogastraceae), pas dans les « Cortinariales ».",
+   "Les études de Göttingen des années 1980 sont à sourcer.",
+   "Odeur d'amande amère et lien avec les latrines de taupes : corrects."
+  ]
+ },
+ "helenie": {
+  "plante": "Hélénie d'automne",
+  "gravite": "danger",
+  "points": [
+   "Plante d'Amérique du Nord introduite en Europe bien après l'Antiquité : les sanctuaires d'Asclépios n'ont pas pu l'utiliser et Galien ne peut pas l'avoir décrite.",
+   "Les dermatites de contact des apiculteurs sont plausibles ; l'« usage sacré » n'a pas été illustré."
+  ]
+ },
+ "heliantheme": {
+  "plante": "Hélianthème",
+  "gravite": "danger",
+  "points": [
+   "Aucune étude de Wolfe (Science 2009) ne trouve de l'hélianthème dans l'ambre de la Baltique : le travail de Wolfe (Proc. R. Soc. B 2009) porte sur une conifère.",
+   "La « résine labiatacea » n'existe pas ; les étamines réagissent au toucher, pas au soleil. L'ensemble du récit « fossile vivant dans l'ambre » semble inventé."
+  ]
+ },
+ "hellebore": {
+  "plante": "Hellébore fétide",
+  "gravite": "corriger",
+  "points": [
+   "Le traité de Jordanus Ruffus (vers 1250) est réel ; aucune source pour Galien recommandant l'hellébore fétide aux chevaux.",
+   "Retirer la mention de chaîne « compte EGO » en fin de script."
+  ]
+ },
+ "hellebore-noir": {
+  "plante": "Hellébore noir",
+  "gravite": "corriger",
+  "points": [
+   "L'épisode de Mélampos est chez Pline au livre XXV (vers § 47), pas au « chapitre 21 ».",
+   "L'« ellébore noir » des Grecs n'est probablement pas Helleborus niger.",
+   "« Rose de Noël » et usage médicinal n'invitent jamais à la préparation maison."
+  ]
+ },
+ "hellebore2": {
+  "plante": "Hellébores d'ornement",
+  "gravite": "corriger",
+  "points": [
+   "L'hellébrine est un bufadiénolide, pas un cardénolide ; « similaire à la digoxine » est une approximation.",
+   "La référence « ANSES 2015 » est à vérifier.",
+   "Ajouter : ne pas faire vomir, appeler le 15, le centre antipoison ou un vétérinaire."
+  ]
+ },
+ "helwingie": {
+  "plante": "Helwingie du Japon",
+  "gravite": "verifier",
+  "points": [
+   "Le nom « plante philosophique » n'est pas sourcé.",
+   "Le nom japonais hana-ikada (« radeau de fleurs ») est correct ; la Flora of Japan d'Ohwi (1965, Smithsonian) est réelle."
+  ]
+ },
+ "hepatique": {
+  "plante": "Hépatique à trois lobes",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter de ne pas la consommer (légèrement toxique à l'état frais, le script le dit).",
+   "La cueillette massive à la Belle Époque comme cause principale de recul est à sourcer ; Meusel et coll. (1978) est une vraie référence."
+  ]
+ },
+ "hepatique-fontaines": {
+  "plante": "Hépatique des fontaines",
+  "gravite": "verifier",
+  "points": [
+   "Les recherches de génie génétique à Lausanne sont à vérifier (plutôt Cambridge, Oxford).",
+   "Le génome publié par Bowman et coll. (Cell, 2017) est réel."
+  ]
+ },
+ "herbe-chantres": {
+  "plante": "Herbe aux chantres",
+  "gravite": "verifier",
+  "points": [
+   "Aucun passage connu de Florimo (1882) sur cette plante ; les conservatoires napolitains n'étaient pas dirigés par des jésuites.",
+   "L'anecdote sur Caruso est à sourcer ; « toxicité neutre » est à vérifier."
+  ]
+ },
+ "houblon": {
+  "plante": "Houblon",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » est faux pour les chiens : hyperthermie maligne souvent mortelle (cas rapportés après ingestion de drêches de brasserie). À ajouter.",
+   "Ajouter les dermatites des cueilleurs.",
+   "Hildegarde n'a pas été la première à mentionner le houblon dans la bière (textes carolingiens, VIIIe-IXe siècles, abbaye de Corbie) ; sa phrase de la Physica sur la conservation est à comparer à une édition savante.",
+   "Pasteur a publié ses Études sur la bière en 1876."
+  ]
+ },
+ "houx": {
+  "plante": "Houx",
+  "gravite": "corriger",
+  "points": [
+   "Baies irritantes mais décès rares ; les « glycosides cardiaques » ne sont pas un composant majeur du houx.",
+   "« Vingt baies suffisent à tuer un enfant » est à sourcer.",
+   "L'hôpital « Sainte-Élisabeth de Londres » en 1864 et les cinq enfants sont à vérifier ; l'ouvrage de Taylor (1865) existe."
+  ]
+ },
+ "hypholome": {
+  "plante": "Hypholome en touffe",
+  "gravite": "danger",
+  "points": [
+   "L'amertume présentée comme critère « infaillible » pour un débutant est dangereux : goûter un champignon sauvage ne protège pas, et le vrai sosie mortel de la pholiote changeante, la galère marginée, est oublié. Retirer toute scène de dégustation.",
+   "« Terpènes sesquiterpéniques » à corriger : les fasciculols sont des triterpénoïdes (perturbent la calmoduline, pas la synthèse protéique)."
+  ]
+ },
+ "hysope": {
+  "plante": "Hysope",
+  "gravite": "corriger",
+  "points": [
+   "La pinocamphone est épileptogène : l'huile essentielle ne doit pas être utilisée sans avis, surtout chez les enfants.",
+   "Hyssopus officinalis n'est pas indigène de Palestine : l'ezov biblique est le plus souvent identifié à l'origan de Syrie (Origanum syriacum).",
+   "La citation du câprier est à vérifier."
+  ]
+ },
+ "iboga": {
+  "plante": "Iboga",
+  "gravite": "corriger",
+  "points": [
+   "« Plus de 50 % de rémission à six mois » : les données d'observation sont plutôt d'environ 30 % d'abstinence à un an — chiffre à sourcer.",
+   "Le risque cardiaque (allongement du QT, décès rapportés) est exact : aucune prise sans suivi médical.",
+   "Ne montrer ni dose ni mode d'emploi."
+  ]
+ },
+ "illet": {
+  "plante": "Œillet des fleuristes",
+  "gravite": "corriger",
+  "points": [
+   "Le méthyleugénol est classé cancérogène possible chez l'animal : « toxicité neutre » est faux.",
+   "La citation d'Ibn al-Baytar sur les « dames nobles » semble non sourcée.",
+   "L'arrivée de l'œillet à Grasse à la Renaissance est à sourcer."
+  ]
+ },
+ "immortelle": {
+  "plante": "Immortelle d'Italie",
+  "gravite": "corriger",
+  "points": [
+   "Limiter les promesses sur l'huile essentielle aux travaux précliniques.",
+   "L'arzanol a été isolé par Appendino et coll. (Italie, 2007, J Nat Prod), pas par « une équipe suisse de Pio Bravo en 2003 » ; cibles plutôt mPGES-1 et 5-LOX que COX-1.",
+   "« Plus cher que l'or » est à sourcer."
+  ]
+ },
+ "inocybe": {
+  "plante": "Inocybe lilas",
+  "gravite": "corriger",
+  "points": [
+   "L'insistance sur la muscarine est juste, mais « un des poisons les plus foudroyants » est exagéré ; ajouter que le syndrome muscarinique se soigne à l'hôpital (atropine) : appeler le 15 ou le centre antipoison.",
+   "Le placement dans les Cortinariales est douteux (Agaricales, Inocybaceae).",
+   "Pas de source pour Gaston Bonnier et les enfants de Normandie en 1912."
+  ]
+ },
+ "jaborandi": {
+  "plante": "Jaborandi",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » est faux : la pilocarpine est un médicament puissant, intoxication cholinergique possible.",
+   "Le médecin brésilien qui a rapporté la plante à Paris vers 1873 est Symphronio Coutinho, pas « João de Moura » ; la pilocarpine a été isolée en 1875 par Hardy et, indépendamment, Gerrard, pas par un « Symphorien Coutance ».",
+   "J. N. Langley (1878) est un physiologiste de la salive : correct."
+  ]
+ },
+ "jacinthe": {
+  "plante": "Jacinthe d'Orient",
+  "gravite": "verifier",
+  "points": [
+   "Les « travaux de Bruynzeel (1993) » et le Lincolnshire sont à vérifier.",
+   "La « gale des jacinthes » est bien une dermatite de contact."
+  ]
+ },
+ "jacinthe-bois": {
+  "plante": "Jacinthe des bois",
+  "gravite": "danger",
+  "points": [
+   "L'odeur donnée comme test pour la distinguer de l'ail des ours est le même piège : l'odeur persiste sur les doigts et ne suffit jamais. Vérifier chaque feuille (nervures, pétiole, pousse) et ne rien consommer en cas de doute.",
+   "Les « hybrides stériles » sont faux : les hybrides avec la jacinthe espagnole sont fertiles et se rétrocroisent avec l'espèce sauvage.",
+   "La scillirosidine dans les bulbes n'est pas certaine."
+  ]
+ },
+ "jasmin": {
+  "plante": "Jasmin",
+  "gravite": "corriger",
+  "points": [
+   "Le jasmin de Grasse est surtout Jasminum grandiflorum, pas J. officinale.",
+   "Pas de « Edmond de Rougemont, 1889 » : l'indole du jasmin a été identifiée par Hesse en 1899 ; la citation sur la « beauté qui dégoûte » semble inventée.",
+   "Sept millions de fleurs à 0,2 g ≈ 1,4 tonne, pas 3,5 tonnes : corriger l'équivalence.",
+   "Le Journal d'un parfumeur d'Ellena (2011) existe."
+  ]
+ },
+ "jujubier": {
+  "plante": "Jujubier",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité totalement neutre » à nuancer, notamment sous sédatifs ou antidépresseurs.",
+   "Les jujubosides agiraient plutôt via le glutamate que le GABA-A, la spinosine vers le 5-HT1A ; preuves partagées. L'article de Xue (2010) est à vérifier.",
+   "La légende des « Huit Immortels » mangeant des jujubes est à sourcer."
+  ]
+ },
+ "kava": {
+  "plante": "Kava",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter l'interdiction ou la restriction dans plusieurs pays à cause du foie, et éviter l'association avec l'alcool ou la conduite.",
+   "« Rivalisant avec le diazépam » surestime les preuves : les méta-analyses concluent à un effet modeste.",
+   "Le botaniste qui a nommé Piper methysticum est Georg Forster (1776), seconde expédition de Cook."
+  ]
+ },
+ "khat": {
+  "plante": "Khat",
+  "gravite": "corriger",
+  "points": [
+   "Éviter de présenter l'usage comme sans risque : troubles cardiovasculaires, insomnie, dépendance psychique.",
+   "L'étude de Toennes (2003) est parue dans le British Journal of Clinical Pharmacology et traite de pharmacocinétique, pas de guerre.",
+   "Le lien khat-violences du soir repose sur des témoignages, pas une étude."
+  ]
+ },
+ "kratom": {
+  "plante": "Kratom",
+  "gravite": "corriger",
+  "points": [
+   "« Ne déclenche pas la dépression respiratoire mortelle » est trop rassurant : des décès sont rapportés, surtout en association, et les produits concentrés en 7-hydroxymitragynine inquiètent les autorités.",
+   "Dépendance réelle avec sevrage ; ne pas montrer de dose ni de préparation.",
+   "L'interdiction thaïlandaise de 1943 (Kratom Act) est réelle ; le motif fiscal est une interprétation. L'étude de Prozialeck (2012) existe."
+  ]
+ },
+ "laccaire-amethyste": {
+  "plante": "Laccaire améthyste",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter de ne pas la consommer sur un sol probablement contaminé (anciens vignobles, friches industrielles).",
+   "Famille : Hydnangiaceae, pas Marasmiaceae.",
+   "La référence à Stijve (2004), le facteur « ×300 » et la proportion d'arsenic organique sont à vérifier.",
+   "Le guide de Lincoff (1981) porte sur l'Amérique du Nord : pas une référence pour l'Europe."
+  ]
+ },
+ "laccaire": {
+  "plante": "Laccaire laquée",
+  "gravite": "corriger",
+  "points": [
+   "Première description : Scopoli (1772), d'où le nom laccata.",
+   "Le naturaliste de Ratisbonne est Jacob Christian Schäffer, pas « Carl Ludwig ».",
+   "Pas de source pour « +30 % de survie » en reboisement ; c'est plutôt L. bicolor qui est utilisée en inoculation."
+  ]
+ },
+ "lactaire": {
+  "plante": "Lactaire délicieux",
+  "gravite": "corriger",
+  "points": [
+   "Pas de fresque d'Herculanum connue le montrant comme « première représentation fongique » ; la citation de Pline « d'un rouge safran » n'est pas retrouvée.",
+   "Le nom vient de Linné (1753) et la combinaison Lactarius deliciosus est due à Gray (1821), pas à Fries."
+  ]
+ },
+ "lactaire-toison": {
+  "plante": "Lactaire à toison",
+  "gravite": "danger",
+  "points": [
+   "Toxique cru et aussi en cas de préparation incomplète : ne pas présenter la salaison comme une recette à tenter à la maison.",
+   "La « lactarovioline » est un pigment du lactaire violacé, pas le composé âcre de cette espèce (ce sont des sesquiterpènes).",
+   "Les « 47 recettes » et les références Thoen (1984) et Härkönen (1998) sont à sourcer."
+  ]
+ },
+ "laiche": {
+  "plante": "Laîche à épis pendants",
+  "gravite": "conforme",
+  "points": [
+   "Script solide. Campagnols et musaraignes non vérifiés ; The New Perennial Garden de Noel Kingsbury date de 1996."
+  ]
+ },
+ "laitue-mer": {
+  "plante": "Laitue de mer",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter de ne pas s'approcher des amas d'algues en décomposition (décès humains documentés) et de ne pas ramasser d'algues de plage pour les consommer (polluants) ; « toxicité strictement neutre » à nuancer.",
+   "Les marées vertes bretonnes viennent surtout d'autres Ulva (U. armoricana, U. rotundata) ; « des millions de tonnes » est exagéré (dizaines de milliers de tonnes).",
+   "Les propriétés antivirales de l'ulvane sont surtout in vitro."
+  ]
+ },
+ "lamier": {
+  "plante": "Lamier blanc",
+  "gravite": "verifier",
+  "points": [
+   "« Transmis par les femmes dans le plus grand secret » est une hypothèse.",
+   "L'effet « utérotonique » est à sourcer ; Pline cite bien un lamium mais l'identification est discutée."
+  ]
+ },
+ "larmes": {
+  "plante": "Larmes de Job",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter que les graines (yi yi ren) sont traditionnellement déconseillées pendant la grossesse en médecine chinoise.",
+   "« Bhattacharya K., Agronomy J., 1996 » est à vérifier : référence inconnue."
+  ]
+ },
+ "laurier": {
+  "plante": "Laurier-sauce",
+  "gravite": "verifier",
+  "points": [
+   "La Pythie qui mâche des feuilles est une tradition débattue, sans source antique solide.",
+   "Bacca lauri est une étymologie populaire de « baccalauréat » (plutôt baccalarius).",
+   "Le rôle de désinfectant dans les thermes romains n'est pas sourcé."
+  ]
+ },
+ "laurier-cerise": {
+  "plante": "Laurier-cerise",
+  "gravite": "corriger",
+  "points": [
+   "Le danger est juste : préciser baies et feuilles broyées, et donner la conduite à tenir (ne pas faire vomir, appeler le 15 ou le centre antipoison).",
+   "L'idée qu'il fallait « attendre 1845 et Balard » est fausse : toxicité de l'eau décrite dès le XVIIIe siècle (cas célèbres à Dublin en 1731) ; pas d'article de Balard de 1845 (il a découvert le brome en 1826).",
+   "L'hydrolyse de l'amygdaline a été élucidée par Liebig et Wöhler en 1837."
+  ]
+ },
+ "laurier-jaune": {
+  "plante": "Laurier jaune",
+  "gravite": "danger",
+  "points": [
+   "« Il suffit d'extraire la graine et de la glisser dans un aliment » décrit un mode d'empoisonnement : retirer cette phrase.",
+   "Ajouter une mention d'aide (par exemple le 3114 en France) pour les suicides.",
+   "Les travaux cliniques (Eddleston) viennent surtout de Sri Lanka, pas du Kerala ; l'article « QJM, 2000 » est plutôt de 1999 ; chiffres d'Amrita (Kochi) à sourcer."
+  ]
+ },
+ "laurier-portugal": {
+  "plante": "Laurier du Portugal",
+  "gravite": "corriger",
+  "points": [
+   "Présent en Angleterre depuis le milieu du XVIIe siècle (vers 1648), pas du XIXe.",
+   "Les « kilomètres dans les parcs nationaux » et son caractère envahissant sont à sourcer.",
+   "Trees and Shrubs Hardy in the British Isles de Bean est bien publié par Murray à Londres."
+  ]
+ },
+ "laurier-rose": {
+  "plante": "Laurier-rose",
+  "gravite": "corriger",
+  "points": [
+   "La fumée de combustion est souvent citée comme dangereuse mais les preuves sont surtout anecdotiques.",
+   "« Millions de tonnes » plantées est absurde ; « Aslani 2007 » est à vérifier.",
+   "Le récit des soldats napoléoniens est bien présenté comme une légende."
+  ]
+ },
+ "lavande": {
+  "plante": "Lavande vraie",
+  "gravite": "corriger",
+  "points": [
+   "L'huile essentielle présentée comme traitement de brûlure : le premier geste est de refroidir à l'eau courante, pas d'appliquer une huile. Ajouter les risques d'allergie cutanée de l'huile essentielle.",
+   "Gattefossé a donné des versions différentes de l'accident de 1910 (un bras, des mains, une gangrène gazeuse).",
+   "Le mot « aromathérapie » apparaît dès 1928 chez lui et figure dans son livre de 1937 ; les « milliers d'hôpitaux » sont à sourcer."
+  ]
+ },
+ "lepiote": {
+  "plante": "Lépiote élevée",
+  "gravite": "danger",
+  "points": [
+   "La « règle d'or » (chapeau étalé) ne suffit pas : il faut aussi le pied zébré comme une peau de serpent et l'anneau mobile, et ne jamais cueillir de lépiote de petite taille.",
+   "L'affaire « Périgord 2012 » ni « Bon, 1987 ; Carlier, 2012 » n'ont pas pu être vérifiées."
+  ]
+ },
+ "lepiote-brun": {
+  "plante": "Lépiote brun-incarnat",
+  "gravite": "danger",
+  "points": [
+   "L'affirmation que les communautés « originaires d'Europe du Sud et d'Asie » sont « nettement surreprésentées » est une généralisation sans source solide : la sourcer précisément ou la retirer.",
+   "« Le duo responsable de la majorité des intoxications mortelles par méprise en Europe » est à nuancer (l'amanite phalloïde reste la première cause de décès).",
+   "La règle « moins de 8 cm » ne suffit pas : rappeler de ne jamais cueillir de petite lépiote et de faire contrôler toute récolte par un pharmacien ou une société mycologique. Le rapport « INVS 2010-2019 » est inconnu."
+  ]
+ },
+ "lierre-terrestre": {
+  "plante": "Lierre terrestre",
+  "gravite": "corriger",
+  "points": [
+   "Contient de la pulégone, hépatotoxique à forte dose, et toxique pour les chevaux : « toxicité neutre » à nuancer.",
+   "L'usage de l'alehoof dans la bière avant le houblon est documenté en Angleterre.",
+   "« Stable pendant des mois » grâce à l'acide rosmarinique est une hypothèse, pas un fait."
+  ]
+ },
+ "lierre": {
+  "plante": "Lierre grimpant",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter que les baies sont toxiques et que le feuillage peut provoquer des dermatites de contact.",
+   "Préciser que les spécialités mentionnées sont des médicaments réglementés par pays, pas un avis général de l'EMA.",
+   "Le passage de Théophraste (livre III) sur la décoction contre la gueule de bois est inconnu ; l'idée que le lierre protège de l'ivresse est rapportée par Pline et Plutarque."
+  ]
+ },
+ "lilas": {
+  "plante": "Lilas",
+  "gravite": "corriger",
+  "points": [
+   "Les aldéhydes du lilas sont caractéristiques de son odeur : « pas un seul composant ne sent le lilas » est exagéré.",
+   "Les usages antipyrétiques sont folkloriques."
+  ]
+ },
+ "lin": {
+  "plante": "Lin",
+  "gravite": "corriger",
+  "points": [
+   "Précautions : ne pas dépasser les doses habituelles et ne pas consommer les graines crues en grande quantité (composés cyanogènes) ; « formellement recommandées pour le syndrome de l'intestin irritable » est exagéré.",
+   "Les « textiles les plus anciens jamais identifiés » sont faux : fibres de lin sauvage teintes d'environ 30 000 ans (grotte de Dzudzuana, Géorgie).",
+   "L'exigence de lin pour les prêtres égyptiens est rapportée par Hérodote (II, 37) ; Alfred Lucas, Ancient Egyptian Materials and Industries, 1926 : correct. Le lien lin-gynécologie égyptienne est à sourcer."
+  ]
+ },
+ "linaire": {
+  "plante": "Linaire commune",
+  "gravite": "corriger",
+  "points": [
+   "« Toxicité neutre » à nuancer : légèrement toxique pour le bétail.",
+   "L'article de Cubas, Vincent et Coen (Nature, 1999) est réel ; le mot « peloria » est de Linné en 1744 — le script dit qu'« on ne possédait pas les mots » alors que Linné a forgé ce terme.",
+   "Les botanistes de la Renaissance documentant la peloria sont à sourcer."
+  ]
+ },
+ "lis": {
+  "plante": "Lis glorieux",
+  "gravite": "corriger",
+  "points": [
+   "Le danger est juste : ajouter la conduite à tenir (appeler les secours ou un centre antipoison dès un doute sur un tubercule) et vérifier les « dizaines de décès par an » (source inconnue ; « Seifert, Clin. Toxicol., 2013 » non retrouvé).",
+   "L'usage abortif est documenté : ne pas le détailler."
+  ]
+ },
+ "liseron": {
+  "plante": "Liseron des champs",
+  "gravite": "verifier",
+  "points": [
+   "Aucun cas de résistance au glyphosate bien établi chez Convolvulus arvensis : « formellement documentée depuis les années 2010 » est à sourcer."
+  ]
+ },
+ "liveche": {
+  "plante": "Livèche",
+  "gravite": "danger",
+  "points": [
+   "La sauce Maggi ne contient pas de livèche : le surnom « Maggikraut » vient de la ressemblance de goût (sotolon). Le script affirme que Maggi a « racheté la recette traditionnelle » et que l'arôme repose sur des « phtalides synthétiques » : aucune source, probablement faux.",
+   "« Liebstöckel » n'est pas « petite chérie des cuisiniers » : déformation populaire du latin levisticum.",
+   "Les cartes des « conquêtes de César » relèvent du folklore ; le nombre de recettes d'Apicius citant la livèche est à vérifier ; retirer ou relativiser le titre « L'ARÔME PERDU DES LÉGIONS ROMAINES ».",
+   "Comme toute Apiacée à huile essentielle : à éviter à forte dose pendant la grossesse."
+  ]
+ },
+ "lomatia": {
+  "plante": "Lomatia de Tasmanie",
+  "gravite": "danger",
+  "points": [
+   "Le clone de 43 600 ans est Lomatia tasmanica (« King's Lomatia »), pas L. tinctoria ; découvert en 1937 par Denny King.",
+   "L'étude génétique (triploïdie) est de Lynch et coll. (1998, Australian Journal of Botany), pas de « David Jennings en 1991 ».",
+   "Aucun usage tinctorial connu chez les Aborigènes pour cette espèce ; « le plus vieil organisme vivant » est contesté (Pando, posidonies)."
+  ]
+ },
+ "luculia": {
+  "plante": "Luculia",
+  "gravite": "verifier",
+  "points": [
+   "Aucune analyse publiée connue donnant linalol et acétate de linalyle comme composés majeurs.",
+   "William Griffith n'a exploré le Bhoutan qu'à la fin des années 1830.",
+   "L'abandon industriel du parfum est à sourcer."
+  ]
+ },
+ "lupin": {
+  "plante": "Lupin",
+  "gravite": "corriger",
+  "points": [
+   "Ajouter d'éviter de consommer des graines de lupins ornementaux ; l'allergie croisée avec l'arachide est bien dite.",
+   "Les lupins doux ont été sélectionnés par Reinhold von Sengbusch à la fin des années 1920, avant la guerre.",
+   "Pas de source pour « substitut de la viande en temps de guerre »."
+  ]
+ },
+ "luzerne": {
+  "plante": "Luzerne",
+  "gravite": "corriger",
+  "points": [
+   "« Fondamentalement neutre en toxicité aiguë » oublie le risque le plus sérieux des graines germées : les contaminations bactériennes (salmonelles, E. coli), déjà à l'origine de plusieurs épidémies.",
+   "La L-canavanine des germes peut provoquer une réaction de type lupus chez des personnes sensibles ; les cas d'irrégularités menstruelles liées au coumestrol sont à sourcer.",
+   "« Luzerne » vient de l'occitan luzerna (latin lucerna, la lampe, à cause du brillant des graines), pas de la chaîne arabe al-fisfisa/persan aspast.",
+   "Les « six mille ans » d'usage sont plausibles mais à sourcer."
+  ]
+ },
+ "lyciet": {
+  "plante": "Lyciet de Barbarie (goji)",
+  "gravite": "corriger",
+  "points": [
+   "« Dépourvue de la moindre toxicité » est faux : le goji peut interagir avec la warfarine (cas rapportés) et des antidiabétiques, provoquer des allergies chez les personnes sensibles aux Solanacées, et n'est pas recommandé pendant la grossesse.",
+   "La rumeur des « 250 ans » se rattache généralement à Li Qingyun, pas à des « vallées tibétaines ».",
+   "Amagase et Farnsworth (2011, Food Research International) est une revue, pas une étude ophtalmologique ; l'essai de 90 jours sur personnes âgées (plus de zéaxanthine, moins de dépôts) ne prouve pas une baisse du risque de DMLA."
+  ]
+ },
+ "lyciet-chine": {
+  "plante": "Lyciet de Chine",
+  "gravite": "corriger",
+  "points": [
+   "La « scopoline » est probablement une erreur pour la scopolétine (une coumarine) ; les effets « hépatoprotecteurs » sont à sourcer.",
+   "« Les herboristes occidentaux n'utilisaient qu'une seule partie » est faux (écorce de saule, fleurs et baies de sureau, par exemple).",
+   "Le sage du Wei He et ses 372 ans sont un récit légendaire."
+  ]
+ }
+}
