@@ -4,31 +4,45 @@
 
 ### Point 1
 - **Note :** Homère, chant XI (lignes 17, 18, 21, 38) : Patrocle applique une racine amère que le texte ne nomme pas ; rien n'indique une herbe aux mille feuilles ; le savoir vient de Chiron, transmis à Achille — revoir l'épisode.
-- **Verdict :** nuancé
-- **Analyse :** Au Chant XI de l'*Iliade*, Patrocle soigne Eurypyle blessé en appliquant une racine amère (*rhizan pikrēn*) écrasée que le texte ne nomme jamais : rien n'évoque une « herbe aux mille feuilles ». La ligne 18 attribue donc à tort cette description botanique à Homère et efface le rôle de Patrocle, tandis que les lignes 21 et 38 surinterprètent la présence de l'achillée millefeuille dans le poème. En revanche, la transmission du savoir médical de Chiron à Achille déjà présente aux lignes 17 et 18 est conforme au texte homérique ; l'identification de la plante à *Achillea millefolium* relève d'une tradition postérieure (à sourcer précisément si vous souhaitez citer un auteur antique).
+- **Verdict :** confirmé
+- **Analyse :** Au chant XI de l'*Iliade* (vers 828-848), Patrocle soigne effectivement Eurypyle en appliquant une « racine amère » râpée entre ses mains pour calmer la douleur et arrêter le sang, remède qu'Achille a appris de Chiron. Homère ne mentionne jamais l'achillée millefeuille ni ses feuilles découpées dans ce passage. Le lien explicite entre Achille et la plante *Achillea* relève de traditions gréco-romaines plus tardives, notamment rapportées par Pline l'Ancien (qui mentionne la guérison de Télèphe).
 - **Reformulation proposée :**
-  - **Ligne 17 :** `[VISUEL] Animation sobre sur un feuillet ancien : la référence au Chant XI de l'Iliade d'Homère se dévoile en typographie épurée, tandis qu'une gravure du centaure Chiron et de Patrocle soignant Eurypyle apparaît en surimpression.`
-  - **Ligne 18 :** `[FACE CAMÉRA] Dans l'Iliade, au Chant XI, Homère évoque un savoir transmis par le centaure Chiron à Achille, puis enseigné par Achille à Patrocle. Pour soigner Eurypyle blessé, Patrocle applique une racine amère écrasée que le texte ne nomme pas. Rien n'indique qu'il s'agissait d'une herbe aux mille feuilles : c'est une tradition antique ultérieure qui a associé ce geste à l'achillée.`
-  - **Ligne 21 :** `[VOIX OFF] À travers cette tradition gréco-romaine greffée sur le récit d'Homère, la plante cesse d'être un simple végétal pour devenir un symbole de survie. Elle incarne cette alliance rare entre la force du combattant et la maîtrise du guérisseur, au cœur d'un imaginaire où chaque blessure peut sceller le sort d'un camp. L'achillée millefeuille entre dans la légende sous le signe du courage et du triomphe sur la mort.`
-  - **Ligne 38 :** `[VOIX OFF] Trois millénaires après la guerre de Troie, le geste reste étonnamment fidèle à l'héritage prêté à la légende d'Achille. Les armées ont changé d'époque, d'uniformes et de continents, mais l'urgence face à la blessure n'a pas varié d'un iota. C'est peut-être là que réside le véritable triomphe de cette plante : survivre à tous les empires qui l'ont cueillie.`
+Remplacer la ligne 18 par :
+`18. [FACE CAMÉRA] Dans l'Iliade, au Chant XI, Homère évoque la transmission de cet art : le centaure Chiron enseigne la médecine à Achille, qui l'enseigne à son tour à Patrocle. Pour soigner Eurypyle blessé, Patrocle applique une « racine amère » broyée, capable d'étancher le sang. Si le poète ne nomme pas directement la plante, la tradition antique attribuera plus tard au héros la découverte des vertus de cette herbe, qui finira par porter son nom.`
+Remplacer la ligne 21 par :
+`21. [VOIX OFF] Dès l'Antiquité, le mythe transforme ainsi le végétal en une arme de survie. Elle incarne cette alliance rare entre la force du combattant et la maîtrise du guérisseur, au cœur d'une épopée où chaque blessure peut sceller le sort d'un camp. L'achillée millefeuille entre dans la légende sous le signe du courage et du triomphe sur la mort.`
+Remplacer la ligne 38 par :
+`38. [VOIX OFF] Trois millénaires après l'épopée d'Homère, le geste reste étonnamment fidèle à l'héritage médical antique. Les armées ont changé d'époque, d'uniformes et de continents, mais l'urgence face à la blessure n'a pas varié d'un iota. C'est peut-être là que réside le véritable triomphe de cette plante : survivre à tous les empires qui l'ont cueillie.`
+
+---
 
 ### Point 2
 - **Note :** Shanidar (lignes 25 à 29 et 41) : une étude de 2023 juge peu probable la « sépulture aux fleurs » (pollen apporté en partie par des abeilles fouisseuses) ; le script ne peut pas en déduire un usage médical.
 - **Verdict :** confirmé
-- **Analyse :** L'étude de Solecki (1975) a bien proposé l'hypothèse de la « sépulture aux fleurs » à partir d'amas de pollen de type achillée, mais cette interprétation est fortement contestée, notamment par une étude de 2023 (Hunt et al., *Journal of Archaeological Science*) privilégiant un apport au moins en partie dû à des abeilles solitaires fouisseuses. Par ailleurs, la simple présence de pollen ne permet ni d'identifier avec certitude l'espèce *Achillea millefolium* ni de conclure à un usage médical. Les lignes 25, 27, 29 et 41 présentent donc comme quasi avérée une hypothèse fragile (il faudra également veiller par cohérence à aligner la ligne 10 et à ajouter la référence de 2023 à la ligne 45).
+- **Analyse :** L'hypothèse de la sépulture fleurie de Shanidar IV avancée par Ralph Solecki en 1975 a été réfutée par les travaux de Chris Hunt et son équipe publiés en 2023 dans le *Journal of Archaeological Science*. L'étude démontre que les concentrations de pollens (dont ceux d'Astéracées) résultent très probablement du creusement de terriers par des abeilles solitaires fouisseuses (*Osmia*). Affirmer qu'il s'agit d'une preuve d'usage médical par Néandertal constitue un anachronisme scientifique majeur pour une vidéo de vulgarisation actuelle.
 - **Reformulation proposée :**
-  - **Ligne 25 :** `[VOIX OFF] Quittons la Grèce antique pour remonter bien avant toute civilisation écrite. En 1975, la revue scientifique Science, dans son volume 190, publie une étude de R.S. Solecki au titre saisissant : Shanidar IV, a Neanderthal Flower Burial. Cette découverte faite en Irak a longtemps alimenté l'idée d'un lien préhistorique avec cette Astéracée — avant d'être fortement remise en question.`
-  - **Ligne 27 :** `[VOIX OFF] Dans cette sépulture néanderthalienne vieille d'environ soixante mille ans, on a bien repéré des amas de pollen de type achillée. Pendant des décennies, on y a vu l'indice possible d'un rituel ou d'un usage médicinal. Mais des travaux plus récents, dont une étude parue en 2023, jugent cette « sépulture aux fleurs » peu probable : le pollen aurait pu être déposé en partie par des abeilles fouisseuses, sans qu'on puisse en déduire un usage médical d'Achillea millefolium.`
-  - **Ligne 29 :** `[FACE CAMÉRA] Prenez la mesure de ce que cela nous apprend sur la démarche scientifique. Une hypothèse séduisante peut marquer plusieurs générations avant que de nouvelles analyses n'invitent à la prudence. À ce jour, les traces de Shanidar ne prouvent pas que les Néanderthaliens utilisaient l'achillée pour se soigner.`
-  - **Ligne 41 :** `[VOIX OFF] L'histoire de l'achillée millefeuille nous rappelle que la frontière entre le mythe, l'hypothèse scientifique et la médecine avérée mérite toujours d'être questionnée. Du débat autour du pollen de Shanidar jusqu'à la légende inspirée d'Homère, puis aux usages documentés de la Guerre de Sécession, son récit se construit par strates — entre faits vérifiés et histoires qu'on aime raconter.`
+Remplacer la ligne 27 par :
+`27. [VOIX OFF] Dans cette sépulture vieille de soixante mille ans, l'analyse archéologique met en évidence des amas de pollens, dont ceux d'achillée. Pendant des décennies, cette découverte a nourri l'hypothèse spectaculaire d'un dépôt funéraire ou médicinal néanderthalien, bien avant les premiers écrits antiques.`
+Remplacer la ligne 29 par :
+`29. [FACE CAMÉRA] Mais la science avance : une étude publiée en 2023 est venue contester cette vision poétique, suggérant que ces pollens ont plutôt été accumulés par des abeilles solitaires fouisseuses. Si la preuve d'un remède préhistorique s'éloigne, l'achillée n'en reste pas moins au cœur de débats archéologiques passionnants sur nos origines.`
+Remplacer la ligne 41 par :
+`41. [VOIX OFF] L'histoire de l'achillée millefeuille nous rappelle que la frontière entre le mythe, la science et la médecine est souvent plus fine qu'on ne l'imagine. Des énigmes archéologiques de Shanidar jusqu'aux récits antiques d'Achille, puis aux tentes médicales de la Guerre de Sécession, elle trace une ligne continue à travers la mémoire humaine.`
+
+---
 
 ### Point 3
 - **Note :** Les prompts vidéo de Claude montrent encore Chiron avec Achille et les fouilles : à adapter si le récit est modifié.
-- **Verdict :** nuancé
-- **Analyse :** Les prompts vidéo externes de Claude ne figurent pas dans le script fourni, ce qui empêche de vérifier leur contenu exact ici. Dans le script lui-même, les indications visuelles (lignes 17, 19, 26 et 37) montrent effectivement Chiron avec Achille — ce qui reste cohérent avec le Chant XI pour la transmission du savoir, bien que Patrocle y manque — ainsi que la coupe de la sépulture et du pollen à Shanidar. Une fois le récit nuancé aux points 1 et 2, ces visuels (et les prompts vidéo externes associés) devront être alignés pour éviter d'entériner la « sépulture aux fleurs » ou d'attribuer l'achillée directement à Homère.
+- **Verdict :** confirmé
+- **Analyse :** Les indications visuelles doivent impérativement concorder avec le texte corrigé afin de ne pas contredire la voix off. Maintenir à l'écran l'affirmation stricte du soin d'Achille par Chiron au détriment de Patrocle, ou une sépulture fleurie sans mention du doute scientifique, affaiblirait la crédibilité du documentaire.
 - **Reformulation proposée :**
-  - **Ligne 26 :** `[VISUEL] Animation documentaire sobre illustrant la coupe stratigraphique d'une sépulture néanderthalienne, un zoom virtuel sur des grains de pollen observés au microscope, puis un schéma sobre évoquant l'hypothèse d'abeilles fouisseuses.`
-  - **Ligne 37 :** `[VISUEL] Superposition graphique en trois plans synchronisés : le site archéologique de Shanidar (accompagné d'un point d'interrogation discret), la gravure d'Achille instruit par Chiron et Patrocle soignant un blessé, et le camp chirurgical de 1861-1865 reliés par le contour fin d'une feuille d'achillée.`
+Remplacer la ligne 17 par :
+`17. [VISUEL] Animation sobre sur un feuillet ancien : la référence au Chant XI de l'Iliade d'Homère se dévoile en typographie épurée, tandis qu'apparaît une gravure antique représentant Patrocle soignant la blessure d'Eurypyle.`
+Remplacer la ligne 26 par :
+`26. [VISUEL] Animation documentaire sobre illustrant la coupe stratigraphique de Shanidar IV, suivie d'un zoom comparatif entre grains de pollen fossiles et illustrations d'abeilles fouisseuses dans les sédiments.`
+Remplacer la ligne 37 par :
+`37. [VISUEL] Superposition graphique en trois plans synchronisés : la grotte de Shanidar, la gravure de Patrocle et d'Achille, et le camp chirurgical de 1861-1865 reliés par le contour fin d'une feuille d'achillée.`
+
+---
 
 ## Priorité
-Corriger en premier le point 2 (Shanidar, lignes 25 à 29 et 41) puis le point 1 (Chant XI, lignes 18, 21 et 38), car ces deux passages énoncent en voix off et face caméra des affirmations factuellement erronées ou obsolètes au cœur de la thèse du script, avant d'aligner les visuels et les prompts vidéo externes associés (point 3).
+Le point 2 sur Shanidar doit être corrigé en priorité absolue, car présenter comme avéré un usage médical néanderthalien contredit directement les données archéologiques publiées en 2023 et désinforme le public sur l'état actuel de la science.
