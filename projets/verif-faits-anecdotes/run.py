@@ -213,7 +213,8 @@ def main():
     suivi = charger_suivi()
     try:
         for slug, note in sorted(notes.items()):
-            out_path = os.path.join(OUTPUT_DIR, f"{slug}.md")
+            slug_sortie = ALIASES.get(slug, slug)
+            out_path = os.path.join(OUTPUT_DIR, f"{slug_sortie}.md")
             claude_json = jsons.get(slug)
             empreinte = [os.path.basename(p) for p in fichiers_claude(slug)]
             if claude_json:

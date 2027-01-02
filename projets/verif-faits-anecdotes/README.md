@@ -33,7 +33,10 @@ rapport, la correction reste manuelle.
 
 ## Sorties
 
-- `sorties/verif-faits-anecdotes/<slug>.md` : un rapport par plante.
+- `sorties/verif-faits-anecdotes/<slug>.md` : un rapport par plante, nommé
+  d'après le **slug du storyboard** (ex. le rapport de la petite centaurée est
+  `centauree.md`) — c'est ce nom que le projet `anecdotes-video-prompts`
+  vérifie pour décider de traiter une plante.
 
 ## Fonctionnement
 
