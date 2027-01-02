@@ -55,7 +55,7 @@ PROMPT = """Tu es un vérificateur de faits pour des scripts vidéo grand public
 On te donne :
 1. Le contenu d'un script de storyboard (lignes numérotées).
 2. Des notes d'erreurs relevées par un premier relecteur, avec numéros de lignes quand ils existent.
-{donnees_claude}
+{donnees_claude}{claude_json}
 Ta tâche : pour CHAQUE point des notes, comparer avec le script réel et rendre un verdict, puis corriger.
 Format de réponse OBLIGATOIRE (Markdown, en français) :
 
@@ -183,14 +183,18 @@ def enregistrer_suivi(suivi):
         json.dump(suivi, f, ensure_ascii=False)
 
 
-def rapport(slug, note, script, client):
+def rapport(slug, note, script, client, claude_json=None):
     points = "\n".join(f"{i}. {p}" for i, p in enumerate(note["points"], start=1))
     blob = donnees_claude_blob(slug)
     bloc = ""
     if blob:
         bloc = "\n3. Des extraits de la relecture complète de Claude (JSON), qui font foi :\n" + blob + "\n"
+    json_claude = ""
+    if claude_json:
+        contenu = claude_json.decode("utf-8") if isinstance(claude_json, bytes) else claude_json
+        json_claude = "\n4. Les prompts vidéo réécrits par Claude (JSON à la racine d'Anecdotes), qui font foi :\n" + contenu[:14000] + "\n"
     prompt = PROMPT.format(plante=note.get("plante", slug), gravite=note.get("gravite", "verifier"),
-                           donnees_claude=bloc) + f"\n## Notes du relecteur (gravité : {note.get('gravite', 'verifier')})\n{points}\n\n## Script (lignes numérotées)\n{script}"
+                           donnees_claude=bloc, claude_json=json_claude) + f"\n## Notes du relecteur (gravité : {note.get('gravite', 'verifier')})\n{points}\n\n## Script (lignes numérotées)\n{script}"
     print(f"[{slug}] appel Gemini ({len(prompt)} caractères).", flush=True)
     return client.call(prompt, temperature=0.3)
 
@@ -199,8 +203,8 @@ def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(NOTES_PATH, encoding="utf-8") as f:
         notes = json.load(f)
-    xlsx, _ = fetch_repo_files()
-    print(f"{len(notes)} plante(s) notée(s), {len(xlsx)} storyboard(s) disponibles.", flush=True)
+    xlsx, jsons = fetch_repo_files()
+    print(f"{len(notes)} plante(s) notée(s), {len(xlsx)} storyboard(s), {len(jsons)} JSON Claude à la racine d'Anecdotes.", flush=True)
     client = GeminiClient()
     faits = 0
     sautees = 0
@@ -210,12 +214,15 @@ def main():
     try:
         for slug, note in sorted(notes.items()):
             out_path = os.path.join(OUTPUT_DIR, f"{slug}.md")
-            fichiers = [os.path.basename(p) for p in fichiers_claude(slug)]
+            claude_json = jsons.get(slug)
+            empreinte = [os.path.basename(p) for p in fichiers_claude(slug)]
+            if claude_json:
+                empreinte.append(f"anecdotes:{len(claude_json)}")
             if os.path.exists(out_path):
-                if suivi.get(slug) == fichiers:
+                if suivi.get(slug) == empreinte:
                     sautees += 1
                     continue
-                print(f"[{slug}] nouveaux fichiers Claude : rapport refait.", flush=True)
+                print(f"[{slug}] nouveau contenu Claude : rapport refait.", flush=True)
             if not notes_disponibles(note):
                 sans_notes.append(slug)
                 continue
@@ -227,13 +234,13 @@ def main():
             if not script:
                 sans_script.append(slug)
                 continue
-            texte = rapport(slug, note, script, client)
+            texte = rapport(slug, note, script, client, claude_json)
             if not texte:
                 print(f"[{slug}] réponse vide, reporté au prochain run.", flush=True)
                 continue
             with open(out_path, "w", encoding="utf-8") as f:
                 f.write(texte + "\n")
-            suivi[slug] = fichiers
+            suivi[slug] = empreinte
             enregistrer_suivi(suivi)
             faits += 1
             print(f"[{slug}] rapport écrit.", flush=True)
