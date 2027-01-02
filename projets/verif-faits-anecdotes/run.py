@@ -24,10 +24,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from scripts.gemini import GeminiClient, QuotaEpuise
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(os.path.dirname(BASE))
+INBOX = os.path.join(RACINE, "inbox")
 REPO_ZIP_URL = "https://github.com/zacbov/Anecdotes/archive/refs/heads/main.zip"
 NOTES_PATH = os.path.join(BASE, "donnees", "notes-claude.json")
 DONNEES_CLAUDE = os.path.join(BASE, "donnees-claude")
 OUTPUT_DIR = os.path.join("sorties", "verif-faits-anecdotes")
+SUIVI_PATH = os.path.join(OUTPUT_DIR, ".claude-suivi.json")
 
 GRAVITE_LIBELLE = {
     "danger": "DANGER — ne pas publier en l'état",
@@ -142,20 +145,42 @@ def script_lines(content):
     return "\n".join(lignes)
 
 
-def donnees_claude_blob(slug):
-    """Contenu des JSON Claude déposés dans donnees-claude/ pour ce slug."""
-    extraits = []
-    if not os.path.isdir(DONNEES_CLAUDE):
-        return ""
-    for name in sorted(os.listdir(DONNEES_CLAUDE)):
-        if not name.endswith(".json") or slug not in name:
+def fichiers_claude(slug):
+    """Fichiers JSON de Claude correspondant à ce slug : donnees-claude/, racine du dépôt ou inbox/."""
+    resultats = []
+    for dossier in (DONNEES_CLAUDE, RACINE, INBOX):
+        if not os.path.isdir(dossier):
             continue
+        for name in sorted(os.listdir(dossier)):
+            if name.endswith(".json") and slug in name:
+                resultats.append(os.path.join(dossier, name))
+    return resultats
+
+
+def donnees_claude_blob(slug):
+    """Contenu des JSON Claude correspondant à ce slug."""
+    extraits = []
+    for path in fichiers_claude(slug):
         try:
-            with open(os.path.join(DONNEES_CLAUDE, name), encoding="utf-8") as f:
-                extraits.append(f"--- {name} ---\n" + f.read()[:12000])
+            with open(path, encoding="utf-8") as f:
+                extraits.append(f"--- {os.path.basename(path)} ---\n" + f.read()[:12000])
         except Exception as e:
-            print(f"[{slug}] fichier Claude illisible {name} : {e}", flush=True)
+            print(f"[{slug}] fichier Claude illisible {path} : {e}", flush=True)
     return "\n".join(extraits)
+
+
+def charger_suivi():
+    """Slug -> liste des fichiers Claude utilisés pour le rapport déjà écrit."""
+    try:
+        with open(SUIVI_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def enregistrer_suivi(suivi):
+    with open(SUIVI_PATH, "w", encoding="utf-8") as f:
+        json.dump(suivi, f, ensure_ascii=False)
 
 
 def rapport(slug, note, script, client):
@@ -181,12 +206,16 @@ def main():
     sautees = 0
     sans_script = []
     sans_notes = []
+    suivi = charger_suivi()
     try:
         for slug, note in sorted(notes.items()):
             out_path = os.path.join(OUTPUT_DIR, f"{slug}.md")
+            fichiers = [os.path.basename(p) for p in fichiers_claude(slug)]
             if os.path.exists(out_path):
-                sautees += 1
-                continue
+                if suivi.get(slug) == fichiers:
+                    sautees += 1
+                    continue
+                print(f"[{slug}] nouveaux fichiers Claude : rapport refait.", flush=True)
             if not notes_disponibles(note):
                 sans_notes.append(slug)
                 continue
@@ -204,9 +233,12 @@ def main():
                 continue
             with open(out_path, "w", encoding="utf-8") as f:
                 f.write(texte + "\n")
+            suivi[slug] = fichiers
+            enregistrer_suivi(suivi)
             faits += 1
             print(f"[{slug}] rapport écrit.", flush=True)
     except QuotaEpuise:
+        enregistrer_suivi(suivi)
         print("Toutes les paires modèle/clé ont épuisé leur quota du jour. Arrêt propre.", flush=True)
     if sans_script:
         print(f"Plantes notées sans storyboard trouvé ({len(sans_script)}) : {', '.join(sans_script)}", flush=True)

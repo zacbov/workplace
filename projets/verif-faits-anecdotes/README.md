@@ -19,9 +19,12 @@ rapport, la correction reste manuelle.
   Clé = slug du storyboard Anecdotes (`absinthe`, `amanite2`, `camomille2`, …),
   valeur = `{plante, gravite, points[]}`. Gravités : `danger` (ne pas publier),
   `corriger`, `verifier`, `conforme`.
-- `donnees-claude/` (optionnel) : fichiers JSON des archives Claude (ZIP).
-  Déposer ici les JSON nommés avec le slug (`girolle.json`, …) : leur contenu est
-  ajouté au prompt et fait foi devant les notes résumées.
+- `donnees-claude/` (optionnel) : fichiers JSON des archives Claude (ZIP). Ils
+  peuvent aussi être déposés **à la racine du dépôt** ou dans `inbox/`, peu
+  importe : tout JSON dont le nom contient le slug (`girolle.json`,
+  `claude-girolle.json`, …) est ramassé. Leur contenu est ajouté au prompt et
+  fait foi devant les notes résumées. Quand un JSON arrive pour une plante déjà
+  traitée, son rapport est **refait automatiquement** au run suivant.
 - Dépôt zacbov/Anecdotes (téléchargé à chaque run) : storyboards xlsx dans
   `storyboards/`.
 
